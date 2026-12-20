@@ -111,9 +111,11 @@ export const airwallexProvider: PaymentProvider = {
     const sig = headers['x-signature']
     if (typeof ts !== 'string' || typeof sig !== 'string') return null
 
-    // 防重放：可选的时间窗校验（5 分钟）
+    // 防重放：时间戳必须是有效的毫秒 Unix 时间戳，且落在 5 分钟容差内。
+    // 注意：官方文档明确 x-timestamp 为毫秒时间戳；无效/缺失一律拒绝，绝不跳过检查。
     const tsMs = Number(ts)
-    if (!Number.isNaN(tsMs) && Math.abs(Date.now() - tsMs) > 5 * 60 * 1000) return null
+    if (!ts || !Number.isFinite(tsMs) || tsMs <= 0) return null
+    if (Math.abs(Date.now() - tsMs) > 5 * 60 * 1000) return null
 
     const expected = createHmac('sha256', secret).update(ts + rawBody).digest('hex')
     const expectedBuf = Buffer.from(expected, 'utf8')

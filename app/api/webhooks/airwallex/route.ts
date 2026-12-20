@@ -71,14 +71,40 @@ export async function POST(req: NextRequest) {
     const purpose = metadata.purpose as 'plan' | 'report' | undefined
     const productCode = metadata.product_code
 
-    if (checkoutSessionId && userId && purpose && productCode) {
+    if (checkoutSessionId && userId) {
+      // 关键安全校验：只信我们自己库里的结账会话记录，不直接信事件里的 metadata。
+      // metadata 仅用于定位是哪一会话；用户、商品、金额都以库内真相为准，
+      // 防止有人在 Airwallex 后台构造事件给任意用户开通任意套餐。
+      const { data: session } = await admin.from('checkout_sessions')
+        .select('user_id, purpose, product_code, amount_cents, currency, status')
+        .eq('id', checkoutSessionId)
+        .maybeSingle()
+
+      if (!session) {
+        console.error('[Webhook] checkout session not found:', checkoutSessionId)
+        await admin.from('webhook_events').update({
+          processed_at: new Date().toISOString(),
+          last_error: 'checkout_session_not_found',
+        }).eq('id', inserted.id)
+        return NextResponse.json({ received: true, warning: 'session_not_found' })
+      }
+
+      if (session.user_id !== userId) {
+        console.error('[Webhook] user_id mismatch — possible forged event:', event.id)
+        await admin.from('webhook_events').update({
+          processed_at: new Date().toISOString(),
+          last_error: 'user_id_mismatch',
+        }).eq('id', inserted.id)
+        return NextResponse.json({ received: true, warning: 'user_mismatch' })
+      }
+
       const result = await grantEntitlement({
         checkoutSessionId,
-        userId,
-        purpose,
-        productCode,
-        amountCents: 0, // 从支付对象里取更准；这里由 checkout_sessions 已有金额为准
-        currency: 'USD',
+        userId: session.user_id,
+        purpose: session.purpose as 'plan' | 'report',
+        productCode: session.product_code,
+        amountCents: session.amount_cents,
+        currency: session.currency,
         provider: 'airwallex',
         providerPaymentId: (event.data as { payment_intent_id?: string }).payment_intent_id,
         providerSubscriptionId: (event.data as { subscription_id?: string }).subscription_id,

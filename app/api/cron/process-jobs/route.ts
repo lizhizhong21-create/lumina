@@ -12,7 +12,8 @@ export const maxDuration = 300
 
 function authorized(req: NextRequest): boolean {
   const secret = process.env.CRON_SECRET
-  if (!secret) return true
+  // 生产环境必须配置 CRON_SECRET，否则拒绝（防止任何人触发任务处理）
+  if (!secret) return process.env.NODE_ENV !== 'production'
   return req.headers.get('authorization') === `Bearer ${secret}`
 }
 

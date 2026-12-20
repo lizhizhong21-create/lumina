@@ -14,7 +14,8 @@ export const maxDuration = 300 // Vercel Pro 可设更长；免费档受 10s 限
 
 function authorized(req: NextRequest): boolean {
   const secret = process.env.CRON_SECRET
-  if (!secret) return true // 本地未配置时不拦截
+  // 生产环境必须配置 CRON_SECRET，否则拒绝（防止任何人触发烧 token 的生成任务）
+  if (!secret) return process.env.NODE_ENV !== 'production'
   const header = req.headers.get('authorization')
   return header === `Bearer ${secret}`
 }
