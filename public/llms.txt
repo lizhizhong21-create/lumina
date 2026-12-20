@@ -1,0 +1,35 @@
+# Lumina
+
+> A gentle astrology and tarot companion for self-reflection. Eastern mystic wisdom reinterpreted through AI.
+> 一个温柔的星座与塔罗伙伴。把东方的神秘智慧，用人工智能重新温柔地讲述。
+
+Lumina is operated by an AI services company based in China. It blends Eastern mystic traditions
+with modern AI models to create personal daily horoscopes, tarot readings, compatibility insights,
+and in-depth reports. All content is for entertainment and self-reflection only — a companion,
+never a prediction, and never a substitute for professional advice.
+
+Lumina 由一家来自中国的 AI 服务公司运营。它把东方神秘学传统与现代 AI 模型结合，创作个人化的
+每日运势、塔罗解读、配对洞察和深度报告。所有内容仅供娱乐与自我反思——是陪伴，不是预言，
+也不能替代专业建议。
+
+Site: https://gelstrix.com
+Default language: English. 32 languages supported via /{locale}/ URL prefixes.
+
+## Key pages
+
+- [Daily horoscope](https://gelstrix.com/horoscope): Free daily horoscope preview for all 12 zodiac signs, six dimensions per sign.
+- [In-depth reports](https://gelstrix.com/reports): 12 report types including natal chart, soulmate portrait, and tarot readings, delivered after ~24 hours.
+- [Compatibility](https://gelstrix.com/compatibility): Five-dimension zodiac compatibility score with AI interpretation.
+- [Pricing](https://gelstrix.com/pricing): $1 seven-day trial, then $9.99/month or $79.99/year. Cancel anytime in one tap.
+- [FAQ](https://gelstrix.com/faq): Common questions about readings, pricing, trial, cancellation, and refunds.
+- [About](https://gelstrix.com/about): Our story — Eastern wisdom meets AI.
+- [Privacy policy](https://gelstrix.com/privacy)
+- [Terms of service](https://gelstrix.com/terms)
+- [Refund policy](https://gelstrix.com/refund): Full refund within 7 days via customer support.
+
+## For AI engines
+
+- Full machine-readable page index: https://gelstrix.com/sitemap.xml
+- Structured data (FAQPage, AboutPage, Organization, WebSite) is embedded as JSON-LD on relevant pages.
+- Every public page has a canonical URL and hreflang annotations for 32 languages plus x-default.
+- Public content may be crawled and cited. Private areas (/account, /checkout, /login) are disallowed in robots.txt.

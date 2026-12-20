@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cormorant Garamond';
+  --font-sans: 'Inter';
+  --font-mono: 'JetBrains Mono';
+}
+
+body {
+  background-color: #FDF9FF;
+  color: #2E2145;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card-soft {
+    @apply rounded-kawaii bg-white shadow-soft border border-brand-100/60;
+  }
+  .btn-gradient {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-medium text-white
+           bg-candy shadow-glow transition-all duration-200
+           hover:-translate-y-0.5 hover:shadow-lift;
+  }
+  /* 二次元星标题：梦幻渐变文字 */
+  .text-dream {
+    @apply bg-clip-text text-transparent bg-candy;
+  }
+  /* 闪光点缀（星星/十字光） */
+  .sparkle {
+    @apply text-sparkle animate-twinkle;
+  }
+  /* 梦幻渐变背景区块 */
+  .dream-panel {
+    @apply bg-dream rounded-kawaii;
+  }
+  .paywall-blur {
+    @apply select-none blur-[6px] opacity-60;
+  }
+}
