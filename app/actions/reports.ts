@@ -1,11 +1,18 @@
 'use server'
 
-// 触发深度报告生成：检查登录与档案 → 写 reports 实例 + jobs 任务 → 返回交付时间。
+// 触发深度报告生成：检查登录与档案 → 同步生成内容 → 写回 reports → 立即可见。
+// 2026-12-21 改为即时交付：不再写 jobs 队列、不依赖每5分钟的 cron（Vercel 免费版不支持）。
 // 未配置 Supabase 时走"演示模式"：不写库，返回一个演示交付时间，前端照样能看倒计时与内容。
 import { createClient } from '@supabase/supabase-js'
 import { createClient as createServerSupabase } from '@/lib/supabase/server'
 import { getReport } from '@/lib/reports/catalog'
 import { computeDeliverAt } from '@/lib/reports/delivery'
+import { generateReport, REPORT_PROMPT_VERSION } from '@/lib/ai/generate-report'
+import { reportMock } from '@/lib/ai/report-mock'
+import type { ReportGenerationInput } from '@/lib/ai/types'
+
+// Vercel 上给生成留出足够时间（一次大模型调用）
+export const maxDuration = 60
 
 export interface StartReportResult {
   ok: boolean
@@ -34,7 +41,7 @@ export async function startReportGeneration(
 
   if (!supabaseConfigured()) {
     // 演示模式：没有数据库也能体验完整流程。
-    // 演示模式交付时间缩到 8 秒，方便验收看到"倒计时→内容"效果；线上为即时交付（几分钟）。
+    // 交付时间缩到 8 秒，方便验收看到"倒计时→内容"效果；线上为即时交付（几分钟）。
     const demoDeliverAt = new Date(Date.now() + 8 * 1000)
     return { ok: true, demo: true, deliverAt: demoDeliverAt.toISOString() }
   }
@@ -70,7 +77,7 @@ export async function startReportGeneration(
       .eq('id', user.id)
       .maybeSingle()
 
-    const generationInput = {
+    const generationInput: ReportGenerationInput = {
       reportSlug: slug,
       locale,
       profile: {
@@ -78,12 +85,12 @@ export async function startReportGeneration(
         birthTime: profile?.birth_time || null,
         birthPlace: profile?.birth_place || '',
         timezone: profile?.birth_tz || '',
-        sunSign: undefined as string | undefined,
+        sunSign: undefined,
       },
       extra: question ? { question } : undefined,
     }
 
-    // 用 service_role 写实例和任务（普通用户无写权限，防篡改）
+    // 用 service_role 写实例（普通用户无写权限，防篡改）
     const admin = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.SUPABASE_SERVICE_ROLE_KEY!,
@@ -96,7 +103,7 @@ export async function startReportGeneration(
         user_id: user.id,
         catalog_slug: slug,
         locale,
-        status: 'queued',
+        status: 'generating',
         input_json: generationInput as object,
         deliver_at: deliverAt.toISOString(),
       })
@@ -107,14 +114,32 @@ export async function startReportGeneration(
       return { ok: false, demo: false, error: reportErr?.message || 'Failed to create report' }
     }
 
-    const { error: jobErr } = await admin.from('jobs').insert({
-      type: 'generate_report',
-      payload: { reportId: report.id, input: generationInput },
-      run_at: new Date().toISOString(),
-    })
+    // 同步生成内容（即时交付，不再依赖 cron 队列）
+    let contentJson
+    let modelName: string | null = null
+    try {
+      const result = await generateReport(generationInput)
+      contentJson = result.object
+      modelName = result.model
+    } catch (genErr) {
+      // generateReport 内部已有 mock 兜底，这里再兜一层，确保报告不会卡在 generating
+      console.error('[report] generation unexpected error:', genErr)
+      contentJson = reportMock(slug, locale, generationInput.profile, generationInput.extra)
+    }
 
-    if (jobErr) {
-      return { ok: false, demo: false, error: jobErr.message }
+    const { error: updateError } = await admin
+      .from('reports')
+      .update({
+        status: 'ready',
+        content_json: contentJson as object,
+        model: modelName,
+        prompt_version: REPORT_PROMPT_VERSION,
+        completed_at: new Date().toISOString(),
+      })
+      .eq('id', report.id)
+
+    if (updateError) {
+      return { ok: false, demo: false, error: updateError.message }
     }
 
     return { ok: true, demo: false, deliverAt: deliverAt.toISOString(), reportId: report.id }

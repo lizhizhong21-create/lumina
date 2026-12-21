@@ -88,7 +88,7 @@ export function ReportDetail({
           setBusy(true)
           const retry: StartReportResult = await startReportGeneration(report.slug, question, locale)
           setBusy(false)
-          if (retry.ok) { if (retry.deliverAt) setDeliverAt(retry.deliverAt); setPhase('waiting'); return }
+          if (retry.ok) { if (retry.deliverAt) setDeliverAt(retry.deliverAt); setPhase('waiting'); router.refresh(); return }
           if (retry.errorCode === 'need_profile') router.push('/onboarding')
           else setError(retry.error || 'Something went wrong')
           return
@@ -100,6 +100,8 @@ export function ReportDetail({
     }
     if (res.deliverAt) setDeliverAt(res.deliverAt)
     setPhase('waiting')
+    // 报告已同步生成写入数据库，刷新页面拿到真实内容（替换 demoContent）
+    router.refresh()
   }
 
   async function handleBuy() {
