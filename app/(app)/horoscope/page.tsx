@@ -4,6 +4,7 @@ import { MoonStar, Clock3 } from 'lucide-react'
 import { SignSwitcher } from '@/components/horoscope/SignSwitcher'
 import { DimensionCard } from '@/components/horoscope/DimensionCard'
 import { PaywallGate } from '@/components/horoscope/PaywallGate'
+import { HoroscopeWarmer } from '@/components/horoscope/HoroscopeWarmer'
 import ShareButtons from '@/components/ShareButtons'
 import { getDailyHoroscope } from '@/lib/horoscope'
 import { getEntitlement, FREE_DIMENSION_COUNT } from '@/lib/entitlements'
@@ -44,7 +45,7 @@ export default async function HoroscopePage({
   const today = format(new Date(), 'yyyy-MM-dd')
   const dateLabel = format(new Date(), DATE_FORMATS[locale] || DATE_FORMATS.en)
 
-  // 并行取运势与权益，互不阻塞
+  // 并行取运势与权益，互不阻塞。getDailyHoroscope 只读缓存，绝不调 AI，页面秒开。
   const [{ content, source }, entitlement] = await Promise.all([
     getDailyHoroscope(sign, today, locale),
     getEntitlement(),
@@ -56,6 +57,7 @@ export default async function HoroscopePage({
 
   return (
     <main className="min-h-screen bg-canvas pb-28">
+      <HoroscopeWarmer sign={sign} locale={locale} needsGeneration={source === 'mock'} />
       <div className="mx-auto max-w-2xl px-5 pt-10">
         {/* 页头 */}
         <header>

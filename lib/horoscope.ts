@@ -1,14 +1,12 @@
 // 每日运势数据访问层。
-// 优先读 Supabase 已生成的运势；未配置数据库 / 尚未生成时，降级到确定性 mock。
-// 这样在用户还没注册 Supabase 之前，页面也能完整跑起来验收。
+// 关键原则：页面渲染路径上绝不调用大模型（会阻塞十几秒，导致页面卡死）。
+// - 有数据库缓存 → 读缓存
+// - 没有 → 立即返回确定性 mock，页面秒开
+// 真实内容由客户端异步触发 /api/horoscope/ensure 生成并写库，下次访问即命中缓存。
 import { createClient } from './supabase/server'
-import { createClient as createAdminClient } from '@supabase/supabase-js'
-import { generateDailyHoroscope } from './ai/generate'
-import { PROMPT_VERSION } from './ai/generate'
 import { mockHoroscope } from './ai/mock'
 import type { HoroscopeObject } from './ai/schema'
 import { isValidSign, type SignKey } from './astrology/signs'
-import { aiConfigured } from './ai/model'
 
 export interface DailyHoroscopeResult {
   content: HoroscopeObject
@@ -25,7 +23,7 @@ function supabaseReady(): boolean {
 }
 
 /**
- * 取某星座某天某语言的运势。
+ * 取某星座某天某语言的运势。绝不阻塞在 AI 上。
  * @param date YYYY-MM-DD
  */
 export async function getDailyHoroscope(
@@ -70,49 +68,11 @@ export async function getDailyHoroscope(
         }
       }
     } catch {
-      // 数据库查询失败（表未建/网络问题）→ 静默降级
+      // 数据库查询失败 → 静默降级到 mock，保证页面永不空白、永不卡死
     }
   }
 
-  // 按需生成：数据库没有该语言内容时（尤其长尾语言），实时调 AI 生成并写库缓存，
-  // 让全部 32 种语言都能拿到本地语言内容，而不必每天预生成所有组合。
-  if (supabaseReady() && aiConfigured()) {
-    try {
-      const url = process.env.NEXT_PUBLIC_SUPABASE_URL!
-      const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-      if (serviceKey) {
-        const admin = createAdminClient(url, serviceKey, {
-          auth: { persistSession: false, autoRefreshToken: false },
-        })
-        const result = await generateDailyHoroscope({
-          sign: validSign as SignKey,
-          date,
-          locale,
-        })
-        if (!result.isMock) {
-          const c = result.object
-          // 写库缓存；失败不影响本次返回（upsert 冲突时忽略）
-          await admin.from('horoscopes').upsert({
-            sign: validSign,
-            horoscope_date: date,
-            locale,
-            content_json: {
-              dimensions: c.dimensions,
-              ritualCard: c.ritualCard,
-              luckySign: c.luckySign,
-            },
-            ritual_card: c.ritualCard.name,
-            ritual_sign: c.luckySign,
-            model: result.model,
-            prompt_version: PROMPT_VERSION,
-          }, { onConflict: 'sign,horoscope_date,locale' })
-          return { content: c, source: 'database' }
-        }
-      }
-    } catch {
-      // 按需生成失败 → 静默降级到 mock，保证页面永不空白
-    }
-  }
-
+  // 没有缓存时立即返回 mock（毫秒级），页面秒开。
+  // 真实内容由前端异步调用 /api/horoscope/ensure 后台生成并写库。
   return { content: mockHoroscope(validSign, date, locale), source: 'mock' }
 }

@@ -52,7 +52,10 @@ export async function generateDailyHoroscope(opts: {
       system: prompt.system,
       prompt: prompt.user,
       schema: horoscopeObjectSchema,
-      maxRetries: 2,
+      // 不重试：模型慢时重试会把耗时翻倍，直接拖垮 Vercel Hobby 的 10s 函数上限。
+      // 失败由调用方降级到 mock，下次后台任务再补生成。
+      maxRetries: 0,
+      abortSignal: AbortSignal.timeout(12000),
     })
 
     return { object, model: modelName, isMock: false }

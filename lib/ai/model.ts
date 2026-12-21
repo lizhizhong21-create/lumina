@@ -3,7 +3,7 @@
 //   AI_PROVIDER=openai
 //   AI_BASE_URL=https://tokenhub.tencentmaas.com/v1   ← 自定义网关（可选）
 //   OPENAI_API_KEY=sk-...                              ← 网关 key
-//   AI_MODEL=hy4-flash                                 ← 网关支持的模型名
+//   AI_MODEL=deepseek/deepseek-flash                   ← 网关支持的快速模型（结构化输出稳定）
 // 不配 AI_BASE_URL 时走 OpenAI 官方；不配 key 时全部降级 mock。
 
 import type { LanguageModelV1 } from 'ai'
@@ -33,7 +33,7 @@ export async function getModel(): Promise<ModelSetup> {
   }
 
   const { createOpenAI } = await import('@ai-sdk/openai')
-  const modelName = process.env.AI_MODEL || (baseURL ? 'hy4-flash' : 'gpt-4o-mini')
+  const modelName = process.env.AI_MODEL || (baseURL ? 'deepseek/deepseek-flash' : 'gpt-4o-mini')
   const openai = createOpenAI({
     apiKey: process.env.OPENAI_API_KEY,
     ...(baseURL ? { baseURL } : {}),
