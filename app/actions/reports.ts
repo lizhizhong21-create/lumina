@@ -34,7 +34,7 @@ export async function startReportGeneration(
 
   if (!supabaseConfigured()) {
     // 演示模式：没有数据库也能体验完整流程。
-    // 交付时间缩到 8 秒，方便验收时快速看到"倒计时→内容"的完整效果；线上是严格 24 小时。
+    // 演示模式交付时间缩到 8 秒，方便验收看到"倒计时→内容"效果；线上为即时交付（几分钟）。
     const demoDeliverAt = new Date(Date.now() + 8 * 1000)
     return { ok: true, demo: true, deliverAt: demoDeliverAt.toISOString() }
   }

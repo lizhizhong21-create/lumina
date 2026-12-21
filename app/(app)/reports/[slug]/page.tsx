@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { ReportDetail } from '@/components/reports/ReportDetail'
 import { getLocale } from '@/lib/locale-server'
-import { getEntitlement } from '@/lib/entitlements'
+import { getEntitlement, hasReportAccess } from '@/lib/entitlements'
+import { createClient } from '@/lib/supabase/server'
 import { getReport, REPORTS } from '@/lib/reports/catalog'
 import { reportMock } from '@/lib/ai/report-mock'
 import { getLatestUserReport, isLoggedIn } from '@/lib/reports/store'
@@ -63,6 +64,18 @@ export default async function ReportDetailPage({
     isLoggedIn(),
   ])
 
+  // 判断当前用户是否已单独购买这份报告（含匿名用户）
+  let boughtAccess = false
+  if (loggedIn) {
+    try {
+      const supabase = await createClient()
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user) boughtAccess = await hasReportAccess(user.id, params.slug)
+    } catch {
+      boughtAccess = false
+    }
+  }
+
   // 演示内容：无 key 时的示例正文（客户端不能直接 import 服务端库）。
   // 若用户已有真实生成内容，则用它替换。
   let content: GeneratedReport = reportMock(params.slug, locale, {
@@ -83,6 +96,7 @@ export default async function ReportDetailPage({
       initialReady={existing?.ready || false}
       isPro={entitlement.isPro}
       isLoggedIn={loggedIn}
+      hasAccess={boughtAccess}
       previewOpen={demoMode}
     />
   )

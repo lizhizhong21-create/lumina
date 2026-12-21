@@ -40,8 +40,8 @@ export default function TermsPage() {
 
       <Section title="Digital content delivery">
         <p>
-          In-depth reports are generated asynchronously and delivered after the stated preparation
-          period (approximately 24 hours). Content becomes available in your account once delivered.
+          In-depth reports are generated for you and become available in your account within a few
+          minutes. Content becomes available in your account once ready.
           Because each reading is generated for you, similar questions may produce different
           readings.
         </p>

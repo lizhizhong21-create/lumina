@@ -7,6 +7,9 @@ import { LockKeyhole, Sparkles, ArrowLeft, Check } from 'lucide-react'
 import { Countdown } from './Countdown'
 import { StardustLoader } from './StardustLoader'
 import { startReportGeneration, type StartReportResult } from '@/app/actions/reports'
+import { startCheckout, type CheckoutActionResult } from '@/app/actions/payments'
+import { ensureAnonymousSession } from '@/lib/auth/anonymous'
+import type { CheckoutPurpose } from '@/lib/payments'
 import type { ReportDefinition } from '@/lib/reports/catalog'
 import type { GeneratedReport } from '@/lib/ai/generate-report'
 
@@ -16,16 +19,18 @@ const TXT: Record<string, Record<string, string>> = {
   en: {
     about: 'About this report', needsBirth: 'Uses your birth details', needsQ: 'A question to focus on',
     generate: 'Generate my report', generating: 'Creating your report…', unlock: 'Unlock full report',
-    preview: 'Sample preview', time: 'about 24 hours', back: 'All reports',
-    ready: 'Your report is ready', proTip: 'Included with Pro, or buy once',
+    buying: 'Opening secure checkout…', preview: 'Sample preview', time: 'ready in minutes', back: 'All reports',
+    ready: 'Your report is ready', proTip: 'Included with Pro, or buy once — no account needed',
     login: 'Log in to generate', profile: 'Complete your birth profile first',
+    anonFail: 'Could not start a guest session. Please try again or log in.',
   },
   zh: {
     about: '关于这份报告', needsBirth: '需要你的出生信息', needsQ: '一个想问的问题',
     generate: '生成我的报告', generating: '正在创建报告…', unlock: '解锁完整报告',
-    preview: '示例预览', time: '约需 24 小时', back: '全部报告',
-    ready: '你的报告已生成', proTip: 'Pro 用户免费，或单次购买',
+    buying: '正在打开安全收银台…', preview: '示例预览', time: '几分钟内生成', back: '全部报告',
+    ready: '你的报告已生成', proTip: 'Pro 用户免费，或单次购买——无需注册',
     login: '请先登录', profile: '请先完善出生档案',
+    anonFail: '游客会话创建失败，请重试或登录。',
   },
 }
 
@@ -37,6 +42,7 @@ export function ReportDetail({
   initialReady,
   isPro,
   isLoggedIn,
+  hasAccess = false,
   previewOpen = false,
 }: {
   report: ReportDefinition
@@ -46,6 +52,7 @@ export function ReportDetail({
   initialReady?: boolean
   isPro: boolean
   isLoggedIn: boolean
+  hasAccess?: boolean
   previewOpen?: boolean
 }) {
   const router = useRouter()
@@ -56,19 +63,70 @@ export function ReportDetail({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
+  // 是否已解锁：Pro 或单独买过这份报告
+  const unlocked = isPro || hasAccess || previewOpen
+
   async function handleGenerate() {
     setBusy(true)
     setError('')
-    const res: StartReportResult = await startReportGeneration(report.slug, question)
+    // 未登录时静默创建匿名会话，让游客也能生成
+    if (!isLoggedIn) {
+      const ok = await ensureAnonymousSession()
+      if (!ok) {
+        setBusy(false)
+        setError(t('anonFail'))
+        return
+      }
+    }
+    const res: StartReportResult = await startReportGeneration(report.slug, question, locale)
     setBusy(false)
     if (!res.ok) {
-      if (res.errorCode === 'need_login') router.push('/login')
-      else if (res.errorCode === 'need_profile') router.push('/onboarding')
+      if (res.errorCode === 'need_login') {
+        // 兜底：匿名会话失效时再静默建一次并重试
+        const ok = await ensureAnonymousSession()
+        if (ok) {
+          setBusy(true)
+          const retry: StartReportResult = await startReportGeneration(report.slug, question, locale)
+          setBusy(false)
+          if (retry.ok) { if (retry.deliverAt) setDeliverAt(retry.deliverAt); setPhase('waiting'); return }
+          if (retry.errorCode === 'need_profile') router.push('/onboarding')
+          else setError(retry.error || 'Something went wrong')
+          return
+        }
+        setError(t('anonFail'))
+      } else if (res.errorCode === 'need_profile') router.push('/onboarding')
       else setError(res.error || 'Something went wrong')
       return
     }
     if (res.deliverAt) setDeliverAt(res.deliverAt)
     setPhase('waiting')
+  }
+
+  async function handleBuy() {
+    setBusy(true)
+    setError('')
+    // 未登录时静默创建匿名会话，让游客也能单次购买
+    if (!isLoggedIn) {
+      const ok = await ensureAnonymousSession()
+      if (!ok) {
+        setBusy(false)
+        setError(t('anonFail'))
+        return
+      }
+    }
+    const res: CheckoutActionResult = await startCheckout({
+      purpose: 'report' as CheckoutPurpose,
+      productCode: report.slug,
+      locale,
+    })
+    setBusy(false)
+    if (res.ok && res.redirectUrl) {
+      router.push(res.redirectUrl)
+    } else if (res.errorCode === 'need_login') {
+      setError(t('anonFail'))
+    } else {
+      setError(res.error || 'Something went wrong')
+    }
   }
 
   return (
@@ -146,25 +204,30 @@ export function ReportDetail({
               <Check size={18} /> <span className="text-sm">{t('ready')}</span>
             </div>
 
-            {!isPro && !previewOpen && (
+            {!unlocked && (
               <div className="card-soft mb-6 border border-brand-100 p-6 text-center">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 text-white">
                   <LockKeyhole size={20} />
                 </span>
                 <h2 className="mt-3 font-display text-xl text-ink">{t('unlock')}</h2>
                 <p className="mt-1 text-xs text-muted">{t('proTip')}</p>
-                <Link href="/account#plans" className="btn-gradient mt-4 inline-flex">
-                  <Sparkles size={16} /> ${(report.priceUsdCents / 100).toFixed(2)} — {t('unlock')}
-                </Link>
+                <button
+                  onClick={handleBuy}
+                  disabled={busy}
+                  className="btn-gradient mt-4 inline-flex disabled:opacity-60"
+                >
+                  <Sparkles size={16} /> ${(report.priceUsdCents / 100).toFixed(2)} — {busy ? t('buying') : t('unlock')}
+                </button>
+                {error && <p className="mt-3 text-sm text-accent-600">{error}</p>}
               </div>
             )}
 
-            {previewOpen && (
+            {previewOpen && !isPro && !hasAccess && (
               <p className="mb-4 rounded-card bg-brand-50 px-4 py-2 text-center text-xs text-brand-700">
                 {locale === 'zh' ? '示例预览 · 接入账号后显示正式内容' : 'Sample preview · Live content appears once accounts are connected'}
               </p>
             )}
-            <div className={`space-y-4 ${!isPro && !previewOpen ? 'paywall-blur' : ''}`}>
+            <div className={`space-y-4 ${!unlocked ? 'paywall-blur' : ''}`}>
               {demoContent.sections.map((s) => (
                 <article key={s.key} className="card-soft p-6">
                   <h3 className="font-display text-xl text-ink">{s.heading}</h3>

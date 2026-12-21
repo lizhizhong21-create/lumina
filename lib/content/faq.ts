@@ -36,11 +36,11 @@ const EN: FaqCopy = {
     },
     {
       q: 'How do I get my in-depth report?',
-      a: 'Choose a report, complete your birth profile if asked, and we will generate it for you. In-depth reports are prepared asynchronously and delivered in your account after about 24 hours.',
+      a: 'Choose a report, complete your birth profile if asked, and we will generate it for you. Each report is written for you and appears in your account within a few minutes.',
     },
     {
-      q: 'Why does a report take 24 hours?',
-      a: 'Deep reports are produced in a real generation queue, not instantly assembled from a template. The preparation time lets us craft a longer, more considered reading rather than a quick answer.',
+      q: 'How long does a report take?',
+      a: 'Just a few minutes. Each report is generated for you in a real generation queue rather than assembled from a template, so it is ready to read shortly after you request it.',
     },
     {
       q: 'What does the $1 trial include?',
@@ -106,11 +106,11 @@ const ZH: FaqCopy = {
     },
     {
       q: '我怎样获得深度报告？',
-      a: '选择一份报告，如需要则完善你的出生档案，我们就会为你生成。深度报告采用异步生成，大约 24 小时后送达你的账户。',
+      a: '选择一份报告，如需要则完善你的出生档案，我们就会为你生成。每份报告都为你单独撰写，几分钟内就会出现在你的账户里。',
     },
     {
-      q: '为什么报告要等 24 小时？',
-      a: '深度报告通过真实的生成队列制作，而不是用模板即时拼凑。这段准备时间让我们能写出更完整、更用心的解读，而不是一个草率的答案。',
+      q: '报告需要多久才能生成？',
+      a: '只需几分钟。每份报告都通过真实的生成队列为你单独创作，而不是用模板拼凑，所以提交后很快就能读到。',
     },
     {
       q: '$1 试用包含什么？',

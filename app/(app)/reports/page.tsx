@@ -62,7 +62,7 @@ export default async function ReportsPage() {
         })}
 
         <p className="mx-auto mt-12 max-w-md text-center text-xs leading-relaxed text-muted">
-          Reports are for entertainment and self-reflection only. Delivery takes about 24 hours.
+          Reports are for entertainment and self-reflection only. Each is generated for you and ready in minutes.
         </p>
       </div>
     </main>
