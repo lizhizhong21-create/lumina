@@ -11,9 +11,6 @@ import { generateReport, REPORT_PROMPT_VERSION } from '@/lib/ai/generate-report'
 import { reportMock } from '@/lib/ai/report-mock'
 import type { ReportGenerationInput } from '@/lib/ai/types'
 
-// Vercel 上给生成留出足够时间（一次大模型调用）
-export const maxDuration = 60
-
 export interface StartReportResult {
   ok: boolean
   demo: boolean
