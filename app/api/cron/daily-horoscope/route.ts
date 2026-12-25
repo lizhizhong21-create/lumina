@@ -40,20 +40,43 @@ export async function GET(req: NextRequest) {
     auth: { persistSession: false, autoRefreshToken: false },
   })
 
-  // 查出今天已生成的组合，跳过它们
-  const { data: existing } = await supabase
+  // 查出今天已生成的组合，跳过它们。
+  // 关键：先验证数据库连通性。若连不上，直接返回，绝不能进入下面的生成循环空烧 token。
+  const { data: existing, error: readError } = await supabase
     .from('horoscopes')
     .select('sign, locale')
     .eq('horoscope_date', date)
+  if (readError) {
+    return NextResponse.json({
+      date,
+      aborted: true,
+      reason: 'database_unreachable',
+      error: readError.message,
+      created: 0,
+    }, { status: 200 })
+  }
   const done = new Set((existing || []).map((r) => `${r.sign}:${r.locale}`))
 
   let created = 0
   let skipped = 0
   let failed = 0
+  let consecutiveFails = 0
   const errors: string[] = []
 
   for (const sign of ZODIAC_SIGNS) {
     for (const locale of coreLocales) {
+      // 连续 3 次写库失败 → 判定数据库不可用，立即熔断，避免继续空烧 token
+      if (consecutiveFails >= 3) {
+        return NextResponse.json({
+          date,
+          aborted: true,
+          reason: 'consecutive_write_failures',
+          created,
+          skipped,
+          failed,
+          errors: errors.slice(0, 10),
+        }, { status: 200 })
+      }
       const key = `${sign.key}:${locale}`
       if (done.has(key)) {
         skipped++
@@ -83,12 +106,15 @@ export async function GET(req: NextRequest) {
 
         if (error) {
           failed++
+          consecutiveFails++
           errors.push(`${key}: ${error.message}`)
         } else {
           created++
+          consecutiveFails = 0
         }
       } catch (err) {
         failed++
+        consecutiveFails++
         errors.push(`${key}: ${err instanceof Error ? err.message : String(err)}`)
       }
     }
