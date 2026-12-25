@@ -47,7 +47,7 @@ $$ language plpgsql;
 -- ========== 2/7 用户档案与权益 ==========
 create table if not exists public.profiles (
   id            uuid primary key references auth.users(id) on delete cascade,
-  email         text not null,
+  email         text,
   display_name  text,
   birth_date    date,
   birth_time    time,
@@ -73,7 +73,7 @@ create or replace function public.handle_new_user()
 returns trigger as $$
 begin
   insert into public.profiles (id, email)
-  values (new.id, new.email)
+  values (new.id, coalesce(new.email, ''))
   on conflict (id) do nothing;
   return new;
 end;
