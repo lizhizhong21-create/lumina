@@ -1,5 +1,14 @@
 // Airwallex Webhook 接收：验签 → 幂等去重 → 记事件 → 授予权益 → 快速返回 200。
 // 用原始 body 验签（不能在解析后再序列化）。
+//
+// 事件命名按 API 版本区分（官方文档 developer-tools/webhooks/listen-for-webhook-events/billing）：
+//   - 2025-06-16 及之后（本项目 webhook 版本 2025-08-29 属于此列）：
+//       一次性付款成功  payment_intent.succeeded
+//       订阅扣款成功    invoice.payment.paid / billing_transaction.succeeded
+//       订阅状态        subscription.created / in_trial / active / unpaid / modified / cancelled
+//       结账完成        billing_checkout.completed
+//       （注意：旧版 invoice.paid / invoice.payment_failed 在此版本已不存在）
+//   - 2025-04-25 及之前：invoice.paid / subscription.updated 等旧命名，仍做兼容兜底。
 import { NextResponse, type NextRequest } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { airwallexProvider } from '@/lib/payments/airwallex'
@@ -12,6 +21,38 @@ function adminClient() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key) return null
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
+}
+
+/**
+ * 从事件 data 里挖出我们结账时写入的 metadata。
+ * 不同事件的载体不同：payment_intent 事件 metadata 在 data 顶层；
+ * 订阅/发票事件 metadata 藏在 subscription / invoice / billing_transaction 里。
+ */
+function pickMetadata(data: Record<string, unknown>): Record<string, string> {
+  const top = (data.metadata as Record<string, string>) || {}
+  if (top.checkout_session_id || top.user_id) return top
+
+  for (const key of ['subscription', 'invoice', 'billing_transaction', 'payment_intent', 'billing_checkout']) {
+    const nested = (data[key] as { metadata?: Record<string, string> } | undefined)?.metadata
+    if (nested && (nested.checkout_session_id || nested.user_id)) return nested
+  }
+  return top
+}
+
+/** 从事件 data 里取各支付商 ID，做多层兜底（不同事件载体字段名不同）。 */
+function pickProviderIds(data: Record<string, unknown>): {
+  paymentId?: string
+  subscriptionId?: string
+} {
+  const paymentId =
+    (data.payment_intent_id as string | undefined) ||
+    (data.payment_id as string | undefined) ||
+    (data.id as string | undefined)
+  const subscriptionId =
+    (data.subscription_id as string | undefined) ||
+    ((data.subscription as { id?: string } | undefined)?.id) ||
+    ((data.subscription as { subscription_id?: string } | undefined)?.subscription_id)
+  return { paymentId, subscriptionId }
 }
 
 export async function POST(req: NextRequest) {
@@ -54,22 +95,30 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ received: true, duplicate: true })
   }
 
-  // 4. 识别成功的事件类型并授予权益
-  // Airwallex 事件名示例：billing_checkout.completed / payment_intent.succeeded / subscription.*.
-  // 具体以你后台 API 版本为准；这里兼容常见命名。
+  // 4. 识别「履约成功」事件（会授予权益）
   const name = event.name.toLowerCase()
   const isSuccess =
-    name.includes('billing_checkout') && (name.includes('completed') || name.includes('paid')) ||
-    name.includes('payment_intent') && name.includes('succeeded') ||
-    name.includes('invoice') && name.includes('paid')
+    name === 'payment_intent.succeeded' ||
+    name === 'invoice.payment.paid' ||
+    name === 'billing_transaction.succeeded' ||
+    name === 'billing_checkout.completed' ||
+    // 旧版本命名兜底（2025-04-25 及之前）
+    name === 'invoice.paid' ||
+    (name.includes('payment_intent') && name.includes('succeeded'))
+
+  // 5. 非成功但需要记录状态的订阅事件（只落库，不改权益）
+  const isSubscriptionStatus =
+    name === 'subscription.cancelled' ||
+    name === 'subscription.unpaid' ||
+    name === 'subscription.active' ||
+    name === 'subscription.in_trial' ||
+    name === 'subscription.modified'
 
   if (isSuccess) {
-    // 从 metadata 取我们写入的会话信息；不同事件中结构可能不同，做多层兜底
-    const metadata = (event.data as { metadata?: Record<string, string> }).metadata || {}
+    const metadata = pickMetadata(event.data)
     const checkoutSessionId = metadata.checkout_session_id
     const userId = metadata.user_id
-    const purpose = metadata.purpose as 'plan' | 'report' | undefined
-    const productCode = metadata.product_code
+    const { paymentId, subscriptionId } = pickProviderIds(event.data)
 
     if (checkoutSessionId && userId) {
       // 关键安全校验：只信我们自己库里的结账会话记录，不直接信事件里的 metadata。
@@ -106,8 +155,8 @@ export async function POST(req: NextRequest) {
         amountCents: session.amount_cents,
         currency: session.currency,
         provider: 'airwallex',
-        providerPaymentId: (event.data as { payment_intent_id?: string }).payment_intent_id,
-        providerSubscriptionId: (event.data as { subscription_id?: string }).subscription_id,
+        providerPaymentId: paymentId,
+        providerSubscriptionId: subscriptionId,
         eventId: event.id,
       })
       if (!result.ok) console.error('[Webhook] grant failed:', result.error)
@@ -116,11 +165,19 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // 5. 标记已处理
+  // 6. 订阅状态事件：记录到 webhook_events 的 last_error 字段便于排查（不直接改权益，
+  //    权益以 entitlements.expires_at 到期时间自然失效，取消/欠费由定时任务或对账处理）
+  if (isSubscriptionStatus) {
+    await admin.from('webhook_events').update({
+      last_error: `subscription_status:${name}`,
+    }).eq('id', inserted.id)
+  }
+
+  // 7. 标记已处理
   await admin.from('webhook_events').update({
     processed_at: new Date().toISOString(),
   }).eq('id', inserted.id)
 
-  // 6. 立即返回 200（防止 Airwallex 超时重试）
+  // 8. 立即返回 200（防止 Airwallex 超时重试）
   return NextResponse.json({ received: true })
 }
