@@ -1,9 +1,15 @@
 // Airwallex 空中云汇适配器（服务端专用）。
-// 实现依据 Airwallex 官方文档（2026-12 核对）：
+// 实现依据 Airwallex 官方文档 + 2026-12-25 对真实 API 的逐层实测：
 // - 认证：POST /api/v1/authentication/login，header x-api-key + x-client-id → token（30 分钟有效）
 // - 结账：POST /api/v1/billing/billing_checkouts/create → 返回 url（1 小时有效）
+//   实测必填校验顺序：① line_items[].price_id 须为 pri_ 前缀
+//     ② mode=PAYMENT 时须带 invoice_data（否则 validation_error）
+//     ③ 卖家有多个法律实体时 legal_entity_id 必填（否则报 "since the seller has multiple entities"）
+//   mode=SUBSCRIPTION 不校验 invoice_data，但传了也无害，故两种模式统一传。
 // - 验签：HMAC-SHA256(x-timestamp + 原始body, webhook_secret) 比对 x-signature
 // - 取消：POST /api/v1/billing/subscriptions/{id}/update 设 cancel_at_period_end
+// 权限注意：Scoped 密钥无 Admin，查询类接口（payment_accounts/legal_entities 等）一律 401，
+//   legal_entity_id 与 payment account id 只能从后台界面取，环境变量人工填写。
 // 所有密钥只在服务端使用，绝不进前端。
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import type {
@@ -85,6 +91,11 @@ export const airwallexProvider: PaymentProvider = {
         linked_payment_account_id: paymentAccountId,
         success_url: req.successUrl,
         back_url: req.cancelUrl,
+        // PAYMENT 模式必须带 invoice_data（实测：缺失会返回 validation_error）
+        invoice_data: {
+          name: req.email || 'Gelstrix Customer',
+          email: req.email || undefined,
+        },
         line_items: [{ price_id: priceIdFor(req), quantity: 1 }],
         metadata: {
           checkout_session_id: req.checkoutSessionId,
