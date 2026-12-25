@@ -3,6 +3,7 @@ import { BottomNav } from '@/components/layout/BottomNav'
 import { Footer } from '@/components/layout/Footer'
 import { LocaleSwitcher } from '@/components/layout/LocaleSwitcher'
 import TrackingInit from '@/components/TrackingInit'
+import TrackingPing from '@/components/TrackingPing'
 import { isRTL, type Locale } from '@/lib/i18n'
 import { currentLocale, hreflangAlternates, SITE_URL } from '@/lib/seo-locale'
 import './globals.css'
@@ -83,6 +84,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={locale} dir={dir}>
       <body>
         <TrackingInit />
+        <TrackingPing />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

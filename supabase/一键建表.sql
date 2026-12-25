@@ -415,10 +415,30 @@ drop policy if exists "compatibility_select_own" on public.compatibility_reads;
 create policy "compatibility_select_own" on public.compatibility_reads
   for select using (user_id is null or auth.uid() = user_id);
 
--- webhook_events / jobs 无 policy：仅 service_role 可访问，前端无权访问
+-- webhook_events / jobs / visits 无 policy：仅 service_role 可访问，前端无权访问
+
+-- ========== 访问统计表（0009）==========
+create table if not exists public.visits (
+  id bigserial primary key,
+  created_at timestamptz not null default now(),
+  visit_date date not null default (timezone('utc', now()))::date,
+  country_code text,
+  country_region text,
+  city text,
+  path text not null default '/',
+  locale text,
+  referrer_host text,
+  device text,
+  is_bot boolean not null default false,
+  visitor_hash text
+);
+create index if not exists visits_created_at_idx on public.visits (created_at desc);
+create index if not exists visits_date_country_idx on public.visits (visit_date, country_code);
+create index if not exists visits_visitor_hash_idx on public.visits (visitor_hash);
+alter table public.visits enable row level security;
 
 
--- ========== 验证：应返回 14 行，即建表成功 ==========
+-- ========== 验证：应返回 15 行，即建表成功 ==========
 select table_name as "已建好的表"
 from information_schema.tables
 where table_schema = 'public' and table_type = 'BASE TABLE'

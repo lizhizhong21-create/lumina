@@ -5,6 +5,7 @@ import MasterGuide from '@/components/brand/MasterGuide'
 import { getLocale } from '@/lib/locale-server'
 
 // 首页主打内容词（品牌词对新站无搜索量）。hreflang/canonical 由 layout 统一注入。
+// 面向海外市场，只保留英文关键词，不放中文词。
 export const metadata: Metadata = {
   title: 'Daily Horoscope, Tarot & Zodiac Compatibility | Lumina',
   description:
@@ -12,7 +13,6 @@ export const metadata: Metadata = {
   keywords: [
     'daily horoscope', 'horoscope today', 'zodiac signs', 'tarot reading',
     'love horoscope', 'career horoscope', 'compatibility', 'birth chart',
-    '十二星座', '每日运势', '塔罗', '星座配对',
   ],
 }
 
