@@ -4,6 +4,7 @@ import { Footer } from '@/components/layout/Footer'
 import { LocaleSwitcher } from '@/components/layout/LocaleSwitcher'
 import TrackingInit from '@/components/TrackingInit'
 import TrackingPing from '@/components/TrackingPing'
+import { Analytics } from '@vercel/analytics/next'
 import { isRTL, type Locale } from '@/lib/i18n'
 import { currentLocale, hreflangAlternates, SITE_URL } from '@/lib/seo-locale'
 import './globals.css'
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <TrackingInit />
         <TrackingPing />
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
