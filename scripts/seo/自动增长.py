@@ -135,7 +135,7 @@ def is_brand(k: str) -> bool:
     return any(b in kl for b in BRAND_BLOCK)
 
 
-def call_ai(env: dict, prompt: str, system: str, max_tokens: int = 5000) -> dict | None:
+def call_ai(env: dict, prompt: str, system: str, max_tokens: int = 6500) -> dict | None:
     base = env.get('AI_BASE_URL', 'https://api.openai.com/v1').rstrip('/')
     model = env.get('AI_MODEL', 'gpt-4o-mini')
     key = env.get('OPENAI_API_KEY', '')
@@ -184,8 +184,8 @@ Return ONLY valid JSON with exactly these keys:
   "meta_description": "150-160 chars if Latin script, includes primary keyword",
   "h1": "natural headline with primary keyword",
   "lead": "60-100 words directly answering the query",
-  "sections": [{"heading": "...", "body": "120-200 words"}],  // 3-4 sections
-  "faq": [{"q": "...", "a": "40-70 words"}]                   // 3-4 questions
+  "sections": [{"heading": "...", "body": "100-150 words"}],  // exactly 3 sections
+  "faq": [{"q": "...", "a": "35-60 words"}]                   // exactly 3 questions
 }"""
 
 
@@ -198,7 +198,7 @@ Page topic slug: {slug}
 
 Write a comprehensive, genuinely useful guide targeting this exact query.
 - Cover what it means, how it is commonly interpreted, practical context, and common misconceptions.
-- Include 3-4 sections and 3-4 FAQ entries matching real "People Also Ask" questions.
+- Include exactly 3 sections and 3 FAQ entries matching real "People Also Ask" questions. Keep it concise so the JSON completes cleanly.
 - Write naturally in {lang} — do NOT translate English phrasing mechanically.
 - Mention gently that Gelstrix offers daily horoscopes, tarot readings and compatibility reflections where relevant, without hard selling.
 Return ONLY JSON."""

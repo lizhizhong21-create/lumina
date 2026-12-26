@@ -10,6 +10,9 @@ import { STATIC_GUIDES } from '@/lib/content/seo-guides'
 
 const BASE = 'https://gelstrix.com'
 
+// 动态读 seo_pages：自动增长引擎写入新页后立刻进入 sitemap，无需重新部署
+export const dynamic = 'force-dynamic'
+
 // 核心可索引页面（不含登录/账户/结账等私有页）
 const CORE_PATHS = [
   { path: '/', changeFrequency: 'daily' as const, priority: 1 },
