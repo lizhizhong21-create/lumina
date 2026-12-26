@@ -462,7 +462,35 @@ create index if not exists seo_pages_keyword_idx on public.seo_pages (primary_ke
 alter table public.seo_pages enable row level security;
 -- 无 policy：仅 service_role 可读写，前端无权伪造 SEO 页面
 
--- ========== 验证：应返回 16 行，即建表成功 ==========
+-- ========== AI 调用观测表（0011）==========
+create table if not exists public.ai_call_logs (
+  id bigserial primary key,
+  purpose text not null,
+  prompt_version text not null,
+  model text,
+  success boolean not null,
+  latency_ms integer,
+  error text,
+  user_id uuid,
+  created_at timestamptz not null default now()
+);
+create index if not exists ai_call_logs_created_at_idx on public.ai_call_logs (created_at desc);
+create index if not exists ai_call_logs_version_idx on public.ai_call_logs (purpose, prompt_version);
+alter table public.ai_call_logs enable row level security;
+
+-- ========== 个人 AI 日运缓存（0011）==========
+create table if not exists public.personal_horoscopes (
+  id bigserial primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  horoscope_date date not null,
+  prompt_version text not null,
+  content_json jsonb not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, horoscope_date, prompt_version)
+);
+alter table public.personal_horoscopes enable row level security;
+
+-- ========== 验证：应返回 18 行，即建表成功 ==========
 select table_name as "已建好的表"
 from information_schema.tables
 where table_schema = 'public' and table_type = 'BASE TABLE'

@@ -1,6 +1,7 @@
 import { format } from 'date-fns'
 import type { Metadata } from 'next'
 import { MoonStar, Clock3 } from 'lucide-react'
+import { LocaleLink } from '@/components/layout/LocaleLink'
 import { SignSwitcher } from '@/components/horoscope/SignSwitcher'
 import { DimensionCard } from '@/components/horoscope/DimensionCard'
 import { PaywallGate } from '@/components/horoscope/PaywallGate'
@@ -14,6 +15,9 @@ import {
   isValidSign, getSign, signName, type SignKey,
 } from '@/lib/astrology/signs'
 import type { HoroscopeDimensionKey } from '@/lib/ai/schema'
+import { buildPersonalChart } from '@/lib/astrology/personal'
+import { personalizeHoroscope } from '@/lib/personalization/engine'
+import { getBirthProfile } from '@/lib/personalization/profile'
 
 export const dynamic = 'force-dynamic'
 
@@ -45,11 +49,21 @@ export default async function HoroscopePage({
   const today = format(new Date(), 'yyyy-MM-dd')
   const dateLabel = format(new Date(), DATE_FORMATS[locale] || DATE_FORMATS.en)
 
-  // 并行取运势与权益，互不阻塞。getDailyHoroscope 只读缓存，绝不调 AI，页面秒开。
-  const [{ content, source }, entitlement] = await Promise.all([
+  // 并行取运势、权益与出生档案，互不阻塞。getDailyHoroscope 只读缓存，绝不调 AI，页面秒开。
+  const [{ content: baseContent, source }, entitlement, profile] = await Promise.all([
     getDailyHoroscope(sign, today, locale),
     getEntitlement(),
+    getBirthProfile(),
   ])
+
+  // 个性化层：有出生档案时按真实月亮/上升/当日过境重排维度并更换幸运牌。
+  // 纯本地星历计算，零 token、毫秒级；无档案（含搜索引擎爬虫）看到完整通用底座。
+  const chart = profile?.birth_date ? buildPersonalChart(profile, new Date(today + 'T12:00:00Z')) : null
+  const personalized = chart && chart.personalized
+    ? personalizeHoroscope(baseContent, chart, locale)
+    : null
+  const content = personalized?.content || baseContent
+  const zh = locale === 'zh'
 
   const zodiac = getSign(sign)
   const isPro = entitlement.isPro
@@ -88,6 +102,37 @@ export default async function HoroscopePage({
         <section className="mt-7">
           <SignSwitcher current={sign} locale={locale} />
         </section>
+
+        {/* 个人星盘层：同一星座、不同月亮/上升/过境的用户看到不同的重点与导语 */}
+        {personalized ? (
+          <section className="mt-6 rounded-card border border-brand-100 bg-brand-50/60 p-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-brand-600">
+              ✦ {zh ? '为你定制 · 个人星盘' : 'Personalised for your chart'}
+            </p>
+            <h2 className="mt-2 font-display text-lg font-semibold text-ink">
+              {personalized.brief.headline}
+            </h2>
+            <p className="mt-2 text-sm leading-7 text-ink/80">{personalized.brief.intro}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {personalized.brief.focusLabels.map((label) => (
+                <span key={label} className="rounded-full bg-white px-3 py-1 text-[11px] text-brand-700 shadow-sm">
+                  {label}
+                </span>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section className="mt-6 rounded-card border border-brand-100 bg-brand-50/60 p-4">
+            <p className="text-xs leading-6 text-ink/75">
+              {zh
+                ? '填写出生日期、时间与地点，即可按你的真实月亮与上升星座生成专属今日重点。'
+                : 'Add your birth date, time and place to see a daily reading shaped by your real Moon and rising sign.'}{' '}
+              <LocaleLink href="/onboarding" className="font-medium text-brand-600 underline">
+                {zh ? '完善出生档案 →' : 'Complete your birth profile →'}
+              </LocaleLink>
+            </p>
+          </section>
+        )}
 
         {/* 六维度运势 */}
         <section className="mt-6 space-y-4">

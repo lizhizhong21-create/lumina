@@ -102,6 +102,19 @@ EXTRA_SEEDS = {
     'it': ['significato tarocchi il matto', 'compatibilità segni ariete toro'],
 }
 
+# 个性化维度词：与站内「太阳/月亮/上升 + 当日过境」个人星盘引擎联动，
+# 把用户最关心的个人化问题转成可被搜索承接的长尾内容
+PERSONALIZATION_SEEDS = {
+    'en': ['love horoscope today aries', 'sun moon rising sign meaning', 'aries moon sign', 'aries rising sign'],
+    'de': ['tageshoroskop liebe widder', 'sonne mond ascendens bedeutung'],
+    'fr': ['horoscope amour bélier aujourd hui', 'signification soleil lune ascendant'],
+    'es': ['horóscopo de hoy aries amor', 'significado sol luna ascendente'],
+    'pt': ['horóscopo de hoje áries amor', 'sol lua ascendente significado'],
+    'id': ['ramalan zodiak aries hari ini cinta', 'arti matahari bulan ascendant'],
+    'zh-CN': ['白羊座今日爱情运势', '太阳月亮上升星座是什么意思'],
+    'ja': ['牡羊座 今日の恋愛運', '太陽 月 上昇星座 意味'],
+}
+
 
 def classify(keyword: str) -> str:
     k = keyword.lower()
@@ -135,7 +148,7 @@ def main():
 
     collected = {}
     for m in MARKETS:
-        seeds = list(m['seeds']) + EXTRA_SEEDS.get(m['hl'], [])
+        seeds = list(m['seeds']) + EXTRA_SEEDS.get(m['hl'], []) + PERSONALIZATION_SEEDS.get(m['hl'], [])
         for seed in seeds:
             # 英语加提问/商业前缀扩大长尾；非英语只查原词（避免重复请求）
             prefixes = ('', 'what is ', 'best ') if m['hl'].startswith('en') else ('',)

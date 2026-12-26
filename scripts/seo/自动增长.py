@@ -80,6 +80,7 @@ TOPICS = {
     'rising-sign': ['rising sign', 'ascendant', 'ascendente', '上升星座'],
     'zodiac-sign-dates': ['zodiac signs dates', 'signos zodiacales fechas', 'dates des signes'],
     'love-horoscope': ['love horoscope', 'horoscope amour', 'horóscopo del amor', 'horóscopo do amor', 'horoskop liebe'],
+    'sun-moon-rising': ['sun moon rising', 'soleil lune ascendant', 'sol luna ascendente', 'sonne mond ascendens', 'matahari bulan ascendant', '太阳月亮上升', '太陽 月 上昇'],
 }
 
 SIGN_ALIASES = {
@@ -127,6 +128,10 @@ def slug_for(keyword: str) -> str | None:
     signs = [s for s, aliases in SIGN_ALIASES.items() if any(a in k for a in aliases)]
     if ('compat' in k or 'kecocokan' in k or 'keserasian' in k or '相性' in k or '配对' in k) and len(set(signs)) >= 2:
         return f'compatibility-{sorted(set(signs))[0]}-{sorted(set(signs))[1]}'
+    # 个性化维度词：单星座 + 爱情运势 → 专属长尾页，与站内个人星盘「今日重点」呼应
+    love_signal = ['love horoscope', 'horoskop liebe', 'horoscope amour', 'horóscopo', 'horóscopo de hoje', 'ramalan zodiak', '爱情运势', '恋愛運']
+    if any(s in k for s in love_signal) and len(set(signs)) == 1:
+        return f'love-horoscope-{signs[0]}'
     return None
 
 
