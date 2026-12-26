@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: { params: { sign: string } })
   const zh = locale === 'zh'
   const name = signName(params.sign as never, locale) || guide.key
   const title = zh
-    ? `${name}：性格、爱情、事业与转运解读 | Lumina`
-    : `${name} — Personality, Love, Career & Luck | Lumina`
+    ? `${name}：性格、爱情、事业与转运解读`
+    : `${name} — Personality, Love, Career & Luck`
   const description = zh
     ? `${name}的完整指南：了解${name}的性格特质、爱情观、事业方向、身心平衡与转运小建议。内容仅供娱乐与自我反思。`
     : `A gentle guide to ${name}: personality traits, love style, career strengths, wellbeing and simple ideas for good fortune. For entertainment and self-reflection.`

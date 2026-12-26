@@ -1,6 +1,7 @@
 // 动态站点地图。Google/Bing 靠它发现所有页面。
 // 每种语言一个独立 URL，并用 xhtml:link 声明 hreflang（Google 官方三种等效方式之一）。
 import type { MetadataRoute } from 'next'
+import { createClient } from '@supabase/supabase-js'
 import { REPORTS } from '@/lib/reports/catalog'
 import { SIGN_GUIDES } from '@/lib/content/sign-guides'
 import { CORE_TOPICS } from '@/lib/content/astrology-core'
@@ -20,7 +21,7 @@ const CORE_PATHS = [
   { path: '/astrology', changeFrequency: 'weekly' as const, priority: 0.7 },
 ]
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
   const pages: MetadataRoute.Sitemap = []
 
@@ -75,6 +76,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const key of signKeys) {
     addLean(`/year/${key}`, 0.5)
     for (let m = 1; m <= 12; m++) addLean(`/month/${key}?month=${m}`, 0.4)
+  }
+
+  // 动态 SEO 指南页：由 scripts/seo/自动增长.py 持续写入 seo_pages 表。
+  // 数据库不可用时静默跳过，绝不影响主 sitemap。
+  try {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+    if (url && key) {
+      const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
+      const { data } = await admin.from('seo_pages')
+        .select('slug,locale,updated_at')
+        .eq('status', 'published')
+        .limit(2000)
+      // 只把实际存在的语言版本写进 hreflang，避免指向不存在的 404 页面
+      const bySlug = new Map<string, Record<string, string>>()
+      for (const row of data || []) {
+        const langs = bySlug.get(row.slug) || {}
+        langs[row.locale] = `${BASE}/${row.locale}/guide/${row.slug}`
+        bySlug.set(row.slug, langs)
+      }
+      for (const row of data || []) {
+        const languages = { ...bySlug.get(row.slug) }
+        if (languages.en) languages['x-default'] = languages.en
+        pages.push({
+          url: `${BASE}/${row.locale}/guide/${row.slug}`,
+          lastModified: row.updated_at || now.toISOString(),
+          changeFrequency: 'monthly',
+          priority: 0.7,
+          alternates: { languages },
+        })
+      }
+    }
+  } catch {
+    // 表尚未创建时忽略，不影响主 sitemap
   }
 
   return pages

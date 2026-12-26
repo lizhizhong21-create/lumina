@@ -8,7 +8,7 @@ import {
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Tarot & Astrology Reports — Love, Chart & Luck | Lumina',
+  title: 'Tarot & Astrology Reports — Love, Chart & Luck',
   description:
     '12 in-depth AI reports: soulmate portrait, ex tarot, natal chart, numerology, annual forecast and more. Written around your details, delivered with care.',
   keywords: [

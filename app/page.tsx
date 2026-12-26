@@ -7,7 +7,7 @@ import { getLocale } from '@/lib/locale-server'
 // 首页主打内容词（品牌词对新站无搜索量）。hreflang/canonical 由 layout 统一注入。
 // 面向海外市场，只保留英文关键词，不放中文词。
 export const metadata: Metadata = {
-  title: 'Daily Horoscope, Tarot & Zodiac Compatibility | Lumina',
+  title: 'Daily Horoscope, Tarot & Zodiac Compatibility',
   description:
     'Gentle daily horoscopes for all 12 zodiac signs, AI tarot readings, love and career insights, and star sign compatibility. For self-reflection — never a prediction.',
   keywords: [

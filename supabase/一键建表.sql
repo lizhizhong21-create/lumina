@@ -437,8 +437,32 @@ create index if not exists visits_date_country_idx on public.visits (visit_date,
 create index if not exists visits_visitor_hash_idx on public.visits (visitor_hash);
 alter table public.visits enable row level security;
 
+-- ========== 动态 SEO 内容页表（0010）==========
+create table if not exists public.seo_pages (
+  id bigserial primary key,
+  slug text not null,
+  locale text not null,
+  country text,
+  primary_keyword text not null,
+  secondary_keywords text[] not null default '{}',
+  title text not null,
+  meta_description text not null,
+  h1 text not null,
+  lead text not null,
+  sections jsonb not null default '[]'::jsonb,
+  faq jsonb not null default '[]'::jsonb,
+  status text not null default 'published',
+  source text not null default 'auto',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (locale, slug)
+);
+create index if not exists seo_pages_status_locale_idx on public.seo_pages (status, locale);
+create index if not exists seo_pages_keyword_idx on public.seo_pages (primary_keyword);
+alter table public.seo_pages enable row level security;
+-- 无 policy：仅 service_role 可读写，前端无权伪造 SEO 页面
 
--- ========== 验证：应返回 15 行，即建表成功 ==========
+-- ========== 验证：应返回 16 行，即建表成功 ==========
 select table_name as "已建好的表"
 from information_schema.tables
 where table_schema = 'public' and table_type = 'BASE TABLE'

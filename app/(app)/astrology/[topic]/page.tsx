@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: { topic: string } }
   if (!topic) return {}
   const locale = await currentLocale()
   const zh = locale === 'zh'
-  const title = zh ? `${topic.title} | Lumina` : `${topic.titleEn} | Lumina`
+  const title = zh ? topic.title : topic.titleEn
   const description = zh ? topic.intro : topic.introEn
   const alt = await hreflangAlternates()
   const url = `${SITE_URL}/${locale}/astrology/${topic.slug}`

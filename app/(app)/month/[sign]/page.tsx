@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: { params: { sign: string; mon
   const name = signName(params.sign as never, locale)
   const monthName = zh ? MONTHS_ZH[m - 1] : MONTHS_EN[m - 1]
   const title = zh
-    ? `${m}月${name}运势解读 | Lumina`
-    : `${monthName} ${name} Horoscope — Love, Career & Luck | Lumina`
+    ? `${m}月${name}运势解读`
+    : `${monthName} ${name} Horoscope — Love, Career & Luck`
   const description = zh
     ? `${monthName}${name}的月度星运：爱情、事业、财运与身心能量提示。温柔二次元风格，仅供娱乐与自我反思。`
     : `${monthName} horoscope for ${name}: love, career, money and wellbeing vibes. A gentle monthly companion for self-reflection.`

@@ -19,7 +19,7 @@ export const dynamic = 'force-dynamic'
 
 // 每日运势页主打「星座 + 运势 / 事业 / 爱情 / 财运」内容词。
 export const metadata: Metadata = {
-  title: 'Daily Horoscope — Love, Career & Luck by Sign | Lumina',
+  title: 'Daily Horoscope — Love, Career & Luck by Sign',
   description:
     'Your daily horoscope across love, career, wellness, mood, travel and luck for all 12 zodiac signs. A gentle companion for self-reflection — never a prediction.',
   keywords: [

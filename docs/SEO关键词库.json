@@ -1,0 +1,6913 @@
+{
+  "generated_at": "2026-12-26T08:56:07.125603+00:00",
+  "source": "Google Autocomplete (hl/gl 按目标国家)",
+  "total": 861,
+  "by_country": {
+    "AU": 22,
+    "BR": 61,
+    "CA": 66,
+    "DE": 50,
+    "ES": 49,
+    "FR": 62,
+    "GB": 124,
+    "ID": 34,
+    "IN": 13,
+    "IT": 35,
+    "JP": 33,
+    "MX": 27,
+    "MY": 5,
+    "PH": 7,
+    "SG": 22,
+    "US": 251
+  },
+  "keywords": [
+    {
+      "keyword": "astrology love compatibility",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "astrology love compatibility chart",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "best love compatibility zodiac signs",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "best love match astrology",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "horoscope today australia",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today sagittarius",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today vogue",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "love compatibility astrology",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love compatibility astrology birth chart",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love compatibility astrology by birth date",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love compatibility astrology cafe",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love compatibility astrology calculator",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love compatibility astrology chart",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love compatibility astrology free",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love compatibility astrology reddit",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love compatibility astrology test",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love compatibility horoscopes",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "love match astrology",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "relationship compatibility astrology",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "tarot card meanings rider waite",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings the lovers",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what is the best astrology love compatibility",
+      "locale": "en",
+      "country": "AU",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "love compatibility astrology"
+    },
+    {
+      "keyword": "best psychic reading online",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best psychic reading online free",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best tarot reader online",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best tarot reader online free",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best tarot reader online india",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best tarot reader online reddit",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best tarot reading online",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best tarot reading online free",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best tarot reading online free reddit",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best tarot reading online reddit",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "best zodiac sign dates",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best zodiac sign to date a cancer",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best zodiac sign to date a gemini",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best zodiac sign to date a libra",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best zodiac sign to date a sagittarius",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best zodiac sign to date a scorpio",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best zodiac sign to date as a pisces",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best zodiac sign to date for aquarius",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best zodiac sign to date women",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best zodiac signs daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily horoscope today cancer",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily horoscope today capricorn",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily horoscope today gemini",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily horoscope today leo",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily horoscope today libra",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily horoscope today pisces",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily horoscope today scorpio",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily horoscope today taurus",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily horoscope today virgo",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "daily record horoscopes today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "is tarot reading online accurate",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "is tarot reading real",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "online tarot reading near me",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online ai",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online course",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online free",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online free accurate",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online free hindi",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online free yes or no",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online love",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online reddit",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "tarot reading online yes or no",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "what is aquarius daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is aries daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is leo's daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is libra's daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is my daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is pisces daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is sagittarius daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is scorpio's daily horoscope for today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is star sign dates",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "what is the daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is the most accurate tarot reading online",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot reading online"
+    },
+    {
+      "keyword": "what is virgo daily horoscope today",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope today"
+    },
+    {
+      "keyword": "what is zodiac sign dates",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates 2026",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates and elements",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates and meaning",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates and months",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates chinese",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates in order",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates ml",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates mlbb",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "zodiac sign dates new",
+      "locale": "en",
+      "country": "CA",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac sign dates"
+    },
+    {
+      "keyword": "best cancer horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "best free monthly horoscopes",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "best horoscope daily",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "best horoscope daily app",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "best horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "best leo horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "best monthly astrology forecast",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "best monthly horoscope reddit",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "best monthly horoscope sites",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "best monthly horoscopes",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "best pisces horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "best sagittarius horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "best star sign compatibility",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best star sign compatibility for aquarius",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best star sign compatibility for aries",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best star sign compatibility for cancer",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best star sign compatibility for capricorn",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best star sign compatibility for leo",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best star sign compatibility for pisces",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best star sign compatibility for scorpio",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best star sign compatibility for taurus",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best star sign compatibility for virgo",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "best tarot card meaning app",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meaning"
+    },
+    {
+      "keyword": "best tarot cards with meanings printed on them",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meaning"
+    },
+    {
+      "keyword": "best tarot spread for a love reading",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best tarot spread for career",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best tarot spread for career advice",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best tarot spread for future",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best tarot spread for general reading",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best tarot spread for love",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best tarot spread for relationships",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best tarot spreads",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best tarot spreads for beginners",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best tarot spreads for guidance",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "best virgo horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "daily and monthly horoscope",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today aquarius",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today cancer",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today leo",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today libra",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today love",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today pisces",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today scorpio",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today taurus",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "horoscope today telugu",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "is star sign compatibility real",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "libra best horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "monthly horoscope",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "monthly horoscope 2026",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "monthly horoscope by date of birth",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "monthly horoscope in hindi",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "monthly horoscope in kannada",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "monthly horoscope in telugu",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "monthly horoscope in urdu",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "monthly horoscope november 2026",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "monthly horoscope october 2026",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "monthly horoscope scorpio",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "star sign compatibility",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "star sign compatibility aries",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "star sign compatibility calculator",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "star sign compatibility capricorn",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "star sign compatibility chart",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "star sign compatibility friendship",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "star sign compatibility leo",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "star sign compatibility sagittarius",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "star sign compatibility taurus",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "star sign compatibility test",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "tarot card meaning in hindi",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meaning"
+    },
+    {
+      "keyword": "tarot card meaning the moon",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meaning"
+    },
+    {
+      "keyword": "tarot card meaning the star",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meaning"
+    },
+    {
+      "keyword": "tarot spread for career",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "tarot spread for guidance",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "tarot spread ideas",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "tarot spread online",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "tarot spreads",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "tarot spreads for beginners",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "tarot spreads for love",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "tarot spreads for relationships",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "tarot spreads for self",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "tarot spreads for the future",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "top horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "top monthly horoscope",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what is cancer zodiac sign compatibility",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "what is horoscope today",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is horoscope today for aquarius",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is horoscope today for cancer",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is horoscope today for capricorn",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is horoscope today for gemini",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is horoscope today for leo",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is horoscope today for libra",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is horoscope today for pisces",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is horoscope today for scorpio",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is horoscope today for taurus",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "horoscope today"
+    },
+    {
+      "keyword": "what is monthly horoscope",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what is my chinese zodiac sign compatibility",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "what is my monthly horoscope",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what is pisces monthly horoscope",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what is star sign compatibility in snapchat",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "what is tarot card meaning",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meaning"
+    },
+    {
+      "keyword": "what is tarot reading",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is tarot reading and how does it work",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is tarot reading cards",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is tarot reading in astrology",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is tarot reading in hindi",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is tarot reading in islam",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is tarot reading in kannada",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is tarot reading in malayalam",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is tarot spread",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is the best star sign compatibility",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "what is the best zodiac sign compatibility",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "what is the monthly horoscope for aquarius",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what is the monthly horoscope for aries",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what is the star tarot card meaning",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meaning"
+    },
+    {
+      "keyword": "what is the tarot spread in agatha all along",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot spread"
+    },
+    {
+      "keyword": "what is the world tarot card meaning",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meaning"
+    },
+    {
+      "keyword": "what is the worst zodiac sign compatibility",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "what is this month's horoscope sign",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what is zodiac sign compatibility",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "what month is horoscope cancer",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what month is horoscope leo",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what month is horoscope scorpio",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what month is horoscope virgo",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "monthly horoscope"
+    },
+    {
+      "keyword": "what zodiac sign compatibility with libra",
+      "locale": "en",
+      "country": "GB",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "star sign compatibility"
+    },
+    {
+      "keyword": "are daily horoscopes accurate",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "aries and taurus compatibility chart",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries and taurus compatibility for marriage",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus compatibility friends",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus compatibility friendship",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus compatibility love",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus compatibility percentage",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus compatibility reddit",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus cusp best compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus cusp compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus match",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries taurus relationship",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "aries vs taurus compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "best astrology chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "best birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "best birth chart calculator app",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "best birth chart calculator free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "best birth chart calculator reddit",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "best daily horoscope",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "best daily horoscope app",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "best daily horoscope app free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "best daily horoscope email",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "best daily horoscope free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "best daily horoscope reddit",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "best daily horoscopes uk",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "best free astrology birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "best free birth chart calculator reddit",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "best free tarot reading",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "best free tarot reading app",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "best free tarot reading app for iphone",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "best free tarot reading love",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "best free tarot reading online",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "best free tarot reading online reddit",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "best free tarot reading online yes or no",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "best free tarot reading reddit",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "best free tarot reading website",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "best natal chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "best natal chart calculator free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "best natal chart calculator reddit",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "best natal chart interpretation free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "best tarot card explanation book",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "best tarot card interpretation app",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "best tarot card interpretation book",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "best tarot card meaning book",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "best tarot card meaning website",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "best tarot card meanings",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "best tarot card meanings app",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "best tarot card meanings reddit",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "best vedic birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "best vedic birth chart calculator free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "best zodiac compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac compatibility calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac compatibility for aquarius",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac compatibility for cancer",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac compatibility for capricorn",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac compatibility for libra",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac compatibility for pisces",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac compatibility for scorpio",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac compatibility for taurus",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac compatibility for virgo",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "best zodiac sign to date a leo",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "best zodiac sign to date a taurus",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "best zodiac sign to date men",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "best zodiac signs to date",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "biddy tarot the fool meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator astro seek",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator astrology",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator cafe astrology",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator chiron",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator explained",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator free astrology",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free astrology online reading",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free no email",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free no sign up",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free online",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free reddit",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free report",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free tamil",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free uk",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free vedic",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator free with houses",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "birth chart calculator sun moon rising",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator vedic",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "birth chart calculator with houses",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "can i get a free tarot reading online",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "compare birth charts free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "daily horoscope",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope aquarius",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope cancer",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope capricorn",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope december 25 2026",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope libra",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope sagittarius",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope scorpio",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope virgo",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "free tarot reading",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading 10 card spread",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading by date of birth",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading facade",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading for today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading llewellyn",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading love",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading near me",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading online",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading trusted tarot",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading with explanation",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "free tarot reading yes or no",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "good birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "good free tarot reading",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "good tarot card meanings",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "how do you calculate your birth chart",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "how to get a free tarot reading",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "is the fool tarot card a yes or no",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "love horoscope today aquarius",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "love horoscope today cancer",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "love horoscope today capricorn",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "love horoscope today hindustan times",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "love horoscope today leo",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "love horoscope today pisces",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "love horoscope today scorpio",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "love horoscope today taurus",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "love horoscope today virgo",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "most accurate daily horoscopes",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "most accurate free birth chart",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator free"
+    },
+    {
+      "keyword": "reliable daily horoscope",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "tarot card meanings",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings book",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings cheat sheet",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings list",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings major arcana",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings pdf",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings simplified",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings the tower",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings upright and reversed",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings yes or no",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card the fool meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "tarot card the fool meaning in hindi",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "tarot reading the fool meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "tarot the fool meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "tarot the fool meaning in love",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "tarot the fool meaning reversed",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "tarot the magician meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "tarot the magician meaning love",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "thoth tarot the fool meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "top tarot card meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what are the tarot card meanings in phasmophobia",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what does my astrology chart say about me",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about 2026",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about children",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about love",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about marriage",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about me",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about me free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about my career",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about my future",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about my love life",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my birth chart say about today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does my natal chart say about me",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "what does my birth chart say"
+    },
+    {
+      "keyword": "what does tarot the fool mean",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "what does the fool mean in tarot reading",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "what does the fool reversed mean in tarot",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "what is a reversed tarot card meanings",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what is aquarius zodiac sign dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what is aries and taurus compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "what is aries love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is aries zodiac sign dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what is astrology compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what is birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "what is cancer zodiac sign dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what is capricorn's love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is chinese zodiac compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what is daily horoscope",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is gemini zodiac sign dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what is gemini's love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is horoscope compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what is leo zodiac sign dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what is leo's love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is libra zodiac sign dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what is libra's love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is my birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "what is my love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is pisces love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is pisces zodiac sign dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what is sagittarius love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is scorpio zodiac sign dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what is scorpio's love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is star sign compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what is tarot card meanings",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what is tarot card reading free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "what is tarot reading meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what is taurus love horoscope today",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "love horoscope today"
+    },
+    {
+      "keyword": "what is taurus zodiac sign dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what is temperance tarot card meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what is the best birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "what is the best free birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "what is the best free tarot reading",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "what is the fool tarot card meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot the fool meaning"
+    },
+    {
+      "keyword": "what is the magician tarot card meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what is the moon tarot card meaning",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what is the most accurate birth chart calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "birth chart calculator"
+    },
+    {
+      "keyword": "what is today's horoscope",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is today's horoscope for aquarius",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is today's horoscope for aries",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is today's horoscope for capricorn",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is today's horoscope for gemini",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is today's horoscope for pisces",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is today's horoscope for sagittarius",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is today's horoscope for scorpio",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is today's horoscope for taurus",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "what is zodiac compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what is zodiac compatibility ff tactics",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what is zodiac signs dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "what tarot card meaning love",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what tarot card meaning strength",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what tarot card meaning victory",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "what zodiac is compatible with cancer",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what zodiac is compatible with gemini",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what zodiac is compatible with scorpio",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what zodiac is compatible with virgo",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "what zodiac signs go best together",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "where can i get a free tarot reading",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "free tarot reading"
+    },
+    {
+      "keyword": "which month has the best zodiac sign",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "who is aries taurus cusp compatible with",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "aries taurus compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility by birthday",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility by date of birth",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility calculator",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility calculator for marriage",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility calculator free",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "transactional",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility chart",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility chart sagittarius",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility friendship",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility test",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac signs dates",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates 2026",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates and elements",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates and meanings",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates and personality traits",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates best matches",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "commercial",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates by month",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates by month in order",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates chinese",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates in order",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "zodiac signs dates rising and moon",
+      "locale": "en",
+      "country": "US",
+      "tier": 1,
+      "intent": "informational",
+      "seed": "zodiac signs dates"
+    },
+    {
+      "keyword": "compatibilidade de signos",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "compatibilidade de signos amizade",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "compatibilidade de signos aries e touro",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade signos áries touro"
+    },
+    {
+      "keyword": "compatibilidade de signos capricho",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "compatibilidade de signos escorpião",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "compatibilidade de signos leao",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "compatibilidade de signos libra",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "compatibilidade de signos no amor",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "compatibilidade de signos pela data de nascimento",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "compatibilidade de signos porcentagem",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "compatibilidade de signos touro e peixes",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidade de signos"
+    },
+    {
+      "keyword": "horóscopo de hoje",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo de hoje aquário",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo de hoje capricórnio",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo de hoje gemeos",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo de hoje joão bidu",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo de hoje leão",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo de hoje libra",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo de hoje peixes",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo de hoje sagitário",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo de hoje touro",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo de hoje"
+    },
+    {
+      "keyword": "horóscopo do amor",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "horóscopo do amor amanhã",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "horóscopo do amor capricórnio hoje",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "horóscopo do amor de hoje",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "horóscopo do amor de hoje solteiro",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "horóscopo do amor hoje aries",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "horóscopo do amor hoje cancer",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "horóscopo do amor hoje peixes",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "horóscopo do amor hoje sagitário",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "horóscopo do amor para escorpião hoje",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo do amor"
+    },
+    {
+      "keyword": "mapa natal",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "mapa natal astral",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "mapa natal astrologia",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "mapa natal brasil",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "mapa natal flavio bolsonaro",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "mapa natal gratuito",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "mapa natal lula",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "mapa natal macabro",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "mapa natal rn",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "mapa natal shopping",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "mapa natal"
+    },
+    {
+      "keyword": "o louco tarot significado amor",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "o louco tarot significado arcano pessoal",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "o louco tarot significado completo",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "o louco tarot significado dinheiro",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "o louco tarot significado negativo",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "o louco tarot significado saude",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "o louco tarot significado sim ou não",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "o louco tarot significado trabalho",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "significado das cartas de tarot",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado das cartas de tarot 22 arcanos maiores",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado das cartas de tarot 36 cartas",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado das cartas de tarot arcanos maiores",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado das cartas de tarot arcanos menores",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado das cartas de tarot cigano",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado das cartas de tarot no baralho comum",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado das cartas de tarot pdf",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado das cartas de tarot rider waite",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado das cartas de tarot waite",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado das cartas de tarot"
+    },
+    {
+      "keyword": "significado o louco invertido tarot",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "significado tarot o louco",
+      "locale": "pt",
+      "country": "BR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot o louco"
+    },
+    {
+      "keyword": "geburtshoroskop berechnen",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Geburtshoroskop berechnen"
+    },
+    {
+      "keyword": "geburtshoroskop berechnen astroconnect",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Geburtshoroskop berechnen"
+    },
+    {
+      "keyword": "geburtshoroskop berechnen astroschmid",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Geburtshoroskop berechnen"
+    },
+    {
+      "keyword": "geburtshoroskop berechnen horoskop paradies",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Geburtshoroskop berechnen"
+    },
+    {
+      "keyword": "geburtshoroskop berechnen kostenlos",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Geburtshoroskop berechnen"
+    },
+    {
+      "keyword": "geburtshoroskop berechnen mit häusern",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Geburtshoroskop berechnen"
+    },
+    {
+      "keyword": "geburtshoroskop berechnen ohne uhrzeit",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Geburtshoroskop berechnen"
+    },
+    {
+      "keyword": "geburtshoroskop berechnen und deuten",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Geburtshoroskop berechnen"
+    },
+    {
+      "keyword": "geburtshoroskop berechnen und deuten kostenlos",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Geburtshoroskop berechnen"
+    },
+    {
+      "keyword": "horoskop liebe heute jungfrau",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "horoskop liebe heute krebs",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "horoskop liebe heute löwe",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "horoskop liebe heute skorpion",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "horoskop liebe heute stier",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "horoskop liebe heute waage",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "horoskop liebe heute wassermann",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "horoskop liebe heute widder",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "horoskop liebe heute zwilling",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "liebe horoskop heute",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Liebe Horoskop heute"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität löwe",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität löwe skorpion",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität mit aszendent",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität rechner",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität skorpion",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität steinbock",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität tabelle",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität test",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "sternzeichen kompatibilität wassermann",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Sternzeichen Kompatibilität"
+    },
+    {
+      "keyword": "tageshoroskop",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tageshoroskop fische",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tageshoroskop jungfrau",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tageshoroskop krebs",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tageshoroskop löwe",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tageshoroskop skorpion",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tageshoroskop steinbock",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tageshoroskop stier",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tageshoroskop wassermann",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tageshoroskop widder",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "Tageshoroskop"
+    },
+    {
+      "keyword": "tarot karten bedeutung",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "tarot karten bedeutung buch",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "tarot karten bedeutung kostenlos",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "tarot karten bedeutung lernen",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "tarot karten bedeutung liste",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "tarot karten bedeutung magier",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "tarot karten bedeutung mit bilder",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "tarot karten bedeutung mond",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "tarot karten bedeutung narr",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "tarot karten bedeutung narr"
+    },
+    {
+      "keyword": "tarot karten bedeutung pdf",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "tarot karten bedeutung stäbe",
+      "locale": "de",
+      "country": "DE",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "Tarot Karten Bedeutung"
+    },
+    {
+      "keyword": "carta natal",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "carta natal astro seek",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "carta natal de españa",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "carta natal gratis",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "carta natal gratis explicada",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "carta natal grupo venus",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "carta natal los arcanos",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "carta natal online",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "carta natal online gratis",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "carta natal pedro sanchez",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "carta natal"
+    },
+    {
+      "keyword": "compatibilidad de signos aries mujer y tauro hombre",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidad signos aries tauro"
+    },
+    {
+      "keyword": "compatibilidad de signos aries y tauro en el amor",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidad signos aries tauro"
+    },
+    {
+      "keyword": "compatibilidad de signos zodiacales fechas",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidad signos zodiacales"
+    },
+    {
+      "keyword": "compatibilidad signos aries tauro",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidad signos aries tauro"
+    },
+    {
+      "keyword": "compatibilidad signos zodiacales",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidad signos zodiacales"
+    },
+    {
+      "keyword": "compatibilidad signos zodiacales amor",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilidad signos zodiacales"
+    },
+    {
+      "keyword": "horóscopo de hoy",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy 25 de diciembre",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy abc",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy amor",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy cancer",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy esperanza gracia",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy gratis",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy leo mujer",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy sagitario",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy viernes",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo del amor",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo del amor"
+    },
+    {
+      "keyword": "horóscopo del amor de susana garbuyo",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo del amor"
+    },
+    {
+      "keyword": "horóscopo del amor gratis",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horóscopo del amor"
+    },
+    {
+      "keyword": "horóscopo del amor hoy",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo del amor"
+    },
+    {
+      "keyword": "horóscopo del amor para capricornio",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo del amor"
+    },
+    {
+      "keyword": "horóscopo del amor para piscis",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo del amor"
+    },
+    {
+      "keyword": "horóscopo del amor para sagitario",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo del amor"
+    },
+    {
+      "keyword": "horóscopo del amor para virgo",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo del amor"
+    },
+    {
+      "keyword": "horóscopo del amor tauro hoy",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horóscopo del amor"
+    },
+    {
+      "keyword": "significado carta tarot el loco invertido",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot el loco"
+    },
+    {
+      "keyword": "significado cartas del tarot",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado cartas del tarot arcanos mayores",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado cartas del tarot baraja española",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado cartas del tarot de marsella",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado cartas del tarot egipcio",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado cartas del tarot español",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado cartas del tarot pdf",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado cartas del tarot phasmophobia",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado cartas del tarot rider",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado cartas del tarot rider waite",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado cartas del tarot"
+    },
+    {
+      "keyword": "significado el loco tarot marsella",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot el loco"
+    },
+    {
+      "keyword": "significado el loco tarot rider",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot el loco"
+    },
+    {
+      "keyword": "significado tarot el loco",
+      "locale": "es",
+      "country": "ES",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significado tarot el loco"
+    },
+    {
+      "keyword": "association tarot le mat",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification tarot le mat"
+    },
+    {
+      "keyword": "compatibilité amoureuse belier taureau",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique bélier taureau"
+    },
+    {
+      "keyword": "compatibilité amoureuse femme bélier homme taureau",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique bélier taureau"
+    },
+    {
+      "keyword": "compatibilité astrologique",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité astrologique amitié",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité astrologique amoureuse",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité astrologique avec ascendant",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité astrologique belier taureau",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique bélier taureau"
+    },
+    {
+      "keyword": "compatibilité astrologique chinoise",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité astrologique couple",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité astrologique date de naissance",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité astrologique pourcentage",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité astrologique sagittaire",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité astrologique vierge",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique"
+    },
+    {
+      "keyword": "compatibilité signe astrologique homme belier femme taureau",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilité astrologique bélier taureau"
+    },
+    {
+      "keyword": "horoscope amour",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope amour balance 2027",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope amour balance demain",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope amour cancer",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope amour capricorne",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope amour demain",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope amour sagittaire",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope amour scorpion",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope amoureux 2026",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope amoureux du jour",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "horoscope amour"
+    },
+    {
+      "keyword": "horoscope du jour",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "horoscope du jour cancer",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "horoscope du jour chinois",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "horoscope du jour christine haas",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "horoscope du jour evozen",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "horoscope du jour gratuit",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "horoscope du jour lion",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "horoscope du jour rtl",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "horoscope du jour rtl2",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "horoscope du jour vierge",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "transactional",
+      "seed": "horoscope du jour"
+    },
+    {
+      "keyword": "le mat tarot signification amour",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification tarot le mat"
+    },
+    {
+      "keyword": "le mat tarot signification travail",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification tarot le mat"
+    },
+    {
+      "keyword": "signification carte tarot 21",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification carte tarot 22",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification carte tarot divinatoire",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification carte tarot la force",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification carte tarot le diable",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification carte tarot le mat",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification tarot le mat"
+    },
+    {
+      "keyword": "signification carte tarot normal",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification cartes tarot",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification cartes tarot de marseille",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification cartes tarot de marseille pdf",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification cartes tarot rider waite",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification cartes tarot"
+    },
+    {
+      "keyword": "signification tarot de marseille le mat",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification tarot le mat"
+    },
+    {
+      "keyword": "signification tarot le chariot",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification tarot le mat"
+    },
+    {
+      "keyword": "signification tarot le jugement",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification tarot le mat"
+    },
+    {
+      "keyword": "signification tarot le mat",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "signification tarot le mat"
+    },
+    {
+      "keyword": "thème astral catherine ringer",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "thème natal",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "thème natal astrologie",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "thème natal astrotheme",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "thème natal calcul",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "thème natal complet",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "thème natal david lisnard",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "thème natal evozen",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "thème natal gratuit",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "thème natal gratuit carte du ciel",
+      "locale": "fr",
+      "country": "FR",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "thème natal"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali amicizia",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali amore",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali ariete e toro",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni ariete toro"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali cinesi",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali con ascendente",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali con data di nascita",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali e ascendenti",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali grazia",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali paolo fox",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "compatibilità segni zodiacali simon and the stars",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "compatibilità segni zodiacali"
+    },
+    {
+      "keyword": "il matto significato tarocchi lavoro",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato tarocchi il matto"
+    },
+    {
+      "keyword": "oroscopo di oggi",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "oroscopo di oggi ariete",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "oroscopo di oggi branko",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "oroscopo di oggi fanpage",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "oroscopo di oggi gemelli",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "oroscopo di oggi paolo fox",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "oroscopo di oggi pesci",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "oroscopo di oggi scorpione",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "oroscopo di oggi toro",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "oroscopo di oggi vergine",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "oroscopo di oggi"
+    },
+    {
+      "keyword": "significato carte tarocchi",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato carte tarocchi arcani maggiori",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato carte tarocchi di marsiglia",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato carte tarocchi gli amanti",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato carte tarocchi il mondo",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato carte tarocchi l appeso",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato carte tarocchi la papessa",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato carte tarocchi la torre",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato carte tarocchi marsiglia",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato carte tarocchi pdf",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato carte tarocchi"
+    },
+    {
+      "keyword": "significato tarocchi il matto",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato tarocchi il matto"
+    },
+    {
+      "keyword": "significato tarocchi il matto in amore",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato tarocchi il matto"
+    },
+    {
+      "keyword": "tarocchi il matto rovesciato significato",
+      "locale": "it",
+      "country": "IT",
+      "tier": 2,
+      "intent": "informational",
+      "seed": "significato tarocchi il matto"
+    },
+    {
+      "keyword": "arti kartu tarot",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "arti kartu tarot the devil",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "arti kartu tarot the fool",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "arti kartu tarot the fool dalam cinta",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot the fool"
+    },
+    {
+      "keyword": "arti kartu tarot the fool terbalik",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot the fool"
+    },
+    {
+      "keyword": "arti kartu tarot the lovers",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "arti kartu tarot the magician",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "arti kartu tarot the moon",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "arti kartu tarot the star",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "arti kartu tarot the sun",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "arti kartu tarot the tower",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "arti kartu tarot the world",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "arti kartu tarot"
+    },
+    {
+      "keyword": "kecocokan zodiak",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "kecocokan zodiak aries dan taurus",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak aries taurus"
+    },
+    {
+      "keyword": "kecocokan zodiak cancer",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "kecocokan zodiak capricorn",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "kecocokan zodiak gemini",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "kecocokan zodiak leo",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "kecocokan zodiak libra",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "kecocokan zodiak pisces",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "kecocokan zodiak scorpio",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "kecocokan zodiak taurus",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "kecocokan zodiak taurus dan aries dalam percintaan",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak aries taurus"
+    },
+    {
+      "keyword": "kecocokan zodiak virgo",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "kecocokan zodiak"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini 26 desember 2026",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini aries",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini capricorn",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini gemini",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini libra",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini pisces",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini scorpio",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini taurus",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "ramalan zodiak hari ini virgo",
+      "locale": "id",
+      "country": "ID",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "ramalan zodiak hari ini"
+    },
+    {
+      "keyword": "タロットカード 意味",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 意味 わかりやすい",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 意味 一覧",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 意味 大アルカナ",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 意味 恋愛",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 意味 愚者",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味 愚者"
+    },
+    {
+      "keyword": "タロットカード 意味 早見表",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 意味 相手の気持ち 女帝",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 意味一覧 小アルカナ",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 意味一覧表",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 意味一覧表 大アルカナ",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味"
+    },
+    {
+      "keyword": "タロットカード 愚者 正位置 意味",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味 愚者"
+    },
+    {
+      "keyword": "タロットカード 愚者 逆位置 意味",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "タロットカード 意味 愚者"
+    },
+    {
+      "keyword": "今日の星座占い",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "今日の星座占い おは朝",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "今日の星座占い めざまし",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "今日の星座占い ラッキーカラー",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "今日の星座占い 当たる",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "今日の星座占い 恋愛",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "今日の星座占いちいかわ",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "今日の星座占いを教えて",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "今日の星座占いランキング めざましテレビ",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "今日の星座占い無料",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日の星座占い"
+    },
+    {
+      "keyword": "星座 相性",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "星座 相性 ランキング",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "星座 相性 一覧",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "星座 相性 双子座",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "星座 相性 恋愛",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "星座 相性 血液型",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "星座 相性 関係ない",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "星座 相性ランキング 2026",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "星座 相性占い",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "星座 相性占い 無料",
+      "locale": "ja",
+      "country": "JP",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座 相性"
+    },
+    {
+      "keyword": "horoskop harian",
+      "locale": "ms",
+      "country": "MY",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "horoskop harian"
+    },
+    {
+      "keyword": "horoskop harian gratis",
+      "locale": "ms",
+      "country": "MY",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "horoskop harian"
+    },
+    {
+      "keyword": "horoskop harian percuma hari ini",
+      "locale": "ms",
+      "country": "MY",
+      "tier": 3,
+      "intent": "transactional",
+      "seed": "horoskop harian"
+    },
+    {
+      "keyword": "keserasian pasangan mengikut zodiak",
+      "locale": "ms",
+      "country": "MY",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "keserasian zodiak"
+    },
+    {
+      "keyword": "keserasian zodiak",
+      "locale": "ms",
+      "country": "MY",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "keserasian zodiak"
+    },
+    {
+      "keyword": "daily horoscope pisces",
+      "locale": "en",
+      "country": "PH",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope tagalog",
+      "locale": "en",
+      "country": "PH",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "tarot card meanings tagalog",
+      "locale": "en",
+      "country": "PH",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "zodiac compatibility chart aquarius",
+      "locale": "en",
+      "country": "PH",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility chart cancer",
+      "locale": "en",
+      "country": "PH",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility chart leo",
+      "locale": "en",
+      "country": "PH",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility chart scorpio",
+      "locale": "en",
+      "country": "PH",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "上升星座是什么意思",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "上升星座是什么意思"
+    },
+    {
+      "keyword": "今日星座运势",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "今日星座运势 处女座",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "今日星座运势 巨蟹座",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "今日星座运势line",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "今日星座运势msn",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "今日星座运势天秤座",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "今日星座运势天蝎座",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "今日星座运势摩羯",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "今日星座运势狮子座",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "今日星座运势金牛座",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "今日星座运势"
+    },
+    {
+      "keyword": "塔罗牌含义",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "塔罗牌含义"
+    },
+    {
+      "keyword": "星座配对dcard",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座配对"
+    },
+    {
+      "keyword": "星座配对分数",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座配对"
+    },
+    {
+      "keyword": "星座配对分析",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座配对"
+    },
+    {
+      "keyword": "星座配对图",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座配对"
+    },
+    {
+      "keyword": "星座配对日期",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座配对"
+    },
+    {
+      "keyword": "星座配对查询",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座配对"
+    },
+    {
+      "keyword": "星座配对测试",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座配对"
+    },
+    {
+      "keyword": "星座配对爱情",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座配对"
+    },
+    {
+      "keyword": "星座配对表",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "星座配对"
+    },
+    {
+      "keyword": "白羊座 金牛座 配对",
+      "locale": "zh",
+      "country": "SG",
+      "tier": 3,
+      "intent": "informational",
+      "seed": "白羊座 金牛座 配对"
+    },
+    {
+      "keyword": "daily horoscope hindustan times",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope in hindi",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope in kannada",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope in marathi",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope malayalam",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope telugu",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "daily horoscope times of india",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "daily horoscope"
+    },
+    {
+      "keyword": "tarot card meanings for beginners",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings in hindi",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings pdf free download",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "tarot card meanings with pictures",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot card meanings"
+    },
+    {
+      "keyword": "zodiac compatibility calculator percentage",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "zodiac compatibility for marriage",
+      "locale": "en",
+      "country": "IN",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "zodiac compatibility"
+    },
+    {
+      "keyword": "compatibilidad de signos",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "compatibilidad de signos"
+    },
+    {
+      "keyword": "compatibilidad de signos aries y cancer",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "compatibilidad de signos"
+    },
+    {
+      "keyword": "compatibilidad de signos en el amor",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "compatibilidad de signos"
+    },
+    {
+      "keyword": "compatibilidad de signos escorpio",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "compatibilidad de signos"
+    },
+    {
+      "keyword": "compatibilidad de signos escorpio y sagitario",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "compatibilidad de signos"
+    },
+    {
+      "keyword": "compatibilidad de signos leo y escorpio",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "compatibilidad de signos"
+    },
+    {
+      "keyword": "compatibilidad de signos libra y capricornio",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "compatibilidad de signos"
+    },
+    {
+      "keyword": "compatibilidad de signos sagitario",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "compatibilidad de signos"
+    },
+    {
+      "keyword": "compatibilidad de signos zodiacales",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "compatibilidad de signos"
+    },
+    {
+      "keyword": "horóscopo de hoy capricornio",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy cáncer",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy escorpio",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy géminis",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy libra",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy mizada mohamed",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy tauro",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "horóscopo de hoy virgo",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "transactional",
+      "seed": "horóscopo de hoy"
+    },
+    {
+      "keyword": "tarot significado",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    },
+    {
+      "keyword": "tarot significado de cada carta",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    },
+    {
+      "keyword": "tarot significado de la estrella",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    },
+    {
+      "keyword": "tarot significado de la palabra",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    },
+    {
+      "keyword": "tarot significado de las cartas",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    },
+    {
+      "keyword": "tarot significado de las cartas españolas",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    },
+    {
+      "keyword": "tarot significado de las cartas pdf",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    },
+    {
+      "keyword": "tarot significado e historia",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    },
+    {
+      "keyword": "tarot significado pdf",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    },
+    {
+      "keyword": "tarot significado temperance",
+      "locale": "es",
+      "country": "MX",
+      "tier": 4,
+      "intent": "informational",
+      "seed": "tarot significado"
+    }
+  ]
+}

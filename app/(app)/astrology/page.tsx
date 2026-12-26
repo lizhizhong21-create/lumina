@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/seo-locale'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Learn Astrology: Elements, Planets, Houses & Aspects | Lumina',
+  title: 'Learn Astrology: Elements, Planets, Houses & Aspects',
   description:
     'A gentle, source-faithful guide to Western astrology: the four elements, ten planets, twelve houses, aspects and how to read a birth chart. Eastern wisdom as a lens, never a change to the core.',
   keywords: [

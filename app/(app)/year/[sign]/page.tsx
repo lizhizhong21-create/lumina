@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: { params: { sign: string; yea
   const year = Number(params.year) || new Date().getFullYear()
   const name = signName(params.sign as never, locale)
   const title = zh
-    ? `${year}年${name}年度运势 | Lumina`
-    : `${year} ${name} Horoscope — Yearly Reading | Lumina`
+    ? `${year}年${name}年度运势`
+    : `${year} ${name} Horoscope — Yearly Reading`
   const description = zh
     ? `${year}年${name}年度星运：爱情、事业、成长与好运全面解读。温柔二次元风格，仅供娱乐与自我反思。`
     : `${year} yearly horoscope for ${name}: love, career, growth and luck. A gentle companion for self-reflection.`

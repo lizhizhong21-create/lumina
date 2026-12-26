@@ -6,7 +6,7 @@ import { getLocale } from '@/lib/locale-server'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Zodiac Compatibility — Love & Match Calculator | Lumina',
+  title: 'Zodiac Compatibility — Love & Match Calculator',
   description:
     'Check compatibility between any two star signs across love, friendship, trust, communication and values. A gentle guide to how zodiac signs meet.',
   keywords: [
