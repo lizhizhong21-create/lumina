@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'About — Eastern wisdom meets AI',
   description:
-    'Lumina is built by an AI services company in China, blending Eastern mystic traditions with modern AI models for gentle self-reflection.',
+    'Gelstrix is built by an AI services company in China, blending Eastern mystic traditions with modern AI models for gentle self-reflection.',
 }
 
 export default async function AboutPage() {

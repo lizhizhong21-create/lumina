@@ -205,17 +205,28 @@ Return ONLY JSON."""
     obj = call_ai(env, user, SYSTEM_PROMPT)
     if not obj or not all(obj.get(k) for k in ('title', 'meta_description', 'h1', 'lead', 'sections', 'faq')):
         return None
+    # 严格字段白名单：部分模型会自带 wordcount / extra 等字段，写库会被拒绝
+    sections = [
+        {'heading': str(s.get('heading', '')), 'body': str(s.get('body', ''))}
+        for s in obj['sections'] if isinstance(s, dict) and s.get('heading') and s.get('body')
+    ]
+    faq = [
+        {'q': str(f.get('q', '')), 'a': str(f.get('a', ''))}
+        for f in obj['faq'] if isinstance(f, dict) and f.get('q') and f.get('a')
+    ]
+    if not sections or not faq:
+        return None
     return {
         'slug': slug,
         'locale': locale,
         'country': country,
         'primary_keyword': keyword,
-        'title': obj['title'],
-        'meta_description': obj['meta_description'],
-        'h1': obj['h1'],
-        'lead': obj['lead'],
-        'sections': obj['sections'],
-        'faq': obj['faq'],
+        'title': str(obj['title']),
+        'meta_description': str(obj['meta_description']),
+        'h1': str(obj['h1']),
+        'lead': str(obj['lead']),
+        'sections': sections,
+        'faq': faq,
         'status': 'published',
         'source': 'auto-grow-v1',
     }

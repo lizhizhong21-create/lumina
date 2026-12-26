@@ -24,7 +24,7 @@ function buildUrl(platform: string): string {
 export default function ShareButtons({ locale, title }: { locale: Locale; title?: string }) {
   const [copied, setCopied] = useState(false)
   const l = locale === 'zh' ? LABELS.zh : LABELS.en
-  const shareTitle = title || 'Lumina — Your stars, gently explained'
+  const shareTitle = title || 'Gelstrix — Your stars, gently explained'
 
   const open = (network: 'x' | 'facebook' | 'whatsapp') => {
     const url = buildUrl(network)

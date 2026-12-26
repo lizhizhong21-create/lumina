@@ -9,6 +9,8 @@ import { reportMock } from '@/lib/ai/report-mock'
 import { getLatestUserReport, isLoggedIn } from '@/lib/reports/store'
 import type { GeneratedReport } from '@/lib/ai/generate-report'
 import { hreflangAlternates, currentLocale, SITE_URL } from '@/lib/seo-locale'
+import { LocaleLink } from '@/components/layout/LocaleLink'
+import { REPORT_SEO } from '@/lib/content/report-seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,29 +22,45 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const report = getReport(params.slug)
   if (!report) return {}
-  const title = report.title.en
-  const description = report.summary.en
+  const seo = REPORT_SEO[params.slug]
+  const title = seo?.seoTitle || report.title.en
+  const description = seo?.seoDescription || report.summary.en
   // 与 layout 的 hreflang 保持一致：canonical 用当前语言的规范 URL
   const alt = await hreflangAlternates()
   const locale = await currentLocale()
   const url = `${SITE_URL}/${locale}/reports/${report.slug}`
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: title,
-    description,
-    url,
-    brand: { '@type': 'Brand', name: 'Lumina' },
-    offers: {
-      '@type': 'Offer',
-      price: (report.priceUsdCents / 100).toFixed(2),
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-    },
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: title,
+        description,
+        url,
+        brand: { '@type': 'Brand', name: 'Gelstrix' },
+        offers: {
+          '@type': 'Offer',
+          price: (report.priceUsdCents / 100).toFixed(2),
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+        },
+      },
+      ...(seo?.faq?.length
+        ? [{
+            '@type': 'FAQPage',
+            mainEntity: seo.faq.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a },
+            })),
+          }]
+        : []),
+    ],
   }
   return {
     title,
     description,
+    keywords: seo?.keywords,
     alternates: { canonical: alt.canonical, languages: alt.languages },
     openGraph: { title, description, url, type: 'article' },
     other: { 'application/ld+json': JSON.stringify(jsonLd) },
@@ -87,17 +105,76 @@ export default async function ReportDetailPage({
   const demoMode = !process.env.NEXT_PUBLIC_SUPABASE_URL ||
     process.env.NEXT_PUBLIC_SUPABASE_URL === 'https://placeholder.supabase.co'
 
+  const seo = REPORT_SEO[params.slug]
+  const zh = locale === 'zh'
+
   return (
-    <ReportDetail
-      report={report}
-      locale={locale}
-      demoContent={content}
-      initialDeliverAt={existing?.deliverAt || undefined}
-      initialReady={existing?.ready || false}
-      isPro={entitlement.isPro}
-      isLoggedIn={loggedIn}
-      hasAccess={boughtAccess}
-      previewOpen={demoMode}
-    />
+    <>
+      <ReportDetail
+        report={report}
+        locale={locale}
+        demoContent={content}
+        initialDeliverAt={existing?.deliverAt || undefined}
+        initialReady={existing?.ready || false}
+        isPro={entitlement.isPro}
+        isLoggedIn={loggedIn}
+        hasAccess={boughtAccess}
+        previewOpen={demoMode}
+      />
+      {/* 付费墙外的公开说明与 FAQ：承接搜索长尾词，同时让 AI 搜索有可引用的定义，
+          不泄露付费报告正文。*/}
+      {seo && (
+        <section className="mx-auto max-w-2xl px-5 pb-24">
+          <div className="border-t border-brand-100 pt-10">
+            <h2 className="font-display text-2xl font-semibold text-ink">
+              {zh ? '关于这份解读' : 'About this reading'}
+            </h2>
+            {/* GEO：第一段直接定义报告是什么，便于 AI 引用 */}
+            <p className="mt-4 text-sm leading-8 text-ink/85">{seo.lead}</p>
+
+            <h3 className="mt-8 font-display text-lg font-semibold text-ink">
+              {zh ? '报告包含什么' : 'What is included'}
+            </h3>
+            <ul className="mt-3 space-y-2">
+              {seo.points.map((point, i) => (
+                <li key={i} className="flex gap-3 text-sm leading-7 text-ink/80">
+                  <span className="text-brand-500">✦</span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-8 font-display text-lg font-semibold text-ink">
+              {zh ? '常见问题' : 'Frequently asked questions'}
+            </h3>
+            <div className="mt-4 space-y-3">
+              {seo.faq.map((item, i) => (
+                <details key={i} className="card-soft p-5" open={i === 0}>
+                  <summary className="cursor-pointer font-medium text-ink">{item.q}</summary>
+                  <p className="mt-3 text-sm leading-7 text-ink/80">{item.a}</p>
+                </details>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3 border-t border-brand-100 pt-6">
+              {seo.relatedGuide && (
+                <LocaleLink href={`/guide/${seo.relatedGuide.slug}`} className="btn-ghost">
+                  {seo.relatedGuide.label} →
+                </LocaleLink>
+              )}
+              <LocaleLink href="/reports" className="btn-ghost">
+                {zh ? '浏览全部报告' : 'Browse all reports'}
+              </LocaleLink>
+            </div>
+
+            <p className="mt-6 text-xs leading-6 text-muted">
+              {zh
+                ? '以上内容仅供自我觉察与娱乐参考，不构成预测、医疗、法律或财务建议。'
+                : 'For self-reflection and entertainment only — not a prediction, or medical, legal or financial advice.'}
+            </p>
+          </div>
+        </section>
+      )}
+    </>
   )
 }

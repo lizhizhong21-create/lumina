@@ -17,4 +17,4 @@ export const COMPANY_ADDRESS = '【请替换：公司联系地址，可留空】
 export const EFFECTIVE_DATE = '19 December 2026'
 
 /** 服务名称 */
-export const SERVICE_NAME = 'Lumina'
+export const SERVICE_NAME = 'Gelstrix'

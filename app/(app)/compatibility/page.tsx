@@ -48,7 +48,7 @@ export default async function CompatibilityPage({
           initialB={searchParams.b}
         />
 
-        <ShareButtons locale={locale} title="Zodiac compatibility ✦ Lumina" />
+        <ShareButtons locale={locale} title="Zodiac compatibility ✦ Gelstrix" />
 
         <p className="mx-auto mt-6 max-w-md text-center text-xs leading-relaxed text-muted">
           Compatibility here is a lens for reflection, not a verdict on any relationship.

@@ -9,7 +9,7 @@ import { isRTL, type Locale } from '@/lib/i18n'
 import { currentLocale, hreflangAlternates, SITE_URL } from '@/lib/seo-locale'
 import './globals.css'
 
-const SITE_NAME = 'Lumina'
+const SITE_NAME = 'Gelstrix'
 
 // 动态 metadata：为每种语言生成 hreflang + canonical，让 Google/AI 识别多语言版本。
 export async function generateMetadata(): Promise<Metadata> {
@@ -93,7 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         <header className="sticky top-0 z-40 border-b border-brand-100 bg-canvas/90 backdrop-blur">
           <div className="mx-auto flex max-w-2xl items-center justify-between px-5 py-3">
-            <a href="/" className="font-display text-xl text-ink">✦ Lumina</a>
+            <a href="/" className="font-display text-xl text-ink">✦ Gelstrix</a>
             <LocaleSwitcher />
           </div>
         </header>

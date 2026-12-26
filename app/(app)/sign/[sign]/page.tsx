@@ -146,7 +146,7 @@ export default async function SignPage({ params }: { params: { sign: string } })
           </div>
         </div>
 
-        <ShareButtons locale={locale} title={`${name} — personality, love & luck ✦ Lumina`} />
+        <ShareButtons locale={locale} title={`${name} — personality, love & luck ✦ Gelstrix`} />
 
         <p className="mt-6 text-center text-xs leading-6 text-muted">
           {zh

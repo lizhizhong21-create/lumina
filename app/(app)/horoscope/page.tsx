@@ -145,7 +145,7 @@ export default async function HoroscopePage({
           </section>
         )}
 
-        <ShareButtons locale={locale} title={`${signName(sign, locale)} daily horoscope ✦ Lumina`} />
+        <ShareButtons locale={locale} title={`${signName(sign, locale)} daily horoscope ✦ Gelstrix`} />
 
         <p className="mx-auto mt-6 max-w-md text-center text-xs leading-relaxed text-muted">
           For reflection and entertainment only. This is not a prediction or a substitute for

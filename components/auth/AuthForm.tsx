@@ -43,7 +43,7 @@ export function AuthForm({ mode, locale = 'en' }: { mode: Mode; locale?: string 
   return (
     <div className="mx-auto w-full max-w-md px-5 py-16">
       <div className="mb-8 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.35em] text-brand-500">Lumina</p>
+        <p className="font-mono text-xs uppercase tracking-[0.35em] text-brand-500">Gelstrix</p>
         <h1 className="mt-3 font-display text-4xl text-ink">
           {isSignup ? 'Create your account' : 'Welcome back'}
         </h1>
@@ -83,7 +83,7 @@ export function AuthForm({ mode, locale = 'en' }: { mode: Mode; locale?: string 
       </form>
 
       <p className="mt-6 text-center text-sm text-muted">
-        {isSignup ? 'Already have an account?' : 'New to Lumina?'}{' '}
+        {isSignup ? 'Already have an account?' : 'New to Gelstrix?'}{' '}
         <Link href={isSignup ? '/login' : '/signup'} className="font-medium text-brand-600 hover:underline">
           {isSignup ? 'Sign in' : 'Create one'}
         </Link>

@@ -37,7 +37,7 @@ export default async function HomePage() {
     <main className="min-h-screen bg-canvas pb-24">
       <section className="dream-panel mx-auto mt-5 max-w-5xl px-5 py-14 text-center">
         <p className="mb-3 font-mono text-xs uppercase tracking-[0.35em] text-brand-600">
-          ✧ Welcome to Lumina ✧
+          ✧ Welcome to Gelstrix ✧
         </p>
         <h1 className="font-display text-5xl font-semibold leading-tight text-ink md:text-6xl">
           Your stars, <span className="text-dream">gently</span> explained.
@@ -89,7 +89,7 @@ export default async function HomePage() {
       <MasterGuide locale={locale} />
 
       <p className="mx-auto mt-16 max-w-3xl px-5 text-center text-xs leading-relaxed text-muted">
-        Lumina content is for entertainment and self-reflection only. It does not predict the future
+        Gelstrix content is for entertainment and self-reflection only. It does not predict the future
         or replace professional advice.
       </p>
     </main>

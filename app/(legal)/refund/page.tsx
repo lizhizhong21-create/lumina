@@ -5,7 +5,7 @@ export default function RefundPage() {
   return (
     <LegalPage title="Refund & Cancellation Policy">
       <p>
-        We want you to feel comfortable trying Lumina. This policy explains how cancellation and
+        We want you to feel comfortable trying Gelstrix. This policy explains how cancellation and
         refunds work. It applies to all subscriptions and one-time report purchases.
       </p>
 

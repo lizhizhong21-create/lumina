@@ -6,6 +6,7 @@ import { REPORTS } from '@/lib/reports/catalog'
 import { SIGN_GUIDES } from '@/lib/content/sign-guides'
 import { CORE_TOPICS } from '@/lib/content/astrology-core'
 import { SUPPORTED_LOCALES } from '@/lib/i18n'
+import { STATIC_GUIDES } from '@/lib/content/seo-guides'
 
 const BASE = 'https://gelstrix.com'
 
@@ -78,8 +79,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (let m = 1; m <= 12; m++) addLean(`/month/${key}?month=${m}`, 0.4)
   }
 
-  // 动态 SEO 指南页：由 scripts/seo/自动增长.py 持续写入 seo_pages 表。
-  // 数据库不可用时静默跳过，绝不影响主 sitemap。
+  // 长尾 SEO 指南页：内置静态页 + seo_pages 表动态页，按 (locale, slug) 去重。
+  // 只把实际存在的语言版本写进 hreflang，避免指向 404。
+  const guideRows: Array<{ slug: string; locale: string; updated_at?: string }> = [...STATIC_GUIDES]
   try {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -89,27 +91,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .select('slug,locale,updated_at')
         .eq('status', 'published')
         .limit(2000)
-      // 只把实际存在的语言版本写进 hreflang，避免指向不存在的 404 页面
-      const bySlug = new Map<string, Record<string, string>>()
-      for (const row of data || []) {
-        const langs = bySlug.get(row.slug) || {}
-        langs[row.locale] = `${BASE}/${row.locale}/guide/${row.slug}`
-        bySlug.set(row.slug, langs)
-      }
-      for (const row of data || []) {
-        const languages = { ...bySlug.get(row.slug) }
-        if (languages.en) languages['x-default'] = languages.en
-        pages.push({
-          url: `${BASE}/${row.locale}/guide/${row.slug}`,
-          lastModified: row.updated_at || now.toISOString(),
-          changeFrequency: 'monthly',
-          priority: 0.7,
-          alternates: { languages },
-        })
-      }
+      guideRows.push(...(data || []))
     }
   } catch {
-    // 表尚未创建时忽略，不影响主 sitemap
+    // 表尚未创建时忽略，静态页仍正常收录
+  }
+  const seen = new Set<string>()
+  const uniqueGuides = guideRows.filter((r) => {
+    const k = `${r.locale}/${r.slug}`
+    if (seen.has(k)) return false
+    seen.add(k)
+    return true
+  })
+  const bySlug = new Map<string, Record<string, string>>()
+  for (const row of uniqueGuides) {
+    const langs = bySlug.get(row.slug) || {}
+    langs[row.locale] = `${BASE}/${row.locale}/guide/${row.slug}`
+    bySlug.set(row.slug, langs)
+  }
+  for (const row of uniqueGuides) {
+    const languages = { ...bySlug.get(row.slug) }
+    if (languages.en) languages['x-default'] = languages.en
+    pages.push({
+      url: `${BASE}/${row.locale}/guide/${row.slug}`,
+      lastModified: row.updated_at || now.toISOString(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: { languages },
+    })
   }
 
   return pages

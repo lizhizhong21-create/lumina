@@ -1,28 +1,16 @@
-// 动态 SEO 指南页：承接多国家长尾关键词，内容来自 Supabase seo_pages 表。
-// 由 scripts/seo/自动增长.py 持续生成并写入，无需重新部署即可上线新页面。
+// 多语言 SEO 指南页：承接长尾关键词。
+// 内容来源优先级：内置静态数据（随代码上线）→ Supabase seo_pages 表（自动增长引擎持续写入）。
 // GEO 友好：前 100 词直接回答关键词 + FAQPage / Article 结构化数据 + 清晰内链。
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { createClient } from '@supabase/supabase-js'
 import { LocaleLink } from '@/components/layout/LocaleLink'
 import { currentLocale, SITE_URL } from '@/lib/seo-locale'
+import { STATIC_GUIDES, STATIC_GUIDE_MAP } from '@/lib/content/seo-guides'
 
 export const dynamic = 'force-dynamic'
 
-type Section = { heading: string; body: string }
-type Faq = { q: string; a: string }
-type SeoPage = {
-  slug: string
-  locale: string
-  primary_keyword: string
-  title: string
-  meta_description: string
-  h1: string
-  lead: string
-  sections: Section[]
-  faq: Faq[]
-  updated_at: string
-}
+type SeoPage = (typeof STATIC_GUIDES)[number]
 
 function adminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -32,10 +20,12 @@ function adminClient() {
 }
 
 async function loadPage(slug: string, locale: string): Promise<SeoPage | null> {
+  const builtIn = STATIC_GUIDE_MAP.get(`${locale}/${slug}`)
+  if (builtIn) return builtIn
   const admin = adminClient()
   if (!admin) return null
   const { data } = await admin.from('seo_pages')
-    .select('slug,locale,primary_keyword,title,meta_description,h1,lead,sections,faq,updated_at')
+    .select('slug,locale,country,primary_keyword,title,meta_description,h1,lead,sections,faq,updated_at')
     .eq('slug', slug)
     .eq('locale', locale)
     .eq('status', 'published')
@@ -43,22 +33,29 @@ async function loadPage(slug: string, locale: string): Promise<SeoPage | null> {
   return (data as SeoPage | null) || null
 }
 
+async function availableLocales(slug: string): Promise<string[]> {
+  const locales = new Set(STATIC_GUIDES.filter((g) => g.slug === slug).map((g) => g.locale))
+  const admin = adminClient()
+  if (admin) {
+    const { data } = await admin.from('seo_pages')
+      .select('locale')
+      .eq('slug', slug)
+      .eq('status', 'published')
+    for (const r of data || []) locales.add(r.locale)
+  }
+  return [...locales]
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const locale = await currentLocale()
   const page = await loadPage(params.slug, locale)
   if (!page) return {}
-  const admin = adminClient()
-  let languages: Record<string, string> = { [locale]: `${SITE_URL}/${locale}/guide/${page.slug}` }
-  if (admin) {
-    const { data } = await admin.from('seo_pages')
-      .select('locale')
-      .eq('slug', page.slug)
-      .eq('status', 'published')
-    const langs: Record<string, string> = {}
-    for (const r of data || []) langs[r.locale] = `${SITE_URL}/${r.locale}/guide/${page.slug}`
-    if (langs.en) langs['x-default'] = langs.en
-    if (Object.keys(langs).length) languages = langs
+  const langs: Record<string, string> = {}
+  for (const loc of await availableLocales(page.slug)) {
+    langs[loc] = `${SITE_URL}/${loc}/guide/${page.slug}`
   }
+  if (langs.en) langs['x-default'] = langs.en
+  const languages = Object.keys(langs).length ? langs : { [locale]: `${SITE_URL}/${locale}/guide/${page.slug}` }
   const url = `${SITE_URL}/${locale}/guide/${page.slug}`
 
   const jsonLd = {

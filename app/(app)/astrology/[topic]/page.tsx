@@ -93,7 +93,7 @@ export default async function AstrologyTopicPage({ params }: { params: { topic: 
           </LocaleLink>
         </div>
 
-        <ShareButtons locale={locale} title={`${zh ? topic.title : topic.titleEn} ✦ Lumina`} />
+        <ShareButtons locale={locale} title={`${zh ? topic.title : topic.titleEn} ✦ Gelstrix`} />
 
         <p className="mt-6 text-center text-xs leading-relaxed text-muted">
           {zh

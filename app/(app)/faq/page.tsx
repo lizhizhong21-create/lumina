@@ -6,7 +6,7 @@ import { SITE_URL } from '@/lib/seo-locale'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'FAQ — Common questions about Lumina',
+  title: 'FAQ — Common questions about Gelstrix',
   description:
     'Answers to common questions about daily horoscopes, AI tarot readings, in-depth reports, pricing, the $1 trial, cancellation, and refunds.',
 }

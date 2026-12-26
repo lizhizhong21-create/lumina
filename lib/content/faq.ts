@@ -19,11 +19,11 @@ const EN: FaqCopy = {
   intro: 'Everything you might wonder before you begin. Still have a question? We are always happy to help.',
   items: [
     {
-      q: 'What is Lumina?',
-      a: 'Lumina is a gentle astrology and tarot companion. We blend Eastern mystic traditions with modern AI models to create personal horoscopes, tarot readings, and in-depth reports for quiet moments of self-reflection.',
+      q: 'What is Gelstrix?',
+      a: 'Gelstrix is a gentle astrology and tarot companion. We blend Eastern mystic traditions with modern AI models to create personal horoscopes, tarot readings, and in-depth reports for quiet moments of self-reflection.',
     },
     {
-      q: 'Is Lumina free to use?',
+      q: 'Is Gelstrix free to use?',
       a: 'You can read a free preview of your daily horoscope every day without an account. A Pro subscription (or a single report) unlocks the full reading, all twelve horoscope dimensions, and in-depth reports.',
     },
     {
@@ -32,7 +32,7 @@ const EN: FaqCopy = {
     },
     {
       q: 'Is this astrology scientifically proven?',
-      a: 'No, and we do not claim it is. Lumina is for entertainment and self-reflection only. It is a companion, never a prediction, and should not replace medical, legal, or financial advice.',
+      a: 'No, and we do not claim it is. Gelstrix is for entertainment and self-reflection only. It is a companion, never a prediction, and should not replace medical, legal, or financial advice.',
     },
     {
       q: 'How do I get my in-depth report?',
@@ -64,7 +64,7 @@ const EN: FaqCopy = {
     },
     {
       q: 'Which languages are supported?',
-      a: 'Lumina supports dozens of languages, including English, Chinese, Indonesian, Malay, Arabic, Swahili, Thai, Vietnamese, Hindi, Spanish, Portuguese, French, and more. The site automatically picks a language based on your browser and region, and you can change it at any time.',
+      a: 'Gelstrix supports dozens of languages, including English, Chinese, Indonesian, Malay, Arabic, Swahili, Thai, Vietnamese, Hindi, Spanish, Portuguese, French, and more. The site automatically picks a language based on your browser and region, and you can change it at any time.',
     },
     {
       q: 'How is my birth information used?',
@@ -75,8 +75,8 @@ const EN: FaqCopy = {
       a: 'You can browse the free daily horoscope preview without an account. To save your birth profile, unlock full readings, and receive reports, you will need a free account.',
     },
     {
-      q: 'Can I use Lumina on my phone?',
-      a: 'Yes. Lumina is designed mobile-first, so it works beautifully on phones and tablets as well as desktop.',
+      q: 'Can I use Gelstrix on my phone?',
+      a: 'Yes. Gelstrix is designed mobile-first, so it works beautifully on phones and tablets as well as desktop.',
     },
   ],
   stillCurious: 'Still curious?',
@@ -89,11 +89,11 @@ const ZH: FaqCopy = {
   intro: '开始之前，你或许有这些疑问。如果还有别的想问的，我们很乐意帮忙。',
   items: [
     {
-      q: 'Lumina 是什么？',
-      a: 'Lumina 是一个温柔的星座与塔罗伙伴。我们把东方的神秘学传统与现代 AI 模型结合，为你创作个人化的每日运势、塔罗解读和深度报告，陪你安静地认识自己。',
+      q: 'Gelstrix 是什么？',
+      a: 'Gelstrix 是一个温柔的星座与塔罗伙伴。我们把东方的神秘学传统与现代 AI 模型结合，为你创作个人化的每日运势、塔罗解读和深度报告，陪你安静地认识自己。',
     },
     {
-      q: 'Lumina 可以免费使用吗？',
+      q: 'Gelstrix 可以免费使用吗？',
       a: '你每天都可以免费阅读每日运势的预览部分，无需注册。Pro 订阅（或单篇报告）可解锁完整内容、全部十二个运势维度以及深度报告。',
     },
     {
@@ -102,7 +102,7 @@ const ZH: FaqCopy = {
     },
     {
       q: '占星有科学依据吗？',
-      a: '没有，我们也不这样宣称。Lumina 仅供娱乐和自我反思。它是陪伴，不是预言，也不能替代医疗、法律或财务方面的专业建议。',
+      a: '没有，我们也不这样宣称。Gelstrix 仅供娱乐和自我反思。它是陪伴，不是预言，也不能替代医疗、法律或财务方面的专业建议。',
     },
     {
       q: '我怎样获得深度报告？',
@@ -134,7 +134,7 @@ const ZH: FaqCopy = {
     },
     {
       q: '支持哪些语言？',
-      a: 'Lumina 支持数十种语言，包括英语、中文、印尼语、马来语、阿拉伯语、斯瓦希里语、泰语、越南语、印地语、西班牙语、葡萄牙语、法语等。网站会根据你的浏览器和地区自动选择语言，你也可以随时手动切换。',
+      a: 'Gelstrix 支持数十种语言，包括英语、中文、印尼语、马来语、阿拉伯语、斯瓦希里语、泰语、越南语、印地语、西班牙语、葡萄牙语、法语等。网站会根据你的浏览器和地区自动选择语言，你也可以随时手动切换。',
     },
     {
       q: '我的出生信息会被如何使用？',
@@ -146,7 +146,7 @@ const ZH: FaqCopy = {
     },
     {
       q: '可以在手机上使用吗？',
-      a: '可以。Lumina 采用移动优先设计，在手机、平板和电脑上都同样好用。',
+      a: '可以。Gelstrix 采用移动优先设计，在手机、平板和电脑上都同样好用。',
     },
   ],
   stillCurious: '还有疑问？',
