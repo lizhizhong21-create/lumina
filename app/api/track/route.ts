@@ -10,6 +10,32 @@ export const dynamic = 'force-dynamic'
 
 const BOT_RE = /bot|crawler|spider|slurp|curl|wget|headless|playwright|puppeteer|lighthouse|uptime|monitor|preview|facebookexternalhit|whatsapp|telegrambot|discordbot|python-requests|go-http-client|okhttp/i
 
+// 本站合法路由白名单（见 app/(app)、app/(auth)、app/(legal)、app/checkout）。
+// 用白名单而非黑名单：已出现过其他站点的 Shopify 路径（/products/*、/blogs/news、
+// /collections/frontpage、/web-pixels@*、/customer_authentication/redirect 等）污染统计，
+// 且路径里带 @ 或文件扩展名的请求一律不是本站页面。
+const SUPPORTED_LOCALES = new Set([
+  'en', 'zh', 'id', 'ms', 'ar', 'sw', 'th', 'vi', 'fil', 'km', 'my', 'fa', 'he', 'ur',
+  'am', 'ha', 'yo', 'zu', 'af', 'fr', 'es', 'pt', 'hi', 'bn', 'ta', 'ja', 'ko', 'de',
+  'ru', 'tr', 'it', 'nl',
+])
+const ALLOWED_SEGMENTS = new Set([
+  '', 'about', 'account', 'astrology', 'compatibility', 'faq', 'horoscope', 'month',
+  'onboarding', 'pricing', 'reports', 'sign', 'year', 'login', 'signup', 'privacy',
+  'refund', 'terms', 'checkout', 'auth',
+])
+
+function isSitePath(path: string): boolean {
+  if (!path.startsWith('/')) return false
+  if (path.length > 200 || path.includes('@') || /\.[a-z0-9]{2,5}$/i.test(path)) return false
+  const parts = path.split('/').filter(Boolean)
+  if (parts.length === 0) return true // 首页
+  const first = parts[0].toLowerCase()
+  const idx = SUPPORTED_LOCALES.has(first) ? 1 : 0
+  const segment = (parts[idx] || '').toLowerCase()
+  return ALLOWED_SEGMENTS.has(segment)
+}
+
 function safeDecode(s: string | null): string | null {
   if (!s) return null
   try {
@@ -61,6 +87,9 @@ export async function POST(req: NextRequest) {
     } catch {
       // 空 body 也允许，按首页计
     }
+
+    // 非本站路径不落库（静默 200，避免前端重试）
+    if (!isSitePath(path)) return NextResponse.json({ ok: true, skipped: 'invalid_path' }, { status: 200 })
 
     const ip = (h.get('x-forwarded-for') || '').split(',')[0].trim() || h.get('x-real-ip') || ''
     const today = new Date().toISOString().slice(0, 10)
