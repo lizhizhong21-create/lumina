@@ -1,5 +1,5 @@
 // 关于我们内容唯一真相：中英双语，其余语言回退英文。
-// 品牌故事主线：来自中国的 AI 服务公司 + 东方神秘智慧 + AI 模型。
+// 品牌故事主线：来自中国香港的 AI 服务公司 + 东方神秘智慧 + AI 模型。
 
 export type AboutValue = { title: string; body: string }
 
@@ -23,7 +23,7 @@ const EN: AboutCopy = {
   lead: 'Eastern mystic wisdom, gently reinterpreted through artificial intelligence.',
   storyTitle: 'Who we are',
   story: [
-    'We are an AI services company based in China. Gelstrix began with a simple question: what if the ancient symbolic traditions of the East could meet modern AI—not to predict the future, but to help people understand themselves a little better?',
+    'We are an AI services company based in Hong Kong, China. Gelstrix began with a simple question: what if the ancient symbolic traditions of the East could meet modern AI—not to predict the future, but to help people understand themselves a little better?',
     'So we built a companion that draws inspiration from Eastern mysticism and reads it through AI models. Signs, tarot, and birth charts become a language for reflection—woven into readings that feel personal, considered, and quietly encouraging.',
     'Every reading is generated for you in the moment. No two are quite the same, because neither are you. The result is a space to pause, to wonder, and to see your-day from a softer angle.',
   ],
@@ -56,7 +56,7 @@ const ZH: AboutCopy = {
   lead: '把东方的神秘智慧，用人工智能重新温柔地讲述。',
   storyTitle: '我们是谁',
   story: [
-    '我们是一家来自中国的 AI 服务公司。Gelstrix 的起点，是一个很简单的念头：如果东方的古老象征传统能与现代 AI 相遇——不是为了预测未来，而是帮人们更好地读懂自己，会怎样？',
+    '我们是一家来自中国香港的 AI 服务公司。Gelstrix 的起点，是一个很简单的念头：如果东方的古老象征传统能与现代 AI 相遇——不是为了预测未来，而是帮人们更好地读懂自己，会怎样？',
     '于是我们做了一个伙伴：它从东方神秘学中汲取灵感，再借由 AI 模型重新解读。星座、塔罗、星盘，都成了一种自我反思的语言，被编织成贴近你、经过斟酌、又带着温柔鼓励的解读。',
     '每一篇内容都在你提问的当下为你生成。没有两篇完全相同，因为也没有两个人完全相同。它是一个让你停下来、想一想、用更柔和的角度看待自己生活的地方。',
   ],
