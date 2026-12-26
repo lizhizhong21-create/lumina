@@ -19,7 +19,7 @@ export default function RefundPage() {
 
       <Section title="How to request a refund">
         <p>
-          Email {SUPPORT_EMAIL} with your account email address and the transaction date. Our support
+          {SUPPORT_EMAIL ? `Email ${SUPPORT_EMAIL}` : 'Contact us through our in-app support channel'} with your account email address and the transaction date. Our support
           team will review your request and process approved refunds back to your original payment
           method. Refunds are handled manually by our team, so please allow a little time for payment
           providers to reflect the credit on your statement.
@@ -51,7 +51,9 @@ export default function RefundPage() {
       </Section>
 
       <Section title="Contact">
-        <p>For refund or cancellation questions, email {SUPPORT_EMAIL}.</p>
+        <p>{SUPPORT_EMAIL
+          ? `For refund or cancellation questions, email ${SUPPORT_EMAIL}.`
+          : 'For refund or cancellation questions, reach out through our in-app support channel.'}</p>
       </Section>
     </LegalPage>
   )

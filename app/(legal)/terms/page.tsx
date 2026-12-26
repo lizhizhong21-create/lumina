@@ -81,8 +81,10 @@ export default function TermsPage() {
       <Section title="Changes and contact">
         <p>
           We may update these Terms from time to time. Continued use after changes constitutes
-          acceptance. The effective date at the top reflects the latest version. Contact us at{' '}
-          {SUPPORT_EMAIL} with any questions.
+          acceptance. The effective date at the top reflects the latest version.{' '}
+          {SUPPORT_EMAIL
+            ? `Contact us at ${SUPPORT_EMAIL} with any questions.`
+            : 'Reach out through our in-app support channel with any questions.'}
         </p>
       </Section>
     </LegalPage>
