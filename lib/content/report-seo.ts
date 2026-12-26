@@ -13,7 +13,7 @@ export type ReportSeo = {
 
 export const REPORT_SEO: Record<string, ReportSeo> = {
   'soulmate-portrait': {
-    seoTitle: 'Soulmate Portrait Report — Partner Traits & Closeness | Gelstrix',
+    seoTitle: 'Soulmate Portrait Report — Partner Traits & Closeness',
     seoDescription: 'A gentle astrology report on the qualities you tend to seek in a partner, your relationship patterns, and practical ways to nurture lasting closeness.',
     keywords: ['soulmate portrait', 'soulmate astrology reading', 'partner traits birth chart', 'love compatibility report'],
     lead: 'A soulmate portrait is a reflective astrology reading that looks at the qualities you are drawn to in a partner and the habits that help closeness last. Rather than naming a specific person or predicting when you will meet them, it reads your birth chart for relationship themes — attachment style, communication needs, and the values that make you feel understood.',
@@ -30,7 +30,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'zodiac-compatibility', label: 'Read the zodiac compatibility guide' },
   },
   'compatibility-reading': {
-    seoTitle: 'Zodiac Compatibility Reading — Two Birth Charts Compared | Gelstrix',
+    seoTitle: 'Zodiac Compatibility Reading — Two Birth Charts Compared',
     seoDescription: 'Compare two birth charts to see where your energies naturally align and where patience helps, with a gentle five-dimension compatibility reflection.',
     keywords: ['zodiac compatibility reading', 'birth chart compatibility', 'couple astrology report', 'love match chart'],
     lead: 'A compatibility reading compares two natal charts to explore how two people tend to communicate, handle emotions, and build trust. Instead of assigning a simple score or calling a pairing good or bad, it looks at the interplay of sun, moon, rising and Venus placements to show where alignment comes naturally and where understanding takes a little more care.',
@@ -47,7 +47,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'zodiac-compatibility', label: 'Explore the compatibility guide' },
   },
   'ex-insight-tarot': {
-    seoTitle: 'Ex Insight Tarot — Reflect on a Past Relationship | Gelstrix',
+    seoTitle: 'Ex Insight Tarot — Reflect on a Past Relationship',
     seoDescription: 'A focused tarot spread for looking back on a past connection with compassion: what it taught you, what lingered, and what you can carry forward.',
     keywords: ['ex insight tarot', 'tarot spread for ex', 'past relationship tarot reading', 'moving on tarot'],
     lead: 'An ex insight tarot reading uses a focused card spread to reflect on a past relationship without trying to predict whether it will return. The cards are read as mirrors for what the connection taught you, what might still be unresolved, and which lessons are worth carrying into future relationships.',
@@ -64,7 +64,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'tarot-card-meanings', label: 'Learn tarot card meanings' },
   },
   'love-triangle-tarot': {
-    seoTitle: 'Love Triangle Tarot — Untangle Complex Feelings | Gelstrix',
+    seoTitle: 'Love Triangle Tarot — Untangle Complex Feelings',
     seoDescription: 'A tarot spread for complicated romantic situations, helping you see each perspective and your own needs with more clarity and less judgement.',
     keywords: ['love triangle tarot', 'tarot spread three people', 'complicated love tarot reading', 'relationship clarity tarot'],
     lead: 'A love triangle tarot spread is designed for situations with more than one person involved, or when your own feelings are pulled in different directions. It looks at the emotional currents around each position and at your own needs, offering clarity and language for a complicated situation without assigning blame or predicting an outcome.',
@@ -81,7 +81,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'tarot-card-meanings', label: 'Learn tarot card meanings' },
   },
   'true-compatibility-tarot': {
-    seoTitle: 'True Compatibility Tarot — Look Beneath the Surface | Gelstrix',
+    seoTitle: 'True Compatibility Tarot — Look Beneath the Surface',
     seoDescription: 'A tarot compatibility reading that goes beyond first impressions to explore what would genuinely help a connection work over time.',
     keywords: ['true compatibility tarot', 'tarot love compatibility spread', 'soul connection tarot', 'relationship potential tarot'],
     lead: 'A true compatibility tarot spread looks past initial attraction to ask what a connection actually needs in order to last. Rather than handing out a compatibility percentage, the cards explore communication, expectations, emotional safety and the small habits that quietly shape everyday life together.',
@@ -98,7 +98,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'zodiac-compatibility', label: 'Read the zodiac compatibility guide' },
   },
   'heartbreak-healing-tarot': {
-    seoTitle: 'Heartbreak Healing Tarot — A Compassionate Spread | Gelstrix',
+    seoTitle: 'Heartbreak Healing Tarot — A Compassionate Spread',
     seoDescription: 'A gentle tarot spread for processing heartbreak, naming what hurts, and finding steady footing again — for self-reflection and emotional care.',
     keywords: ['heartbreak healing tarot', 'tarot for breakup', 'healing after heartbreak spread', 'emotional recovery tarot'],
     lead: 'A heartbreak healing tarot spread offers a gentle structure for sitting with loss, naming what still hurts, and noticing where support and strength already exist. It does not rush the healing process or promise a timeline; instead, the cards give language to feelings that can be hard to organise on your own.',
@@ -115,7 +115,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'tarot-card-meanings', label: 'Learn tarot card meanings' },
   },
   'natal-chart': {
-    seoTitle: 'Natal Chart Report — Sun, Moon & Rising Explained | Gelstrix',
+    seoTitle: 'Natal Chart Report — Sun, Moon & Rising Explained',
     seoDescription: 'A grounded introduction to your birth chart: read your sun, moon and rising together, with clear explanations of planets, signs and houses.',
     keywords: ['natal chart report', 'birth chart reading', 'sun moon rising meaning', 'astrology chart interpretation'],
     lead: 'A natal chart report is a written interpretation of the sky at the moment and place you were born. It reads your sun, moon and rising sign together — along with key planets and houses — to offer a grounded picture of your temperament, emotional needs and the way you tend to meet the world. It is a mirror for self-understanding, not a forecast.',
@@ -132,7 +132,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'birth-chart-meaning', label: 'Read the birth chart guide' },
   },
   'chart-map': {
-    seoTitle: 'Astrocartography Map Report — Where You Feel Most at Ease | Gelstrix',
+    seoTitle: 'Astrocartography Map Report — Where You Feel Most at Ease',
     seoDescription: 'Explore how different places may colour your energy and daily life, using an astrocartography-style reading of your birth chart.',
     keywords: ['astrocartography report', 'astrology map', 'best place to live astrology', 'relocation astrology reading'],
     lead: 'An astrocartography map report explores the idea that different geographic places may bring out different themes in your birth chart. It is a reflective travel-and-place companion: rather than declaring one city "best", it describes the qualities you might notice in places linked to specific planetary lines, and how that compares with where you already feel at home.',
@@ -149,7 +149,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'birth-chart-meaning', label: 'Read the birth chart guide' },
   },
   numerology: {
-    seoTitle: 'Life Path Numerology Report — Your Core Numbers Explained | Gelstrix',
+    seoTitle: 'Life Path Numerology Report — Your Core Numbers Explained',
     seoDescription: 'A clear, grounded numerology report explaining your life path number and the core numbers derived from your birth date and name.',
     keywords: ['life path numerology', 'numerology report', 'core numbers meaning', 'birth date numerology'],
     lead: 'A life path numerology report interprets the numbers derived from your birth date — primarily your life path number — as symbols for recurring themes and personal tendencies. It is a self-reflection framework, not a predictive system: the numbers offer a compact language for thinking about strengths, habits and the direction you want to grow.',
@@ -166,7 +166,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'tarot-card-meanings', label: 'Explore our other guides' },
   },
   'annual-forecast': {
-    seoTitle: 'Annual Astrology Forecast — A Year of Themes, Not Predictions | Gelstrix',
+    seoTitle: 'Annual Astrology Forecast — A Year of Themes, Not Predictions',
     seoDescription: 'A year-ahead astrology reflection based on your birth chart, organised around themes for growth, relationships, work and rest.',
     keywords: ['annual astrology forecast', 'yearly horoscope report', 'birth chart year ahead', 'solar return reflection'],
     lead: 'An annual astrology forecast looks at the year ahead through your birth chart, highlighting broad themes rather than specific events. It is written as a reflective guide — where to focus energy, which relationships deserve care, and when to slow down — so you can plan with a clearer sense of your own priorities. It does not claim to predict exact outcomes.',
@@ -183,7 +183,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'birth-chart-meaning', label: 'Read the birth chart guide' },
   },
   'yes-no-tarot': {
-    seoTitle: 'Yes / No Tarot Reading — A Focused One-Question Spread | Gelstrix',
+    seoTitle: 'Yes / No Tarot Reading — A Focused One-Question Spread',
     seoDescription: 'A focused tarot spread for a single yes-or-no question, with nuance, context and gentle guidance instead of a blunt answer.',
     keywords: ['yes no tarot', 'yes or no tarot spread', 'one question tarot reading', 'quick tarot reading'],
     lead: 'A yes/no tarot reading is a short, focused spread drawn for one clear question. Rather than returning a bare "yes" or "no", the reading adds context: what the cards suggest about the conditions, what may need to change, and which way of approaching the question is most helpful. It is a tool for reflection, not a decision-maker.',
@@ -200,7 +200,7 @@ export const REPORT_SEO: Record<string, ReportSeo> = {
     relatedGuide: { slug: 'tarot-card-meanings', label: 'Learn tarot card meanings' },
   },
   'past-present-future': {
-    seoTitle: 'Past · Present · Future Tarot — Three-Card Spread Meaning | Gelstrix',
+    seoTitle: 'Past · Present · Future Tarot — Three-Card Spread Meaning',
     seoDescription: 'The classic three-card tarot spread explained: what the past, present and future positions mean, and how to read them as a single story.',
     keywords: ['past present future tarot', 'three card tarot spread', '3 card tarot meaning', 'tarot spread for beginners'],
     lead: 'The past–present–future tarot spread is the classic three-card reading. The first card reflects influences and patterns that shaped where you are, the second describes the energy of the present moment, and the third points to a likely direction if nothing changes. Read together, the three cards form a short story about momentum rather than a fixed prophecy.',
