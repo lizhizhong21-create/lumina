@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Cormorant_Garamond, Inter, JetBrains_Mono } from 'next/font/google'
 import { cookies } from 'next/headers'
 import { BottomNav } from '@/components/layout/BottomNav'
 import { Footer } from '@/components/layout/Footer'
@@ -14,6 +15,30 @@ import { navLabels } from '@/lib/content/ui'
 import './globals.css'
 
 const SITE_NAME = 'Gelstrix'
+
+// 字体在构建时自托管到本站（next/font），零第三方请求：
+// - 中国大陆：fonts.googleapis.com 被墙，原 @import 会让整页卡住
+// - 印尼 / 埃及 / 伊朗等新兴市场：Google CDN 延迟高且不稳定
+// - 低端机 + 3G/4G 流量：@import 是渲染阻塞资源，首屏白屏数秒
+// display: 'swap' 保证字体下载期间先用系统字体渲染文字，不出现不可见文本。
+const fontDisplay = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+})
+const fontSans = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+})
+const fontMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+  display: 'swap',
+})
 
 // 动态 metadata：为每种语言生成 hreflang + canonical，让 Google/AI 识别多语言版本。
 export async function generateMetadata(): Promise<Metadata> {
@@ -55,6 +80,19 @@ export async function generateMetadata(): Promise<Metadata> {
       index: true,
       follow: true,
       googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+    },
+    // 站长工具验证（可选）：只输出设置了值的项，避免渲染空 content 的 meta。
+    // Google 目前已用 DNS TXT 验证，无需 meta；Yandex 与 Bing 留给日后在各自后台验证时填。
+    verification: {
+      ...(process.env.GOOGLE_SITE_VERIFICATION
+        ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+        : {}),
+      ...(process.env.YANDEX_VERIFICATION
+        ? { yandex: process.env.YANDEX_VERIFICATION }
+        : {}),
+      ...(process.env.BING_VERIFICATION
+        ? { other: { 'msvalidate.01': process.env.BING_VERIFICATION } }
+        : {}),
     },
   }
 }
@@ -111,7 +149,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   )
 
   return (
-    <html lang={locale} dir={dir}>
+    <html
+      lang={locale}
+      dir={dir}
+      className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable}`}
+    >
       <body>
         <TrackingInit />
         <TrackingPing />

@@ -19,8 +19,10 @@ const scriptSrc = ["'self'", "'unsafe-inline'", ...(supabaseOrigin ? [supabaseOr
 const csp = [
   `default-src 'self'`,
   `script-src ${scriptSrc.join(' ')}`,
-  `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
-  `font-src 'self' https://fonts.gstatic.com data:`,
+  // 字体已由 next/font 自托管到本站（/_next/static/media），不再需要 Google Fonts 域。
+  // 这同时消除了中国大陆/伊朗等地区因 Google CDN 不可达导致的首屏阻塞。
+  `style-src 'self' 'unsafe-inline'`,
+  `font-src 'self' data:`,
   `img-src 'self' data: blob:`,
   `connect-src ${connectSrc.join(' ')}`,
   `frame-src 'self' https://*.airwallex.com`,

@@ -22,6 +22,8 @@ import PersonalAiEnhancer from '@/components/horoscope/PersonalAiEnhancer'
 import { getBirthProfile } from '@/lib/personalization/profile'
 import { uiCopy } from '@/lib/content/ui'
 import { getCurrency } from '@/lib/payments/pricing-server'
+import { articleSchema, safeJsonLd } from '@/lib/seo/jsonld'
+import { SITE_URL } from '@/lib/seo-locale'
 
 export const dynamic = 'force-dynamic'
 
@@ -75,6 +77,27 @@ export default async function HoroscopePage({
   const zodiac = getSign(sign)
   const isPro = entitlement.isPro
   const locked = !isPro
+
+  // GEO 结构化数据：让搜索引擎与 AI 平台明确知道这页是「某星座的当日 AI 运势」。
+  // 之前运势页只有全站 WebSite/Organization，缺少页面级实体，AI 难以判断页面主题。
+  // Article 的 datePublished 固定为当日 UTC 零点，避免每天同一 URL 内容变化却无时间信号。
+  const meta = await pageMetadata('horoscope')
+  const ldUrl = `${SITE_URL}/${locale}/horoscope`
+  const horoscopeJsonLd = {
+    '@context': 'https://schema.org',
+    ...articleSchema({
+      headline: typeof meta.title === 'string' ? meta.title : 'AI Daily Horoscope',
+      description: meta.description || '',
+      url: ldUrl,
+      locale,
+      datePublished: new Date(`${today}T00:00:00Z`).toISOString(),
+      dateModified: new Date().toISOString(),
+      about: {
+        '@type': 'Thing',
+        name: `${signName(sign, locale)} — AI daily horoscope`,
+      },
+    }),
+  }
   // 付费内容服务端裁剪：免费用户 HTML 响应体中不携带其余 5 个维度、塔罗与幸运指引正文
   const content = locked
     ? {
@@ -100,6 +123,10 @@ export default async function HoroscopePage({
 
   return (
     <main className="min-h-screen bg-canvas pb-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(horoscopeJsonLd) }}
+      />
       <HoroscopeWarmer sign={sign} locale={locale} needsGeneration={source === 'mock'} />
       <div className="mx-auto max-w-2xl px-5 pt-10">
         {/* 页头 */}

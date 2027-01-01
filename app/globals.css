@@ -1,19 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/* 字体由 next/font/google 在构建时自托管（见 app/layout.tsx），不在此处 @import 第三方 CSS。
+   原因：fonts.googleapis.com 在中国大陆被墙、在印尼/埃及/伊朗等新兴市场网络下极慢，
+   且 @import 会阻塞首屏渲染——低端机 + 慢网下会白屏数秒。 */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-display: 'Cormorant Garamond';
-  --font-sans: 'Inter';
-  --font-mono: 'JetBrains Mono';
-}
-
+/* --font-display / --font-sans / --font-mono 由 next/font 注入到 <html>，此处不再重复定义，
+   避免与 next/font 生成的同名变量冲突。非拉丁文字（阿语/印地语/孟加拉语/乌尔都语等）
+   走系统字体回退，体积为零。 */
 body {
   background-color: #FDF9FF;
   color: #2E2145;
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
