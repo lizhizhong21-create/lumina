@@ -3,10 +3,22 @@ import type { Metadata } from 'next'
 import { LocaleLink } from '@/components/layout/LocaleLink'
 import { ReadingView } from '@/components/temporal/ReadingView'
 import { getLocale } from '@/lib/locale-server'
-import { yearlyReading } from '@/lib/content/temporal'
+import { yearlyReading, yearlyMeta } from '@/lib/content/temporal'
 import { isValidSign, signName, ZODIAC_SIGNS } from '@/lib/astrology/signs'
 import { currentLocale, SITE_URL } from '@/lib/seo-locale'
 import { articleSchema } from '@/lib/seo/jsonld'
+import { OG_LOCALE } from '@/lib/content/seo-meta'
+import { LEAN_LOCALES } from '@/lib/i18n'
+
+// 页面内相关链接文案（与正文同语言，避免导航出现英文）
+const RELATED: Record<string, { today: string; monthly: string; sign: string }> = {
+  en: { today: 'Today’s reading', monthly: 'Monthly reading', sign: 'About this sign' },
+  zh: { today: '看今日运势', monthly: '月度星运', sign: '星座百科' },
+  id: { today: 'Bacaan hari ini', monthly: 'Bacaan bulanan', sign: 'Tentang zodiak ini' },
+  ms: { today: 'Bacaan hari ini', monthly: 'Bacaan bulanan', sign: 'Mengenai zodiak ini' },
+  ar: { today: 'قراءة اليوم', monthly: 'القراءة الشهرية', sign: 'عن هذا البرج' },
+  sw: { today: 'Usomaji wa leo', monthly: 'Usomaji wa mwezi', sign: 'Kuhusu zodiaki hii' },
+}
 
 export const dynamic = 'force-dynamic'
 
@@ -26,21 +38,16 @@ export async function generateMetadata({ params }: { params: { sign: string; yea
   const year = parseYear(params.year)
   if (!year) return {}
   const locale = await currentLocale()
-  const zh = locale === 'zh'
-  const name = signName(params.sign, locale)
-  const title = zh
-    ? `${year}年${name}年度运势`
-    : `${year} ${name} Horoscope — Yearly Reading`
-  const description = zh
-    ? `${year}年${name}年度星运：爱情、事业、成长与好运全面解读。仅供娱乐与自我反思。`
-    : `${year} yearly horoscope for ${name}: love, career, growth and luck. A gentle companion for self-reflection.`
+  const { title, description } = yearlyMeta(params.sign, year, locale)
   const url = `${SITE_URL}/${locale}/year/${params.sign}/${year}`
-  const languages = { en: `${SITE_URL}/en/year/${params.sign}/${year}`, zh: `${SITE_URL}/zh/year/${params.sign}/${year}`, 'x-default': `${SITE_URL}/year/${params.sign}/${year}` }
+  const languages: Record<string, string> = {}
+  for (const loc of LEAN_LOCALES) languages[loc] = `${SITE_URL}/${loc}/year/${params.sign}/${year}`
+  languages['x-default'] = `${SITE_URL}/year/${params.sign}/${year}`
   return {
     title, description,
-    keywords: zh ? [`${year}年${name}运势`, name, '年度运势'] : [`${year} horoscope`, `${params.sign} horoscope`, 'yearly horoscope'],
+    keywords: [title, `${params.sign} horoscope`, 'yearly horoscope'],
     alternates: { canonical: url, languages },
-    openGraph: { title, description, url, type: 'article', locale: zh ? 'zh_CN' : 'en_US' },
+    openGraph: { title, description, url, type: 'article', locale: OG_LOCALE[locale] || 'en_US' },
   }
 }
 
@@ -49,14 +56,14 @@ export default async function CleanYearPage({ params }: { params: { sign: string
   const year = parseYear(params.year)
   if (!year) notFound()
   const locale = await getLocale()
-  const zh = locale === 'zh'
   const name = signName(params.sign, locale)
   const reading = yearlyReading(params.sign, year, locale)
+  const rel = RELATED[locale] || RELATED.en
 
   const jsonLd = {
     '@context': 'https://schema.org',
     ...articleSchema({
-      headline: `${year} ${name} Horoscope`,
+      headline: `${year} · ${name}`,
       description: reading.sections.map((s) => s.body).join(' ').slice(0, 300),
       url: `${SITE_URL}/${locale}/year/${params.sign}/${year}`,
       locale,
@@ -81,9 +88,9 @@ export default async function CleanYearPage({ params }: { params: { sign: string
         </LocaleLink>
       ))}
       related={[
-        { href: `/horoscope?sign=${params.sign}`, label: zh ? '看今日运势' : 'Today’s reading' },
-        { href: `/month/${params.sign}`, label: zh ? '本月运势' : 'Monthly reading' },
-        { href: `/sign/${params.sign}`, label: zh ? '星座百科' : 'About this sign' },
+        { href: `/horoscope?sign=${params.sign}`, label: rel.today },
+        { href: `/month/${params.sign}`, label: rel.monthly },
+        { href: `/sign/${params.sign}`, label: rel.sign },
       ]}
     />
   )

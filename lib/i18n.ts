@@ -3,6 +3,14 @@
 // 自动生成于 2026-12-19，覆盖东南亚/中东/非洲/拉美/印度/东亚/欧洲。
 
 export const SUPPORTED_LOCALES = ['en', 'zh', 'id', 'ms', 'ar', 'sw', 'th', 'vi', 'fil', 'km', 'my', 'fa', 'he', 'ur', 'am', 'ha', 'yo', 'zu', 'af', 'fr', 'es', 'pt', 'hi', 'bn', 'ta', 'ja', 'ko', 'de', 'ru', 'tr', 'it', 'nl'] as const
+
+
+// 月运/年运长尾页（12 星座 × 12 月 + 12 星座 × 年度）收录进 sitemap 的语言。
+// 只包含「内容层真正本地化」的语言：lib/content/temporal.ts 与 SIGN_TRAITS 已覆盖
+// en/zh/id/ms/ar/sw。其他语言的内容仍会 fallback 到英文，若一并提交会被搜索引擎
+// 判为重复内容，因此不放进 sitemap（页面本身仍可访问）。
+export const LEAN_LOCALES = ['en', 'zh', 'id', 'ms', 'ar', 'sw'] as const
+
 export type Locale = (typeof SUPPORTED_LOCALES)[number]
 export const DEFAULT_LOCALE: Locale = 'en'
 

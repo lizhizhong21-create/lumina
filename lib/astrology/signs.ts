@@ -65,17 +65,91 @@ export function sunSignFromBirth(month: number, day: number): SignKey {
 }
 
 /** 太阳星座的关键词，用于生成 prompt 和 mock 文案，让内容有星座个性。 */
-export const SIGN_TRAITS: Record<SignKey, { en: string; zh: string }> = {
-  aries:       { en: 'initiative, courage and a fresh start', zh: '主动、勇气与新的开始' },
-  taurus:      { en: 'steadiness, comfort and practical value', zh: '稳定、舒适与实际价值' },
-  gemini:      { en: 'curiosity, conversation and fresh ideas', zh: '好奇、交流与新想法' },
-  cancer:      { en: 'care, intuition and a sense of belonging', zh: '关怀、直觉与归属感' },
-  leo:         { en: 'warmth, creativity and quiet confidence', zh: '温暖、创造力与从容的自信' },
-  virgo:       { en: 'order, reflection and small improvements', zh: '条理、反思与细微的改进' },
-  libra:       { en: 'balance, harmony and fair perspective', zh: '平衡、和谐与公正的视角' },
-  scorpio:     { en: 'depth, focus and honest emotion', zh: '深度、专注与真诚的情感' },
-  sagittarius: { en: 'exploration, optimism and wide horizons', zh: '探索、乐观与开阔的视野' },
-  capricorn:   { en: 'patience, structure and long-term goals', zh: '耐心、结构与长期目标' },
-  aquarius:    { en: 'originality, fresh perspectives and community', zh: '独特、新颖视角与社群' },
-  pisces:      { en: 'imagination, empathy and gentle flow', zh: '想象、共情与柔和的节奏' },
+// 星座核心特质：月运/年运模板会把它拼进正文，因此需要重点市场语言版本，
+// 否则 /id、/ar、/sw、/ms 的月运页会渲染成英文正文（等于重复内容）。
+export const SIGN_TRAITS: Record<SignKey, Record<string, string>> = {
+  aries: {
+    en: 'initiative, courage and a fresh start', zh: '主动、勇气与新的开始',
+    id: 'inisiatif, keberanian, dan awal yang baru',
+    ms: 'inisiatif, keberanian dan permulaan baharu',
+    ar: 'المبادرة والشجاعة والبدايات الجديدة',
+    sw: 'ubunifu, ujasiri na mwanzo mpya',
+  },
+  taurus: {
+    en: 'steadiness, comfort and practical value', zh: '稳定、舒适与实际价值',
+    id: 'kestabilan, kenyamanan, dan nilai praktis',
+    ms: 'kestabilan, keselesaan dan nilai praktikal',
+    ar: 'الثبات والراحة والقيمة العملية',
+    sw: 'utulivu, starehe na thamani ya vitendo',
+  },
+  gemini: {
+    en: 'curiosity, conversation and fresh ideas', zh: '好奇、交流与新想法',
+    id: 'rasa ingin tahu, percakapan, dan ide-ide baru',
+    ms: 'rasa ingin tahu, perbualan dan idea baharu',
+    ar: 'الفضول والحوار والأفكار الجديدة',
+    sw: 'udadisi, mazungumzo na mawazo mapya',
+  },
+  cancer: {
+    en: 'care, intuition and a sense of belonging', zh: '关怀、直觉与归属感',
+    id: 'kepedulian, intuisi, dan rasa memiliki',
+    ms: 'keprihatinan, intuisi dan rasa kekitaan',
+    ar: 'الاهتمام والحدس والشعور بالانتماء',
+    sw: 'upendo, hisia na hisia ya kuhusiana',
+  },
+  leo: {
+    en: 'warmth, creativity and quiet confidence', zh: '温暖、创造力与从容的自信',
+    id: 'kehangatan, kreativitas, dan kepercayaan diri yang tenang',
+    ms: 'kehangatan, kreativiti dan keyakinan diri yang tenang',
+    ar: 'الدفء والإبداع والثقة الهادئة بالنفس',
+    sw: 'joto, ubunifu na kujiamini kwa utulivu',
+  },
+  virgo: {
+    en: 'order, reflection and small improvements', zh: '条理、反思与细微的改进',
+    id: 'keteraturan, refleksi, dan perbaikan kecil',
+    ms: 'keteraturan, refleksi dan penambahbaikan kecil',
+    ar: 'النظام والتأمل والتحسينات الصغيرة',
+    sw: 'mpangilio, tafakari na maboresho madogo',
+  },
+  libra: {
+    en: 'balance, harmony and fair perspective', zh: '平衡、和谐与公正的视角',
+    id: 'keseimbangan, harmoni, dan sudut pandang yang adil',
+    ms: 'keseimbangan, keharmonian dan perspektif yang adil',
+    ar: 'التوازن والانسجام والنظرة العادلة',
+    sw: 'usawa, mwelewano na mtazamo wa haki',
+  },
+  scorpio: {
+    en: 'depth, focus and honest emotion', zh: '深度、专注与真诚的情感',
+    id: 'kedalaman, fokus, dan emosi yang jujur',
+    ms: 'kedalaman, fokus dan emosi yang jujur',
+    ar: 'العمق والتركيز والمشاعر الصادقة',
+    sw: 'kina, umakini na hisia za kweli',
+  },
+  sagittarius: {
+    en: 'exploration, optimism and wide horizons', zh: '探索、乐观与开阔的视野',
+    id: 'penjelajahan, optimisme, dan cakrawala luas',
+    ms: 'penerokaan, optimisme dan ufuk yang luas',
+    ar: 'الاستكشاف والتفاؤل والآفاق الواسعة',
+    sw: 'utafutaji, matumaini na upeo mpana',
+  },
+  capricorn: {
+    en: 'patience, structure and long-term goals', zh: '耐心、结构与长期目标',
+    id: 'kesabaran, struktur, dan tujuan jangka panjang',
+    ms: 'kesabaran, struktur dan matlamat jangka panjang',
+    ar: 'الصبر والبنية والأهداف بعيدة المدى',
+    sw: 'uvumilivu, muundo na malengo ya muda mrefu',
+  },
+  aquarius: {
+    en: 'originality, fresh perspectives and community', zh: '独特、新颖视角与社群',
+    id: 'keaslian, sudut pandang baru, dan komunitas',
+    ms: 'keaslian, perspektif baharu dan komuniti',
+    ar: 'الأصالة والرؤى الجديدة والمجتمع',
+    sw: 'ubunifu, mitazamo mipya na jamii',
+  },
+  pisces: {
+    en: 'imagination, empathy and gentle flow', zh: '想象、共情与柔和的节奏',
+    id: 'imajinasi, empati, dan alur yang lembut',
+    ms: 'imaginasi, empati dan aliran yang lembut',
+    ar: 'الخيال والتعاطف والانسيابية الهادئة',
+    sw: 'mawazo, huruma na mtiririko laini',
+  },
 }

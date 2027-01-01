@@ -5,7 +5,7 @@ import { createClient } from '@supabase/supabase-js'
 import { REPORTS } from '@/lib/reports/catalog'
 import { SIGN_GUIDES } from '@/lib/content/sign-guides'
 import { CORE_TOPICS } from '@/lib/content/astrology-core'
-import { SUPPORTED_LOCALES } from '@/lib/i18n'
+import { SUPPORTED_LOCALES, LEAN_LOCALES } from '@/lib/i18n'
 import { ALL_STATIC_GUIDES } from '@/lib/content/seo-guides'
 
 const BASE = 'https://gelstrix.com'
@@ -70,10 +70,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // 时间关键词长尾页：12 星座 × 12 月 + 12 星座 × 年度。
-  // 数量较大（144 + 12），只收录 en/zh 两个主力语言 + x-default，控制体积。
+  // 只收录「内容层真正本地化」的语言（LEAN_LOCALES = en/zh/id/ms/ar/sw）。
+  // 此前写死 en/zh，导致重点市场语言的 168 个页面从未提交给搜索引擎；
+  // 但也不能全量提交 —— 其余语言的内容仍 fallback 英文，提交会被判重复内容。
   const addLean = (path: string, priority: number) => {
-    const languages: Record<string, string> = { en: `${BASE}/en${path}`, zh: `${BASE}/zh${path}`, 'x-default': `${BASE}${path}` }
-    for (const loc of ['en', 'zh']) {
+    const languages: Record<string, string> = {}
+    for (const loc of LEAN_LOCALES) languages[loc] = `${BASE}/${loc}${path}`
+    languages['x-default'] = `${BASE}${path}`
+    for (const loc of LEAN_LOCALES) {
       pages.push({ url: `${BASE}/${loc}${path}`, lastModified: now, changeFrequency: 'monthly', priority, alternates: { languages } })
     }
   }
