@@ -7,7 +7,8 @@
 //   4. 任何环节失败都优雅降级到底座内容，绝不空白、绝不阻塞页面。
 import { generateObject } from 'ai'
 import { createClient } from '@supabase/supabase-js'
-import { aiConfigured, getModel, isQuotaError, modelPool } from '@/lib/ai/model'
+import { aiConfigured } from '@/lib/ai/model'
+import { runWithFallback } from '@/lib/ai/router'
 import { horoscopeObjectSchema, type HoroscopeObject } from '@/lib/ai/schema'
 import { CONTENT_GUARDRAILS } from '@/lib/ai/types'
 import { LANG_NAME, type Locale } from '@/lib/i18n'
@@ -184,6 +185,8 @@ export async function generatePersonalHoroscope(opts: {
   locale: Locale
   userId?: string | null
   viewingSign?: SignKey
+  /** 请求来源国家，用于 auto 路由选 provider */
+  country?: string | null
 }): Promise<{ object: HoroscopeObject; brief: PersonalBrief; isAi: boolean; error?: string }> {
   const chart = buildPersonalChart(opts.profile, new Date(opts.date + 'T12:00:00Z'))
   const brief = composePersonalBrief(chart, opts.locale)
@@ -192,11 +195,12 @@ export async function generatePersonalHoroscope(opts: {
   }
   const start = Date.now()
   const prompt = personalHoroscopePrompt({ brief, date: opts.date, locale: opts.locale, viewingSign: opts.viewingSign })
-  const errors: string[] = []
-  // 与全站一致：免费模型池遇 402/额度耗尽自动切换，绝不启用后付费；全部失败降级确定性星盘层
-  for (const candidate of modelPool().slice(0, 4)) {
-    try {
-      const { model, modelName } = await getModel(candidate)
+  // 与全站一致：额度耗尽换模型、网络慢换 provider，绝不启用后付费；全部失败降级确定性星盘层。
+  // 个性化是用户实时等待的路径，超时压到 12s，所以跨 provider 兜底在这里价值最大。
+  const outcome = await runWithFallback({
+    country: opts.country,
+    maxModelsPerProvider: 4,
+    run: async ({ model }) => {
       const { object } = await generateObject({
         model,
         system: prompt.system,
@@ -205,21 +209,21 @@ export async function generatePersonalHoroscope(opts: {
         maxRetries: 0,
         abortSignal: AbortSignal.timeout(12000),
       })
-      await logAiCall({
-        purpose: 'personal_daily_horoscope',
-        prompt_version: PROMPT_VERSION,
-        model: modelName,
-        success: true,
-        latency_ms: Date.now() - start,
-        user_id: opts.userId,
-      })
-      return { object, brief, isAi: true }
-    } catch (err) {
-      errors.push(`${candidate}: ${err instanceof Error ? err.message : String(err)}`)
-      if (isQuotaError(err)) console.warn(`[AI] ${candidate} 免费额度耗尽，自动切换下一个模型`)
-    }
+      return object
+    },
+  })
+  if (outcome.ok) {
+    await logAiCall({
+      purpose: 'personal_daily_horoscope',
+      prompt_version: PROMPT_VERSION,
+      model: outcome.model,
+      success: true,
+      latency_ms: Date.now() - start,
+      user_id: opts.userId,
+    })
+    return { object: outcome.result, brief, isAi: true }
   }
-  const message = errors.join(' | ')
+  const message = outcome.error
   await logAiCall({
     purpose: 'personal_daily_horoscope',
     prompt_version: PROMPT_VERSION,

@@ -2,6 +2,7 @@
 
 // 配对解读的 Server Action：客户端组件调用它，在服务端生成文案（可安全使用 API key）。
 import { generateCompatibility } from '@/lib/compatibility/generate'
+import { requestCountry } from '@/lib/ai/country'
 import type { ScoreKey } from '@/lib/compatibility/scores'
 
 export async function getCompatibilityReading(input: {
@@ -20,5 +21,6 @@ export async function getCompatibilityReading(input: {
     locale: input.locale,
     strengths: input.strengths,
     challenges: input.challenges,
+    country: await requestCountry(),
   })
 }

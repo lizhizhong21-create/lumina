@@ -8,6 +8,7 @@ import { createClient as createServerSupabase } from '@/lib/supabase/server'
 import { getReport } from '@/lib/reports/catalog'
 import { computeDeliverAt } from '@/lib/reports/delivery'
 import { generateReport, REPORT_PROMPT_VERSION } from '@/lib/ai/generate-report'
+import { requestCountry } from '@/lib/ai/country'
 import { reportMock } from '@/lib/ai/report-mock'
 import { signName, sunSignFromBirth } from '@/lib/astrology/signs'
 import type { ReportGenerationInput } from '@/lib/ai/types'
@@ -147,7 +148,7 @@ export async function startReportGeneration(
     let contentJson
     let modelName: string | null = null
     try {
-      const result = await generateReport(generationInput)
+      const result = await generateReport({ ...generationInput, country: await requestCountry() })
       contentJson = result.object
       modelName = result.model
     } catch (genErr) {

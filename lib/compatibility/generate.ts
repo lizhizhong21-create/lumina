@@ -4,7 +4,8 @@ import { z } from 'zod'
 import { generateObject } from 'ai'
 import { compatibilityPrompt } from '../ai/compatibility-prompts'
 import { signName, type SignKey } from '../astrology/signs'
-import { aiConfigured, getModel } from '../ai/model'
+import { aiConfigured } from '../ai/model'
+import { runWithFallback } from '../ai/router'
 import type { ScoreKey } from './scores'
 
 const schema = z.object({
@@ -20,6 +21,8 @@ interface GenInput {
   signA: SignKey
   signB: SignKey
   locale: string
+  /** 请求来源国家，用于 auto 路由选 provider */
+  country?: string | null
   strengths: ScoreKey[]
   challenges: ScoreKey[]
 }
@@ -51,21 +54,26 @@ function mockReading(input: GenInput): CompatibilityReading {
 
 export async function generateCompatibility(input: GenInput): Promise<CompatibilityReading> {
   if (!aiConfigured()) return mockReading(input)
-  try {
-    const { model } = await getModel()
-    const prompt = compatibilityPrompt({
-      signA: signName(input.signA, input.locale),
-      signB: signName(input.signB, input.locale),
-      locale: input.locale,
-      strengths: input.strengths,
-      challenges: input.challenges,
-    })
-    const { object } = await generateObject({
-      model, system: prompt.system, prompt: prompt.user, schema, maxRetries: 2,
-    })
-    return object
-  } catch (err) {
-    console.error('[AI] compatibility generation failed, falling back to mock:', err)
+  const prompt = compatibilityPrompt({
+    signA: signName(input.signA, input.locale),
+    signB: signName(input.signB, input.locale),
+    locale: input.locale,
+    strengths: input.strengths,
+    challenges: input.challenges,
+  })
+  const outcome = await runWithFallback({
+    country: input.country,
+    maxModelsPerProvider: 3,
+    run: async ({ model }) => {
+      const { object } = await generateObject({
+        model, system: prompt.system, prompt: prompt.user, schema, maxRetries: 2,
+      })
+      return object
+    },
+  })
+  if (!outcome.ok) {
+    console.error('[AI] compatibility generation failed, falling back to mock:', outcome.error)
     return mockReading(input)
   }
+  return outcome.result
 }

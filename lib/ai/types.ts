@@ -10,6 +10,8 @@ export interface DailyHoroscopeInput {
 export interface ReportGenerationInput {
   reportSlug: string
   locale: string
+  /** 请求来源国家，用于 auto 路由选 provider；队列任务可留空 */
+  country?: string | null
   profile: {
     birthDate: string
     birthTime: string | null

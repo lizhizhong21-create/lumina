@@ -6,7 +6,8 @@ import { horoscopeObjectSchema, type HoroscopeObject } from './schema'
 import { dailyHoroscopePrompt, type LangCode } from './prompts'
 import { mockHoroscope } from './mock'
 import { getSign, SIGN_TRAITS, type SignKey } from '../astrology/signs'
-import { aiConfigured, getModel, isQuotaError, modelPool } from './model'
+import { aiConfigured } from './model'
+import { runWithFallback } from './router'
 
 export const PROMPT_VERSION = 'daily-v1'
 
@@ -26,6 +27,8 @@ export async function generateDailyHoroscope(opts: {
   sign: SignKey
   date: string
   locale: string
+  /** 请求来源国家，用于 auto 路由选 provider；cron/预生成可留空 */
+  country?: string | null
 }): Promise<GenerationResult> {
   const fallback = (error?: string): GenerationResult => ({
     object: mockHoroscope(opts.sign, opts.date, opts.locale),
@@ -44,13 +47,13 @@ export async function generateDailyHoroscope(opts: {
     locale: (opts.locale as LangCode) || 'en',
   })
 
-  const errors: string[] = []
-  // 免费额度耗尽（402）时自动切到池中下一个免费模型；全部失败再降级 mock。
+  // 多 provider 路由：额度耗尽换同 provider 下一个模型；慢/超时直接换另一个区域的 provider。
   // DeepSeek flash 系列会先消耗数千 reasoning tokens，正文 JSON 需要足够 maxTokens
   // 与超时窗口，否则小语种（sw/ar/vi/th）会被截断导致 schema 校验失败而降级 mock。
-  for (const candidate of modelPool().slice(0, 6)) {
-    try {
-      const { model, modelName } = await getModel(candidate)
+  const outcome = await runWithFallback({
+    country: opts.country,
+    maxModelsPerProvider: 6,
+    run: async ({ model }) => {
       const { object } = await generateObject({
         model,
         system: prompt.system,
@@ -60,13 +63,12 @@ export async function generateDailyHoroscope(opts: {
         maxRetries: 0,
         abortSignal: AbortSignal.timeout(35000),
       })
-      return { object, model: modelName, isMock: false }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
-      errors.push(`${candidate}: ${msg}`)
-      if (isQuotaError(err)) console.warn(`[AI] ${candidate} 免费额度耗尽，自动切换下一个模型`)
-    }
+      return object
+    },
+  })
+  if (!outcome.ok) {
+    console.error('[AI] daily horoscope generation failed, falling back to mock:', outcome.error)
+    return fallback(outcome.error)
   }
-  console.error('[AI] daily horoscope generation failed, falling back to mock:', errors.join(' | '))
-  return fallback(errors.join(' | '))
+  return { object: outcome.result, model: outcome.model, isMock: false }
 }

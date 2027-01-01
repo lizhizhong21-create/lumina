@@ -8,6 +8,7 @@ import { createClient as createServerClient } from '@/lib/supabase/server'
 import { format } from 'date-fns'
 import { getBirthProfile } from '@/lib/personalization/profile'
 import { generatePersonalHoroscope, PROMPT_VERSION } from '@/lib/personalization/engine'
+import { requestCountry } from '@/lib/ai/country'
 import { isValidSign, type SignKey } from '@/lib/astrology/signs'
 import type { Locale } from '@/lib/i18n'
 
@@ -80,7 +81,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: 'rate_limit' }, { status: 429 })
   }
 
-  const result = await generatePersonalHoroscope({ profile, date, locale, userId: user?.id, viewingSign: sign })
+  const result = await generatePersonalHoroscope({
+    profile, date, locale, userId: user?.id, viewingSign: sign,
+    country: await requestCountry(),
+  })
   if (!result.isAi) {
     return NextResponse.json({ ok: false, error: result.error || 'ai_unavailable', prompt_version: promptKey }, { status: 200 })
   }

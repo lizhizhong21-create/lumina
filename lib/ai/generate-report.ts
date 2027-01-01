@@ -6,7 +6,8 @@ import { getReportPromptSpec, reportSystemPrompt, reportUserPrompt } from './rep
 import { reportMock } from './report-mock'
 import { getReport, type LangCode } from '../reports/catalog'
 import type { ReportGenerationInput } from './types'
-import { aiConfigured, getModel, isQuotaError, modelPool } from './model'
+import { aiConfigured } from './model'
+import { runWithFallback } from './router'
 import { LANG_NAME } from '@/lib/i18n'
 
 export const REPORT_PROMPT_VERSION = 'report-v1'
@@ -49,11 +50,11 @@ export async function generateReport(input: ReportGenerationInput): Promise<Repo
     p.sunSign ? `sun sign ${p.sunSign}` : '',
   ].filter(Boolean).join(', ')
 
-  const errors: string[] = []
-  // 免费额度耗尽时自动切到池中下一个免费模型；全部失败再降级 mock。
-  for (const candidate of modelPool()) {
-    try {
-      const { model, modelName } = await getModel(candidate)
+  // 报告是最贵的生成：两个 provider 都要试，额度耗尽换模型、网络慢换区域。
+  const outcome = await runWithFallback({
+    country: input.country,
+    maxModelsPerProvider: 6,
+    run: async ({ model }) => {
       const { object } = await generateObject({
         model,
         system: reportSystemPrompt(spec.focus),
@@ -67,13 +68,12 @@ export async function generateReport(input: ReportGenerationInput): Promise<Repo
         schema: reportSchema,
         maxRetries: 1,
       })
-      return { object, model: modelName, isMock: false }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
-      errors.push(`${candidate}: ${msg}`)
-      if (isQuotaError(err)) console.warn(`[AI] ${candidate} 免费额度耗尽，自动切换下一个模型`)
-    }
+      return object
+    },
+  })
+  if (!outcome.ok) {
+    console.error('[AI] report generation failed, falling back to mock:', outcome.error)
+    return fallback(outcome.error)
   }
-  console.error('[AI] report generation failed, falling back to mock:', errors.join(' | '))
-  return fallback(errors.join(' | '))
+  return { object: outcome.result, model: outcome.model, isMock: false }
 }

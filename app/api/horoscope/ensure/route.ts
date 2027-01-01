@@ -4,6 +4,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { generateDailyHoroscope, PROMPT_VERSION } from '@/lib/ai/generate'
+import { requestCountry } from '@/lib/ai/country'
 import { isValidSign, type SignKey } from '@/lib/astrology/signs'
 import { format } from 'date-fns'
 
@@ -52,6 +53,7 @@ export async function POST(req: NextRequest) {
     sign: sign as SignKey,
     date,
     locale,
+    country: await requestCountry(),
   })
 
   // 观测：记录按需生成的大模型成功/失败与耗时（日志失败不影响主链路）
