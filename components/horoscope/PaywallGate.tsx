@@ -7,25 +7,47 @@ import { uiCopy } from '@/lib/content/ui'
 import { formatLocalPrice, hasLocalRate } from '@/lib/payments/pricing'
 import { FUNNEL_EVENTS, trackEvent } from '@/lib/funnel'
 
-const FEATURES_EN = [
-  'All six daily dimensions, every day',
-  'Daily tarot card & lucky sign',
-  '12 in-depth AI reports',
-  'Cancel anytime in one tap',
-]
-
-const FEATURES_ZH = [
-  '每日全部六个维度',
-  '每日塔罗牌与幸运指引',
-  '12 份深度 AI 报告',
-  '一键随时取消',
-]
+// 付费墙权益清单：标题/正文/按钮来自 uiCopy（已支持 18 种语言），
+// 这里补齐重点市场的权益条目，避免用户在临门一脚看到英文。
+const FEATURES: Record<string, string[]> = {
+  en: [
+    'All six daily dimensions, every day',
+    'Daily tarot card & lucky sign',
+    '12 in-depth AI reports',
+    'Cancel anytime in one tap',
+  ],
+  zh: ['每日全部六个维度', '每日塔罗牌与幸运指引', '12 份深度 AI 报告', '一键随时取消'],
+  id: [
+    'Keenam dimensi harian, setiap hari',
+    'Kartu tarot harian & zodiak keberuntungan',
+    '12 laporan AI mendalam',
+    'Batalkan kapan saja dengan satu ketukan',
+  ],
+  ms: [
+    'Semua enam dimensi harian, setiap hari',
+    'Kad tarot harian & zodiak bertuah',
+    '12 laporan AI mendalam',
+    'Batal bila-bila masa dengan satu ketikan',
+  ],
+  ar: [
+    'الأبعاد الستة اليومية كاملة، كل يوم',
+    'بطاقة تاروت يومية وبرج الحظ',
+    '12 تقريرًا معمقًا بالذكاء الاصطناعي',
+    'إلغاء في أي وقت بخطوة واحدة',
+  ],
+  sw: [
+    'Vipimo vyote sita vya kila siku, kila siku',
+    'Kadi ya tarot ya kila siku na zodiaki ya bahati',
+    'Ripoti 12 za kina za AI',
+    'Ghairi wakati wowote kwa kugusa mara moja',
+  ],
+}
 
 /** 付费墙升级卡：明确 USD 结算 + 本地约合价、一键取消与 7 天退款，降低新兴市场支付顾虑。 */
 export function PaywallGate({ locale = 'en', currency = 'USD' }: { locale?: string; currency?: string }) {
   const u = uiCopy(locale)
   const localTrial = hasLocalRate(currency) ? ` (≈ ${formatLocalPrice(100, currency)})` : ''
-  const features = locale === 'zh' ? FEATURES_ZH : FEATURES_EN
+  const features = FEATURES[locale] || FEATURES.en
 
   useEffect(() => {
     trackEvent(FUNNEL_EVENTS.PAYWALL_VIEW, { surface: 'daily' })

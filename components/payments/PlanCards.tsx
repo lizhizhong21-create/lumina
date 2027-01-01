@@ -11,36 +11,95 @@ import { uiCopy } from '@/lib/content/ui'
 import { formatLocalPrice, hasLocalRate } from '@/lib/payments/pricing'
 import { FUNNEL_EVENTS, trackEvent } from '@/lib/funnel'
 
-const FEATURES_EN = [
-  'All six daily horoscope dimensions, for all 12 signs',
-  'Personal AI tarot card & lucky sign every day',
-  'All 12 in-depth AI reports unlocked',
-  'Generate readings for any birth date — yourself or someone else',
-  'Cancel anytime in one tap',
-]
+// 定价页文案：这是离付款最近的一屏，重点市场用户在此看到英文会直接放弃。
+// 补齐 id / ms / ar / sw，与 uiCopy 的术语保持一致。
+const FEATURES: Record<string, string[]> = {
+  en: [
+    'All six daily horoscope dimensions, for all 12 signs',
+    'Personal AI tarot card & lucky sign every day',
+    'All 12 in-depth AI reports unlocked',
+    'Generate readings for any birth date — yourself or someone else',
+    'Cancel anytime in one tap',
+  ],
+  zh: [
+    '每日全部六个运势维度，12 星座自由切换',
+    '每日专属 AI 塔罗牌与幸运指引',
+    '12 份深度 AI 报告全部解锁',
+    '支持输入任意出生日期，为自己或他人生成',
+    '一键随时取消',
+  ],
+  id: [
+    'Keenam dimensi horoskop harian, untuk 12 zodiak',
+    'Kartu tarot AI pribadi & zodiak keberuntungan setiap hari',
+    'Semua 12 laporan AI mendalam terbuka',
+    'Buat bacaan untuk tanggal lahir siapa pun — diri sendiri atau orang lain',
+    'Batalkan kapan saja dengan satu ketukan',
+  ],
+  ms: [
+    'Semua enam dimensi horoskop harian, untuk 12 zodiak',
+    'Kad tarot AI peribadi & zodiak bertuah setiap hari',
+    'Semua 12 laporan AI mendalam dibuka',
+    'Jana bacaan untuk sebarang tarikh lahir — diri sendiri atau orang lain',
+    'Batal bila-bila masa dengan satu ketikan',
+  ],
+  ar: [
+    'الأبعاد الستة اليومية للأبراج، لجميع الأبراج الاثني عشر',
+    'بطاقة تاروت بالذكاء الاصطناعي وبرج الحظ كل يوم',
+    'جميع التقارير الاثني عشر المعمّقة متاحة',
+    'أنشئ قراءات لأي تاريخ ميلاد — لك أو لشخص آخر',
+    'إلغاء في أي وقت بخطوة واحدة',
+  ],
+  sw: [
+    'Vipimo vyote sita vya nyota vya kila siku, kwa zodiaki zote 12',
+    'Kadi ya tarot ya AI binafsi na zodiaki ya bahati kila siku',
+    'Ripoti zote 12 za kina za AI zimefunguliwa',
+    'Tengeneza usomaji kwa tarehe yoyote ya kuzaliwa — kwako au kwa mtu mwingine',
+    'Ghairi wakati wowote kwa kugusa mara moja',
+  ],
+}
 
-const FEATURES_ZH = [
-  '每日全部六个运势维度，12 星座自由切换',
-  '每日专属 AI 塔罗牌与幸运指引',
-  '12 份深度 AI 报告全部解锁',
-  '支持输入任意出生日期，为自己或他人生成',
-  '一键随时取消',
-]
+const PLAN_LABELS: Record<string, Record<string, string>> = {
+  zh: { trial_7d: '7 天试用', pro_monthly: '月度', pro_yearly: '年度' },
+  id: { trial_7d: 'Uji coba 7 hari', pro_monthly: 'Bulanan', pro_yearly: 'Tahunan' },
+  ms: { trial_7d: 'Percubaan 7 hari', pro_monthly: 'Bulanan', pro_yearly: 'Tahunan' },
+  ar: { trial_7d: 'تجربة 7 أيام', pro_monthly: 'شهري', pro_yearly: 'سنوي' },
+  sw: { trial_7d: 'Majaribio ya siku 7', pro_monthly: 'Kila mwezi', pro_yearly: 'Kila mwaka' },
+}
 
-const PLAN_LABELS_ZH: Record<string, string> = {
-  trial_7d: '7 天试用', pro_monthly: '月度', pro_yearly: '年度',
+const BADGES: Record<string, Record<string, string>> = {
+  zh: { 'Start here': '从这里开始', 'Best value': '最划算' },
+  id: { 'Start here': 'Mulai di sini', 'Best value': 'Paling hemat' },
+  ms: { 'Start here': 'Mula di sini', 'Best value': 'Paling berbaloi' },
+  ar: { 'Start here': 'ابدأ من هنا', 'Best value': 'الأفضل قيمة' },
+  sw: { 'Start here': 'Anza hapa', 'Best value': 'Thamani bora' },
 }
 
 // 套餐专属 CTA：让用户点之前就知道「点了会发生什么」，而不是三个一模一样的「选择方案」
-const PLAN_CTA: Record<string, { en: string; zh: string }> = {
-  trial_7d: { en: 'Start my $1 trial', zh: '开始 $1 试用' },
-  pro_monthly: { en: 'Go monthly', zh: '选择月度' },
-  pro_yearly: { en: 'Go yearly · save 33%', zh: '选择年度 · 省 33%' },
+const PLAN_CTA: Record<string, Record<string, string>> = {
+  trial_7d: {
+    en: 'Start my $1 trial', zh: '开始 $1 试用',
+    id: 'Mulai uji coba $1 saya', ms: 'Mulakan percubaan $1 saya',
+    ar: 'ابدأ تجربتي بدولار واحد', sw: 'Anza majaribio yangu ya $1',
+  },
+  pro_monthly: {
+    en: 'Go monthly', zh: '选择月度',
+    id: 'Pilih bulanan', ms: 'Pilih bulanan',
+    ar: 'اختر الاشتراك الشهري', sw: 'Chagua kila mwezi',
+  },
+  pro_yearly: {
+    en: 'Go yearly · save 33%', zh: '选择年度 · 省 33%',
+    id: 'Pilih tahunan · hemat 33%', ms: 'Pilih tahunan · jimat 33%',
+    ar: 'اختر السنوي · وفّر 33%', sw: 'Chagua kila mwaka · okoa 33%',
+  },
 }
 
-const TRUST_ROW = {
+const TRUST_ROW: Record<string, string> = {
   en: 'Secure checkout by Airwallex · 7-day refund · cancel in one tap',
   zh: 'Airwallex 安全收银 · 7 天退款 · 一键取消',
+  id: 'Pembayaran aman oleh Airwallex · garansi uang kembali 7 hari · batal satu ketukan',
+  ms: 'Pembayaran selamat oleh Airwallex · pulangan wang 7 hari · batal satu ketikan',
+  ar: 'دفع آمن عبر Airwallex · استرداد خلال 7 أيام · إلغاء بخطوة واحدة',
+  sw: 'Malipo salama kupitia Airwallex · marejesho ya siku 7 · ghairi kwa kugusa mara moja',
 }
 
 export function PlanCards({
@@ -68,7 +127,9 @@ export function PlanCards({
   const [error, setError] = useState('')
   const u = uiCopy(locale)
   const prefix = locale && locale !== 'en' ? `/${locale}` : ''
-  const features = locale === 'zh' ? FEATURES_ZH : FEATURES_EN
+  const features = FEATURES[locale] || FEATURES.en
+  const badgeDict = BADGES[locale]
+  const planLabelDict = PLAN_LABELS[locale]
 
   useEffect(() => {
     trackEvent(FUNNEL_EVENTS.PRICING_VIEW, { compact })
@@ -114,13 +175,11 @@ export function PlanCards({
                     ? 'bg-gradient-to-r from-brand-500 to-accent-500 text-white'
                     : 'bg-brand-50 text-brand-700'
                 )}>
-                  {locale === 'zh'
-                    ? ({ 'Start here': '从这里开始', 'Best value': '最划算' }[plan.badge] || plan.badge)
-                    : plan.badge}
+                  {badgeDict?.[plan.badge] || plan.badge}
                 </span>
               )}
               <h3 className="font-display text-xl text-ink">
-                {locale === 'zh' ? PLAN_LABELS_ZH[plan.code] : plan.months}
+                {planLabelDict?.[plan.code] || plan.months}
               </h3>
               <p className="mt-3">
                 <span className="font-mono text-3xl text-ink">{plan.price}</span>
@@ -142,11 +201,11 @@ export function PlanCards({
                     : 'border border-brand-500 text-brand-600 hover:-translate-y-0.5'
                 )}
               >
-                {busy === plan.code ? u.processing : (PLAN_CTA[plan.code]?.[locale === 'zh' ? 'zh' : 'en'] || u.choosePlan)}
+                {busy === plan.code ? u.processing : (PLAN_CTA[plan.code]?.[locale] || PLAN_CTA[plan.code]?.en || u.choosePlan)}
               </button>
               {/* 信任信号紧贴按钮，而不是留在页脚：这是点击前最后一刻的顾虑 */}
               <p className="mt-2 text-center text-[11px] leading-5 text-muted">
-                {locale === 'zh' ? TRUST_ROW.zh : TRUST_ROW.en}
+                {TRUST_ROW[locale] || TRUST_ROW.en}
               </p>
             </div>
           )
