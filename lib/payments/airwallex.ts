@@ -102,6 +102,7 @@ export const airwallexProvider: PaymentProvider = {
           user_id: req.userId,
           purpose: req.purpose,
           product_code: req.productCode,
+          ...(req.reportId ? { report_id: req.reportId } : {}),
         },
       }
     )

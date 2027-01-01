@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Sparkles, ArrowLeftRight } from 'lucide-react'
+import { LocaleLink } from '@/components/layout/LocaleLink'
 import { CompatibilityRadar } from './RadarChart'
 import {
   ZODIAC_SIGNS, signName, type SignKey,
@@ -69,22 +70,23 @@ export function CompatibilityTool({
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
           <SignSelect label={t('you')} value={a} locale={locale} onChange={(v) => { setA(v); setResult(null) }} />
           <button
+            type="button"
             onClick={swap}
-            aria-label="swap"
-            className="mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-transform hover:rotate-180"
+            aria-label={locale === 'zh' ? '交换双方星座' : 'Swap signs'}
+            className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-transform hover:rotate-180 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           >
-            <ArrowLeftRight size={16} />
+            <ArrowLeftRight size={16} aria-hidden="true" />
           </button>
           <SignSelect label={t('them')} value={b} locale={locale} onChange={(v) => { setB(v); setResult(null) }} />
         </div>
-        <button onClick={handleCompare} disabled={loading} className="btn-gradient mt-6 w-full disabled:opacity-60">
-          <Sparkles size={16} /> {loading ? '…' : t('compare')}
+        <button type="button" onClick={handleCompare} disabled={loading} className="btn-gradient mt-6 w-full disabled:opacity-60">
+          <Sparkles size={16} aria-hidden="true" /> {loading ? '…' : t('compare')}
         </button>
         {!result && <p className="mt-4 text-center text-xs text-muted">{t('hint')}</p>}
       </div>
 
       {result && (
-        <div className="mt-8 space-y-4">
+        <div className="mt-8 space-y-4" aria-live="polite">
           <div className="card-soft p-6">
             <div className="text-center">
               <p className="font-mono text-5xl font-semibold text-ink">{result.scores.overall}</p>
@@ -118,6 +120,23 @@ export function CompatibilityTool({
               ✦ {result.text.advice}
             </p>
           </article>
+          <div className="card-soft border border-brand-200 bg-brand-50/60 p-5 text-center">
+            <p className="font-display text-lg text-ink">
+              {locale === 'zh' ? '想看更深入的两人星盘解读？' : 'Want a deeper reading for both charts?'}
+            </p>
+            <p className="mt-1.5 text-xs leading-6 text-muted">
+              {locale === 'zh'
+                ? 'Astra 结合两人的出生日期、时间与地点，单独撰写一份完整报告。'
+                : 'Astra writes a full report from both birth dates, times and places.'}
+            </p>
+            <LocaleLink
+              href="/reports/compatibility-reading"
+              className="btn-gradient mt-4 inline-flex"
+              prefetch={false}
+            >
+              {locale === 'zh' ? '生成深度配对报告 →' : 'Create a deep compatibility report →'}
+            </LocaleLink>
+          </div>
           <p className="text-center text-xs text-muted">{result.text.disclaimer}</p>
         </div>
       )}

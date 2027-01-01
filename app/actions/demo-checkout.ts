@@ -43,7 +43,7 @@ export async function confirmDemoPayment(input: {
   const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
 
   const { data: session } = await admin.from('checkout_sessions')
-    .select('user_id, currency, amount_cents, status, expires_at')
+    .select('user_id, currency, amount_cents, status, expires_at, metadata')
     .eq('id', input.session)
     .maybeSingle()
 
@@ -76,6 +76,9 @@ export async function confirmDemoPayment(input: {
     providerPaymentId: `demo_pay_${input.session}`,
     providerSubscriptionId: purpose === 'plan' ? `demo_sub_${input.session}` : undefined,
     eventId: `demo_evt_${input.session}`,
+    reportId: typeof session.metadata?.report_id === 'string'
+      ? session.metadata.report_id
+      : undefined,
   })
 
   // 演示模式也把订阅到期写对（试用7天 / 月30 / 年365）

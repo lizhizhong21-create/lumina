@@ -4,35 +4,40 @@ import { LocaleLink } from '@/components/layout/LocaleLink'
 import { getLocale } from '@/lib/locale-server'
 import { yearlyReading } from '@/lib/content/temporal'
 import { isValidSign, signName, ZODIAC_SIGNS } from '@/lib/astrology/signs'
-import { hreflangAlternates, currentLocale, SITE_URL } from '@/lib/seo-locale'
+import { currentLocale, SITE_URL } from '@/lib/seo-locale'
+import { articleSchema, safeJsonLd } from '@/lib/seo/jsonld'
 
 export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
-  const years = [2026, 2027]
-  const params = []
-  for (const s of ZODIAC_SIGNS) for (const y of years) params.push({ sign: s.key, year: String(y) })
-  return params
+  return ZODIAC_SIGNS.map((s) => ({ sign: s.key }))
 }
 
-export async function generateMetadata({ params }: { params: { sign: string; year?: string } }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: { sign: string }
+  searchParams: { year?: string }
+}): Promise<Metadata> {
   if (!isValidSign(params.sign)) return {}
   const locale = await currentLocale()
   const zh = locale === 'zh'
-  const year = Number(params.year) || new Date().getFullYear()
+  const year = Number(searchParams.year) || new Date().getFullYear()
   const name = signName(params.sign as never, locale)
   const title = zh
     ? `${year}年${name}年度运势`
     : `${year} ${name} Horoscope — Yearly Reading`
   const description = zh
-    ? `${year}年${name}年度星运：爱情、事业、成长与好运全面解读。温柔二次元风格，仅供娱乐与自我反思。`
+    ? `${year}年${name}年度星运：爱情、事业、成长与好运全面解读。仅供娱乐与自我反思。`
     : `${year} yearly horoscope for ${name}: love, career, growth and luck. A gentle companion for self-reflection.`
-  const alt = await hreflangAlternates()
+  const canonical = `${SITE_URL}/${locale}/year/${params.sign}/${year}`
+  const languages = { en: `${SITE_URL}/en/year/${params.sign}/${year}`, zh: `${SITE_URL}/zh/year/${params.sign}/${year}`, 'x-default': `${SITE_URL}/year/${params.sign}/${year}` }
   return {
     title, description,
     keywords: zh ? [`${year}年${name}运势`, name, '年度运势', '星座年运'] : [`${year} horoscope`, `${params.sign} horoscope`, 'yearly horoscope', 'love', 'career'],
-    alternates: { canonical: alt.canonical, languages: alt.languages },
-    openGraph: { title, description, type: 'article' },
+    alternates: { canonical, languages },
+    openGraph: { title, description, url: canonical, type: 'article' },
   }
 }
 
@@ -52,17 +57,18 @@ export default async function YearPage({
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: reading.headline,
-    description: reading.sections.map((s) => s.body).join(' ').slice(0, 300),
-    inLanguage: locale,
-    about: { '@type': 'Thing', name: `${name} yearly horoscope` },
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    ...articleSchema({
+      headline: reading.headline,
+      description: reading.sections.map((s) => s.body).join(' ').slice(0, 300),
+      url: `${SITE_URL}/${locale}/year/${params.sign}/${year}`,
+      locale,
+      about: { '@type': 'Thing', name: `${name} yearly horoscope` },
+    }),
   }
 
   return (
     <main className="min-h-screen bg-canvas pb-28">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <div className="mx-auto max-w-2xl px-5 pt-10">
         <LocaleLink href="/" className="text-xs text-muted hover:text-brand-600">← {zh ? '首页' : 'Home'}</LocaleLink>
 
@@ -76,7 +82,7 @@ export default async function YearPage({
           {[year - 1, year, year + 1].map((y) => (
             <LocaleLink
               key={y}
-              href={`/year/${params.sign}?year=${y}`}
+              href={`/year/${params.sign}/${y}`}
               className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
                 y === year ? 'bg-brand-500 text-white' : 'bg-white text-muted hover:text-brand-600'
               }`}

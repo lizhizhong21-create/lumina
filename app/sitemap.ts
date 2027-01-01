@@ -6,12 +6,13 @@ import { REPORTS } from '@/lib/reports/catalog'
 import { SIGN_GUIDES } from '@/lib/content/sign-guides'
 import { CORE_TOPICS } from '@/lib/content/astrology-core'
 import { SUPPORTED_LOCALES } from '@/lib/i18n'
-import { STATIC_GUIDES } from '@/lib/content/seo-guides'
+import { ALL_STATIC_GUIDES } from '@/lib/content/seo-guides'
 
 const BASE = 'https://gelstrix.com'
 
 // 动态读 seo_pages：自动增长引擎写入新页后立刻进入 sitemap，无需重新部署
 export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 // 核心可索引页面（不含登录/账户/结账等私有页）
 const CORE_PATHS = [
@@ -78,18 +79,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const signKeys = Object.keys(SIGN_GUIDES)
   for (const key of signKeys) {
-    addLean(`/year/${key}`, 0.5)
-    for (let m = 1; m <= 12; m++) addLean(`/month/${key}?month=${m}`, 0.4)
+    for (const y of [2026, 2027]) addLean(`/year/${key}/${y}`, 0.5)
+    for (let m = 1; m <= 12; m++) addLean(`/month/${key}/${m}`, 0.4)
   }
 
   // 长尾 SEO 指南页：内置静态页 + seo_pages 表动态页，按 (locale, slug) 去重。
   // 只把实际存在的语言版本写进 hreflang，避免指向 404。
-  const guideRows: Array<{ slug: string; locale: string; updated_at?: string }> = [...STATIC_GUIDES]
+  const guideRows: Array<{ slug: string; locale: string; updated_at?: string }> = [...ALL_STATIC_GUIDES]
   try {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY
     if (url && key) {
-      const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
+      // 禁用 Next.js Data Cache，确保自动增长写入的新页立刻出现在 sitemap
+      const admin = createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        global: { fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }) },
+      })
       const { data } = await admin.from('seo_pages')
         .select('slug,locale,updated_at')
         .eq('status', 'published')

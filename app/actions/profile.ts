@@ -20,14 +20,18 @@ export async function saveProfile(formData: FormData): Promise<ProfileResult> {
   const locale = String(formData.get('locale') || 'en')
 
   if (!birthDate) return { error: 'Birth date is required.' }
-  if (!birthPlace) return { error: 'Birth place is required.' }
+  // 出生地点与时间均为选填：降低建档摩擦，先拿到出生日期即可给个人化解读；
+  // 有地点时星历计算更精确，用户随时可回来补充。
+  if (birthDate && !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) {
+    return { error: 'Invalid birth date.' }
+  }
 
   const { error } = await supabase
     .from('profiles')
     .update({
       birth_date: birthDate,
       birth_time: birthTime || null,
-      birth_place: birthPlace,
+      birth_place: birthPlace || null,
       birth_lat: Number.isFinite(lat) ? lat : null,
       birth_lng: Number.isFinite(lng) ? lng : null,
       birth_tz: birthTz || null,
@@ -38,7 +42,9 @@ export async function saveProfile(formData: FormData): Promise<ProfileResult> {
     .eq('id', user.id)
 
   if (error) return { error: error.message }
+  revalidatePath('/')
   revalidatePath('/account')
   revalidatePath('/horoscope')
+  revalidatePath('/onboarding')
   return { success: true }
 }

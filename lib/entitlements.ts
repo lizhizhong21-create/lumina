@@ -49,7 +49,26 @@ export async function getEntitlement(): Promise<Entitlement> {
   }
 }
 
-/** 判断某篇深度报告是否已购买（模块4会用到，先备好）。 */
+/** 按具体报告实例判断是否已单独购买（严格按每份查询计费）。 */
+export async function hasReportInstanceAccess(userId: string, reportId: string): Promise<boolean> {
+  if (!supabaseReady() || !reportId) return false
+  try {
+    const supabase = await createClient()
+    const { data } = await supabase
+      .from('entitlements')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('kind', 'report')
+      .eq('ref_id', reportId)
+      .or('expires_at.is.null,expires_at.gt.now()')
+      .maybeSingle()
+    return Boolean(data)
+  } catch {
+    return false
+  }
+}
+
+/** 兼容旧版按报告类型（slug）授权的权益记录。 */
 export async function hasReportAccess(userId: string, slug: string): Promise<boolean> {
   if (!supabaseReady()) return false
   try {

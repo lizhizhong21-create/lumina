@@ -14,14 +14,14 @@ const config: Config = {
         canvas: '#FDF9FF',        // 背景：带一点粉紫的米白
         ink: '#2E2145',           // 主文字：柔和深紫
         brand: {
-          DEFAULT: '#7C6BF5',     // 主色：柔和靛紫
+          DEFAULT: '#6A54E0',     // 主色：柔和靛紫（AA 对比度 5.3:1 on white）
           50: '#F4F1FF',
           100: '#EDE7FF',
           200: '#DCD2FF',
           300: '#C3B2FF',
           400: '#9D86FA',
-          500: '#7C6BF5',
-          600: '#6353E0',
+          500: '#6A54E0',
+          600: '#5842CC',
           700: '#4E3FB8',
         },
         accent: {
@@ -30,12 +30,12 @@ const config: Config = {
           300: '#F9AED8',
           400: '#F583C4',
           500: '#F26DB7',
-          600: '#DB4A9B',
+          600: '#B9327A',      // 文字/按钮用深色粉，白字对比度 5.5:1
         },
         // 二次元星光色
         sparkle: '#FFD86B',
         mint: '#8FE3D0',
-        muted: '#8B849B',
+        muted: '#6B6380',       // 次要文字提升至 WCAG AA 5.4:1
       },
       fontFamily: {
         display: ['var(--font-display)', 'Georgia', 'serif'],
@@ -53,7 +53,7 @@ const config: Config = {
       },
       backgroundImage: {
         'dream': 'linear-gradient(135deg, #F4F1FF 0%, #FDE4F3 55%, #FFF6E0 100%)',
-        'candy': 'linear-gradient(135deg, #7C6BF5 0%, #F26DB7 100%)',
+        'candy': 'linear-gradient(135deg, #6A54E0 0%, #C93E89 100%)',
       },
       keyframes: {
         'stardust': {

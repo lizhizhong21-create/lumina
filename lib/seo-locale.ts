@@ -40,8 +40,12 @@ export async function hreflangAlternates(): Promise<{
   }
   // x-default：未匹配语言时的兜底，指向无前缀自动检测版本
   languages['x-default'] = `${SITE_URL}${path}`
+  // 自引用 canonical：/id/horoscope 应指向自身，而不是 /en/horoscope。
+  // 旧版把 31 种语言全部 canonical 到英文，等于告诉 Google 这些本地化页面是英文副本，
+  // 会破坏 hreflang 集群并让新兴市场语言难以被正确收录。
+  const locale = await currentLocale()
   return {
-    canonical: `${SITE_URL}/${DEFAULT_LOCALE}${path === '/' ? '' : path}`,
+    canonical: `${SITE_URL}/${locale}${path === '/' ? '' : path}`,
     languages,
   }
 }

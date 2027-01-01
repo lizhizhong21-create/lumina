@@ -1,0 +1,15 @@
+{
+  "active": 1,
+  "retired": [
+    "deepseek/deepseek-flash",
+    "deepseek-v4-pro-0813",
+    "glm-5.4",
+    "glm-5.3-flashx",
+    "minimax-m4-highspeed",
+    "deepseek-v4.1-flash-1017",
+    "mimo-v2.6-flash",
+    "hy4"
+  ],
+  "updated_at": "2026-12-28T11:10:00+00:00",
+  "note": "2026-12-28 实测基准：首选 deepseek-v4.1-flash-1214（4/4 成功，均 21s）；恢复 deepseek-v4.1-flash、step-5-preview；mimo-v2.6-flash/hy4 真实生成 120s 超时临时降级；glm-5.3-flashx 多语言 1/4 保留 retired。"
+}

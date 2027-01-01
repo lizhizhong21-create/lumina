@@ -6,6 +6,7 @@ import { getLocale } from '@/lib/locale-server'
 import { getSignGuide, SIGN_GUIDES } from '@/lib/content/sign-guides'
 import { signName, isValidSign } from '@/lib/astrology/signs'
 import { hreflangAlternates, currentLocale, SITE_URL } from '@/lib/seo-locale'
+import { articleSchema, safeJsonLd } from '@/lib/seo/jsonld'
 
 export const dynamic = 'force-dynamic'
 
@@ -28,16 +29,6 @@ export async function generateMetadata({ params }: { params: { sign: string } })
     : `A gentle guide to ${name}: personality traits, love style, career strengths, wellbeing and simple ideas for good fortune. For entertainment and self-reflection.`
   const alt = await hreflangAlternates()
   const url = `${SITE_URL}/${locale}/sign/${guide.key}`
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    description,
-    url,
-    inLanguage: locale,
-    about: { '@type': 'Thing', name: `${name} (zodiac sign)` },
-    publisher: { '@id': `${SITE_URL}/#organization` },
-  }
   return {
     title,
     description,
@@ -46,7 +37,29 @@ export async function generateMetadata({ params }: { params: { sign: string } })
       : [name, 'horoscope', 'zodiac sign', 'personality', 'love', 'career', 'luck'],
     alternates: { canonical: alt.canonical, languages: alt.languages },
     openGraph: { title, description, url, type: 'article' },
-    other: { 'application/ld+json': JSON.stringify(jsonLd) },
+  }
+}
+
+function signJsonLd(sign: string, locale: string) {
+  const guide = getSignGuide(sign)
+  if (!guide) return null
+  const name = signName(sign as never, locale) || guide.key
+  const zh = locale === 'zh'
+  const title = zh
+    ? `${name}：性格、爱情、事业与转运解读`
+    : `${name} — Personality, Love, Career & Luck`
+  const description = zh
+    ? `${name}的完整指南：了解${name}的性格特质、爱情观、事业方向、身心平衡与转运小建议。内容仅供娱乐与自我反思。`
+    : `A gentle guide to ${name}: personality traits, love style, career strengths, wellbeing and simple ideas for good fortune. For entertainment and self-reflection.`
+  return {
+    '@context': 'https://schema.org',
+    ...articleSchema({
+      headline: title,
+      description,
+      url: `${SITE_URL}/${locale}/sign/${guide.key}`,
+      locale,
+      about: { '@type': 'Thing', name: `${name} (zodiac sign)` },
+    }),
   }
 }
 
@@ -78,6 +91,10 @@ export default async function SignPage({ params }: { params: { sign: string } })
 
   return (
     <main className="min-h-screen bg-canvas pb-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(signJsonLd(params.sign, locale)) }}
+      />
       <div className="mx-auto max-w-2xl px-5 pt-10">
         <LocaleLink href="/" className="text-xs text-muted hover:text-brand-600">
           ← {zh ? '首页' : 'Home'}

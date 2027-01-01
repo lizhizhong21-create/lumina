@@ -47,10 +47,21 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, cached: true })
   }
 
+  const startedAt = Date.now()
   const result = await generateDailyHoroscope({
     sign: sign as SignKey,
     date,
     locale,
+  })
+
+  // 观测：记录按需生成的大模型成功/失败与耗时（日志失败不影响主链路）
+  void supabase.from('ai_call_logs').insert({
+    purpose: 'daily_horoscope_ensure',
+    prompt_version: PROMPT_VERSION,
+    model: result.model,
+    success: !result.isMock,
+    latency_ms: Date.now() - startedAt,
+    error: result.error ? result.error.slice(0, 500) : null,
   })
 
   if (result.isMock) {

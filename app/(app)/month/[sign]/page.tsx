@@ -4,7 +4,8 @@ import { LocaleLink } from '@/components/layout/LocaleLink'
 import { getLocale } from '@/lib/locale-server'
 import { monthlyReading } from '@/lib/content/temporal'
 import { isValidSign, signName, ZODIAC_SIGNS } from '@/lib/astrology/signs'
-import { hreflangAlternates, currentLocale, SITE_URL } from '@/lib/seo-locale'
+import { currentLocale, SITE_URL } from '@/lib/seo-locale'
+import { articleSchema, safeJsonLd } from '@/lib/seo/jsonld'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,30 +13,36 @@ const MONTHS_EN = ['January','February','March','April','May','June','July','Aug
 const MONTHS_ZH = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月']
 
 export function generateStaticParams() {
-  const params = []
-  for (const s of ZODIAC_SIGNS) for (let m = 1; m <= 12; m++) params.push({ sign: s.key, month: String(m) })
-  return params
+  return ZODIAC_SIGNS.map((s) => ({ sign: s.key }))
 }
 
-export async function generateMetadata({ params }: { params: { sign: string; month?: string } }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: { sign: string }
+  searchParams: { month?: string }
+}): Promise<Metadata> {
   if (!isValidSign(params.sign)) return {}
   const locale = await currentLocale()
   const zh = locale === 'zh'
-  const m = Math.max(1, Math.min(12, Number(params.month) || new Date().getMonth() + 1))
+  const m = Math.max(1, Math.min(12, Number(searchParams.month) || new Date().getMonth() + 1))
   const name = signName(params.sign as never, locale)
   const monthName = zh ? MONTHS_ZH[m - 1] : MONTHS_EN[m - 1]
   const title = zh
     ? `${m}月${name}运势解读`
     : `${monthName} ${name} Horoscope — Love, Career & Luck`
   const description = zh
-    ? `${monthName}${name}的月度星运：爱情、事业、财运与身心能量提示。温柔二次元风格，仅供娱乐与自我反思。`
+    ? `${monthName}${name}的月度星运：爱情、事业、财运与身心能量提示。仅供娱乐与自我反思。`
     : `${monthName} horoscope for ${name}: love, career, money and wellbeing vibes. A gentle monthly companion for self-reflection.`
-  const alt = await hreflangAlternates()
+  // 规范 URL 指向对应的干净月份路径，避免 ?month= 与 /month/[sign]/[month] 双份重复内容
+  const canonical = `${SITE_URL}/${locale}/month/${params.sign}/${m}`
+  const languages = { en: `${SITE_URL}/en/month/${params.sign}/${m}`, zh: `${SITE_URL}/zh/month/${params.sign}/${m}`, 'x-default': `${SITE_URL}/month/${params.sign}/${m}` }
   return {
     title, description,
     keywords: zh ? [`${m}月${name}运势`, name, '月度运势', '爱情运势', '事业运势'] : [`${monthName.toLowerCase()} horoscope`, `${params.sign} horoscope`, 'monthly horoscope', 'love', 'career'],
-    alternates: { canonical: alt.canonical, languages: alt.languages },
-    openGraph: { title, description, type: 'article' },
+    alternates: { canonical, languages },
+    openGraph: { title, description, url: canonical, type: 'article' },
   }
 }
 
@@ -57,17 +64,18 @@ export default async function MonthPage({
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: reading.headline,
-    description: reading.sections.map((s) => s.body).join(' ').slice(0, 300),
-    inLanguage: locale,
-    about: { '@type': 'Thing', name: `${name} monthly horoscope` },
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    ...articleSchema({
+      headline: reading.headline,
+      description: reading.sections.map((s) => s.body).join(' ').slice(0, 300),
+      url: `${SITE_URL}/${locale}/month/${params.sign}/${month}`,
+      locale,
+      about: { '@type': 'Thing', name: `${name} monthly horoscope` },
+    }),
   }
 
   return (
     <main className="min-h-screen bg-canvas pb-28">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <div className="mx-auto max-w-2xl px-5 pt-10">
         <LocaleLink href="/" className="text-xs text-muted hover:text-brand-600">← {zh ? '首页' : 'Home'}</LocaleLink>
 
@@ -78,12 +86,12 @@ export default async function MonthPage({
         </header>
 
         {/* 月份切换 */}
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mt-6 flex flex-wrap gap-2">
           {MONTHS_EN.map((mn, i) => (
             <LocaleLink
               key={mn}
-              href={`/month/${params.sign}?month=${i + 1}`}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs transition-colors ${
+              href={`/month/${params.sign}/${i + 1}`}
+              className={`rounded-full px-3 py-1.5 text-xs transition-colors ${
                 i + 1 === month ? 'bg-brand-500 text-white' : 'bg-white text-muted hover:text-brand-600'
               }`}
             >

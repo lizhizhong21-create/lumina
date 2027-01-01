@@ -22,9 +22,14 @@ body {
     @apply rounded-kawaii bg-white shadow-soft border border-brand-100/60;
   }
   .btn-gradient {
-    @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-medium text-white
-           bg-candy shadow-glow transition-all duration-200
-           hover:-translate-y-0.5 hover:shadow-lift;
+    @apply inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 font-medium text-white
+           bg-candy shadow-glow transition-[transform,box-shadow] duration-200
+           hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  }
+  /* 次级 CTA：与主按钮等高，保证移动端触控热区与视觉一致性 */
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-brand-200 bg-white px-5 py-2 text-sm font-medium text-brand-700
+           transition-colors hover:border-brand-400 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
   }
   /* 二次元星标题：梦幻渐变文字 */
   .text-dream {
@@ -40,5 +45,14 @@ body {
   }
   .paywall-blur {
     @apply select-none blur-[6px] opacity-60;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

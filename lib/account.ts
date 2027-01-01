@@ -10,7 +10,7 @@ export interface AccountData {
   status: string | null
   cancelAtPeriodEnd: boolean
   periodEnd: string | null
-  reports: Array<{ id: string; slug: string; status: string; createdAt: string; deliverAt: string | null }>
+  reports: Array<{ id: string; slug: string; status: string; createdAt: string; deliverAt: string | null; subject: string | null }>
   demoMode: boolean
 }
 
@@ -45,7 +45,7 @@ export async function getAccountData(): Promise<AccountData> {
         .eq('user_id', user.id).eq('kind', 'pro')
         .or('expires_at.is.null,expires_at.gt.now()')
         .order('expires_at', { ascending: false }).limit(1).maybeSingle(),
-      supabase.from('reports').select('id, catalog_slug, status, created_at, deliver_at')
+      supabase.from('reports').select('id, catalog_slug, status, created_at, deliver_at, input_json')
         .eq('user_id', user.id).order('created_at', { ascending: false }).limit(20),
     ])
 
@@ -59,13 +59,22 @@ export async function getAccountData(): Promise<AccountData> {
       status: sub?.status || null,
       cancelAtPeriodEnd: sub?.cancel_at_period_end || false,
       periodEnd: sub?.current_period_end || null,
-      reports: (reportsRes.data || []).map((r) => ({
-        id: r.id,
-        slug: r.catalog_slug,
-        status: r.status,
-        createdAt: r.created_at,
-        deliverAt: r.deliver_at,
-      })),
+      reports: (reportsRes.data || []).map((r) => {
+        const input = (r.input_json || {}) as {
+          profile?: { birthDate?: string }
+          extra?: { subjectLabel?: string }
+        }
+        const label = input.extra?.subjectLabel
+        const date = input.profile?.birthDate
+        return {
+          id: r.id,
+          slug: r.catalog_slug,
+          status: r.status,
+          createdAt: r.created_at,
+          deliverAt: r.deliver_at,
+          subject: label || date || null,
+        }
+      }),
       demoMode: false,
     }
   } catch {

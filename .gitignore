@@ -8,3 +8,10 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 vercel-env-清单.txt
+
+# 本地工作区记忆与缓存，不进仓库
+.workbuddy-ai/
+__pycache__/
+
+# 含明文密码的审核材料，只发给 Airwallex 对接人，禁止入库
+docs/Airwallex审核测试账号.md

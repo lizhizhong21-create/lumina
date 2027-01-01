@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { updateSession } from '@/lib/supabase/middleware'
 import { detectLocale, detectCurrency, SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
+import { isRestrictedCountry, isSearchCrawler, restrictedPageHtml } from '@/lib/compliance/restricted'
 
 // 判断路径首段是否为支持的语言码，如 /es/horoscope → es
 function localeFromPath(pathname: string): Locale | null {
@@ -19,6 +20,27 @@ export async function middleware(request: NextRequest) {
   const acceptLanguage = request.headers.get('accept-language') || undefined
   const userLocale = request.cookies.get('lumina_locale')?.value
   const localeLocked = request.cookies.get('lumina_locale_locked')?.value === '1'
+  const ua = request.headers.get('user-agent') || ''
+
+  // 合规拦截：受限国家/地区不提供页面、AI 生成与支付服务（451）。
+  // 放行公开 SEO/GEO 入口与搜索引擎/AI 爬虫，避免影响站点收录；
+  // Webhook / 统计接口已在下方 matcher 中排除，不受影响。
+  if (countryCode && isRestrictedCountry(countryCode) && !isSearchCrawler(ua)) {
+    const browserLang = acceptLanguage?.slice(0, 2).toLowerCase()
+    const localeHint = pathLocale || userLocale || browserLang || 'en'
+    return new NextResponse(restrictedPageHtml(localeHint), {
+      status: 451,
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        'cache-control': 'no-store',
+        'x-gelstrix-restricted': countryCode.toUpperCase(),
+        'x-content-type-options': 'nosniff',
+        'x-frame-options': 'DENY',
+        'referrer-policy': 'strict-origin-when-cross-origin',
+        'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+      },
+    })
+  }
 
   // URL 语言前缀 > 用户手选 > 浏览器语言 > IP 国家码 > 英语
   const locale = pathLocale ?? detectLocale({
@@ -61,7 +83,9 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
+  // 静态 SEO/GEO 入口与 Webhook/统计接口无需刷新 Supabase session：
+  // 排除后可避免每次 sitemap/robots/llms.txt 抓取都触发一次 auth.getUser()，显著加快爬虫响应。
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|llms.txt|api/webhooks|api/track|api/stats|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

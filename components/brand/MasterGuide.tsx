@@ -1,9 +1,12 @@
-// AI 占星大师「星衍 / Astra」展示卡片。
+// AI 占星大师 Astra 展示卡片。
 // 服务端组件：语言由 props 传入（调用方用 getLocale() 获取）。
 // 关键：诚实边界声明（AI 角色 + 娱乐定位）显著展示——这是信任的核心。
+// 首页主入口：直接渲染 Astra 的迎宾语与「Ask Astra」CTA，让 AI 占星师从幕后走到台前。
 
 import MasterAvatar from './MasterAvatar'
+import { LocaleLink } from '@/components/layout/LocaleLink'
 import { masterCopy } from '@/lib/content/master'
+import { uiCopy } from '@/lib/content/ui'
 import type { Locale } from '@/lib/i18n'
 
 function SpecialtyIcon({ name }: { name: string }) {
@@ -22,42 +25,66 @@ function SpecialtyIcon({ name }: { name: string }) {
 
 export default function MasterGuide({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
   const m = masterCopy(locale)
+  const u = uiCopy(locale)
+  const zh = locale === 'zh'
 
   return (
-    <section className="dream-panel mx-auto mt-14 max-w-5xl px-6 py-10 md:px-10">
+    <section id="astra" className="dream-panel mx-auto mt-14 max-w-5xl px-6 py-10 md:px-10">
       <div className="flex flex-col items-center gap-8 md:flex-row md:items-start">
         {/* 角色形象 */}
         <div className="flex shrink-0 flex-col items-center">
           <div className="rounded-full bg-gradient-to-br from-brand-50 to-accent-500/10 p-2 ring-2 ring-brand-100">
             <MasterAvatar size={compact ? 108 : 132} />
           </div>
-          <p className="mt-2 font-display text-lg font-medium text-ink">{locale === 'zh' ? m.name : m.nameEn}</p>
+          <p className="mt-2 font-display text-lg font-medium text-ink">{zh ? m.name : m.nameEn}</p>
           <p className="text-xs text-muted">{m.role}</p>
+          <span className="mt-2 rounded-full bg-white/90 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-brand-600">
+            ✦ AI astrologer
+          </span>
         </div>
 
         {/* 角色介绍 */}
         <div className="flex-1 text-center md:text-left">
           <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-brand-600">
-            ✧ {locale === 'zh' ? m.title : m.titleEn} ✧
+            ✧ {zh ? m.title : m.titleEn} ✧
           </p>
           <h2 className="font-display text-2xl font-semibold text-ink md:text-3xl">
             {m.tagline}
           </h2>
-          {!compact && (
-            <p className="mt-4 leading-relaxed text-muted">{m.bio[0]}</p>
-          )}
 
-          {/* 性格标签 */}
-          <div className="mt-5 flex flex-wrap justify-center gap-2 md:justify-start">
-            {m.traits.map((t) => (
-              <span key={t} className="rounded-full bg-brand-50 px-3 py-1 text-xs text-brand-700">
-                {t}
-              </span>
-            ))}
+          {/* Astra 的迎宾语：AI 占星师直接对用户说话 */}
+          <blockquote className="mx-auto mt-5 max-w-xl rounded-card border border-brand-100 bg-white/80 px-5 py-4 text-sm italic leading-7 text-ink/85 md:mx-0">
+            “{m.greeting}”
+          </blockquote>
+
+          {/* 真实入口：Ask Astra */}
+          <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
+            <LocaleLink href="/horoscope" className="btn-gradient">
+              {u.askAstra}
+            </LocaleLink>
+            {!compact && (
+              <LocaleLink
+                href="/onboarding"
+                className="inline-flex items-center justify-center rounded-full border border-brand-200 bg-white/80 px-6 py-3 font-medium text-brand-700 transition-all hover:-translate-y-0.5 hover:shadow-soft"
+              >
+                {u.birthProfile}
+              </LocaleLink>
+            )}
           </div>
 
           {!compact && (
             <>
+              <p className="mt-4 leading-relaxed text-muted">{m.bio[0]}</p>
+
+              {/* 性格标签 */}
+              <div className="mt-5 flex flex-wrap justify-center gap-2 md:justify-start">
+                {m.traits.map((t) => (
+                  <span key={t} className="rounded-full bg-brand-50 px-3 py-1 text-xs text-brand-700">
+                    {t}
+                  </span>
+                ))}
+              </div>
+
               {/* 四项能力 */}
               <div className="mt-7 grid grid-cols-2 gap-3">
                 {m.specialties.map((s) => (

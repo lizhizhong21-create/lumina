@@ -30,6 +30,12 @@ create table if not exists public.personal_horoscopes (
 );
 alter table public.personal_horoscopes enable row level security;
 
-select table_name as "已建好的表"
-from information_schema.tables
-where table_schema = 'public' and table_name in ('ai_call_logs', 'personal_horoscopes');
+-- 验证：无论表里有没有数据，都会稳定返回 2 行（字段数 9 / 6），
+-- 不会因空表显示「无返回」而误以为建表失败。
+select 'ai_call_logs' as "已建好的表", count(*) as "字段数"
+from information_schema.columns
+where table_schema = 'public' and table_name = 'ai_call_logs'
+union all
+select 'personal_horoscopes' as "已建好的表", count(*) as "字段数"
+from information_schema.columns
+where table_schema = 'public' and table_name = 'personal_horoscopes';

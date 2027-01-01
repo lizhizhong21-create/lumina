@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Check, Crown, Calendar, History, LogOut, AlertTriangle } from 'lucide-react'
@@ -9,6 +9,7 @@ import { signOut } from '@/app/actions/auth'
 import type { AccountData } from '@/lib/account'
 import type { CheckoutActionResult } from '@/app/actions/payments'
 import { cn } from '@/lib/utils'
+import { FUNNEL_EVENTS, trackEvent } from '@/lib/funnel'
 
 const TXT: Record<string, Record<string, string>> = {
   en: {
@@ -20,6 +21,15 @@ const TXT: Record<string, Record<string, string>> = {
     history: 'Report history', noReports: 'No reports yet', view: 'View',
     plans: 'Plans & billing', demo: 'Demo mode', demoHint: 'Connect accounts to enable real subscriptions.',
     logout: 'Sign out', checkSuccess: 'Payment successful — your plan is active.',
+    checkCancelled: 'Checkout was cancelled — no charge was made. You can return to plans whenever you are ready.',
+    backPlans: 'Back to plans',
+    nextTitle: 'Your Pro is active — start here',
+    next1: 'Read today’s full six-dimension reading',
+    next2: 'Draw your daily tarot card',
+    next3: 'Generate your first in-depth report (any birth date)',
+    nextHint: 'Everything above is unlocked on every device. Need help? Use our support form — we reply within one business day.',
+    support: 'Contact support',
+    trialNotice: 'Your trial ends {date}, then $9.99/month. Cancel in one tap before then and you are not charged again.',
   },
   zh: {
     signIn: '登录', pro: 'Pro 会员', free: '免费版', active: '生效中',
@@ -30,6 +40,15 @@ const TXT: Record<string, Record<string, string>> = {
     history: '报告历史', noReports: '还没有报告', view: '查看',
     plans: '套餐与账单', demo: '演示模式', demoHint: '接入账号后可开通真实订阅。',
     logout: '退出登录', checkSuccess: '支付成功——套餐已生效。',
+    checkCancelled: '支付已取消，未产生任何扣款。需要时可随时返回套餐页。',
+    backPlans: '返回套餐页',
+    nextTitle: 'Pro 已生效 —— 从这里开始',
+    next1: '阅读今日完整六维度运势',
+    next2: '抽取你的今日塔罗牌',
+    next3: '生成第一份深度报告（可填任意出生日期）',
+    nextHint: '以上内容在所有设备均已解锁。需要帮助？使用站内支持表单，我们会在一个工作日内回复。',
+    support: '联系客服',
+    trialNotice: '你的试用将于 {date} 结束，之后 $9.99/月。在此之前一键取消即可，不会再次扣款。',
   },
 }
 
@@ -48,8 +67,13 @@ export function AccountView({
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
 
+  useEffect(() => {
+    if (checkoutStatus === 'success') trackEvent(FUNNEL_EVENTS.CHECKOUT_SUCCESS)
+  }, [checkoutStatus])
+
   async function doCancel() {
     setBusy(true)
+    trackEvent(FUNNEL_EVENTS.SUBSCRIPTION_CANCEL)
     const res = await cancelSubscription()
     setBusy(false)
     setConfirming(false)
@@ -63,16 +87,48 @@ export function AccountView({
 
   function fmtDate(iso: string | null) {
     if (!iso) return '—'
+    // 固定 UTC：避免服务端(UTC)与浏览器(本地时区)跨日导致 React 水合不一致
     return new Date(iso).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {
-      year: 'numeric', month: 'short', day: 'numeric',
+      year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
     })
   }
 
   return (
     <div className="space-y-6">
       {checkoutStatus === 'success' && (
-        <div className="rounded-card bg-brand-50 p-4 text-center text-sm text-brand-700">
+        <div className="rounded-card bg-brand-50 p-4 text-center text-sm text-brand-700" role="status">
           <Check size={16} className="mr-1 inline" /> {t('checkSuccess')}
+        </div>
+      )}
+      {/* 支付后的下一步：不要让付费用户在「谢谢」页断头，明确告知已解锁什么、现在该做什么 */}
+      {checkoutStatus === 'success' && data.isPro && (
+        <section className="card-soft p-6" aria-labelledby="next-steps-title">
+          <h2 id="next-steps-title" className="font-display text-xl text-ink">{t('nextTitle')}</h2>
+          <ul className="mt-3 space-y-2 text-sm text-ink">
+            <li className="flex items-start gap-2"><Check size={16} className="mt-0.5 shrink-0 text-accent-600" /> {t('next1')}</li>
+            <li className="flex items-start gap-2"><Check size={16} className="mt-0.5 shrink-0 text-accent-600" /> {t('next2')}</li>
+            <li className="flex items-start gap-2"><Check size={16} className="mt-0.5 shrink-0 text-accent-600" /> {t('next3')}</li>
+          </ul>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/horoscope" className="btn-gradient">{t('next1')} →</Link>
+            <Link href="/reports" className="btn-ghost">{t('next3')}</Link>
+          </div>
+          <p className="mt-4 text-xs leading-6 text-muted">{t('nextHint')}</p>
+          <Link href="/support" className="mt-1 inline-flex min-h-11 items-center text-xs font-medium text-brand-600 hover:underline">
+            {t('support')} →
+          </Link>
+        </section>
+      )}
+      {/* 试用续费透明化：提前告知扣费时间与取消方式，降低拒付/退款与差评 */}
+      {data.isPro && data.status === 'trialing' && data.periodEnd && !data.cancelAtPeriodEnd && (
+        <div className="rounded-card border border-brand-200 bg-white p-4 text-sm leading-6 text-ink" role="status">
+          {t('trialNotice').replace('{date}', fmtDate(data.periodEnd))}
+        </div>
+      )}
+      {checkoutStatus === 'cancelled' && (
+        <div className="rounded-card border border-brand-200 bg-white p-4 text-center text-sm text-ink" role="status">
+          <p>{t('checkCancelled')}</p>
+          <Link href="/pricing" className="btn-ghost mt-3">{t('backPlans')}</Link>
         </div>
       )}
       {msg && (
@@ -138,16 +194,16 @@ export function AccountView({
             {!confirming ? (
               <button
                 onClick={() => setConfirming(true)}
-                className="shrink-0 rounded-full border border-accent-500 px-5 py-2 text-sm text-accent-600 transition-colors hover:bg-accent-500 hover:text-white"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-accent-500 px-5 py-2 text-sm text-accent-600 transition-colors hover:bg-accent-500 hover:text-white"
               >
                 {t('cancel')}
               </button>
             ) : (
               <div className="flex shrink-0 gap-2">
-                <button onClick={doCancel} disabled={busy} className="rounded-full bg-accent-500 px-4 py-2 text-sm text-white disabled:opacity-60">
+                <button onClick={doCancel} disabled={busy} className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-600 px-4 py-2 text-sm text-white disabled:opacity-60">
                   {busy ? '…' : t('cancelYes')}
                 </button>
-                <button onClick={() => setConfirming(false)} className="rounded-full border border-brand-100 px-4 py-2 text-sm text-muted">
+                <button onClick={() => setConfirming(false)} className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-100 px-4 py-2 text-sm text-muted">
                   {t('cancelNo')}
                 </button>
               </div>
@@ -176,9 +232,11 @@ export function AccountView({
               <li key={r.id} className="flex items-center justify-between py-3">
                 <div>
                   <p className="font-mono text-sm text-ink">{r.slug}</p>
-                  <p className="text-xs text-muted">{fmtDate(r.createdAt)}</p>
+                  <p className="text-xs text-muted">
+                    {fmtDate(r.createdAt)}{r.subject ? ` · ${r.subject}` : ''}
+                  </p>
                 </div>
-                <Link href={`/reports/${r.slug}`} className="text-xs text-brand-600">{t('view')}</Link>
+                <Link href={`/reports/${r.slug}?report=${r.id}`} className="inline-flex min-h-11 min-w-11 items-center justify-end text-xs text-brand-600">{t('view')}</Link>
               </li>
             ))}
           </ul>
@@ -187,7 +245,7 @@ export function AccountView({
 
       {data.loggedIn && (
         <form action={signOut} className="text-center">
-          <button type="submit" className="inline-flex items-center gap-1 text-xs text-muted hover:text-brand-600">
+          <button type="submit" className="inline-flex min-h-11 items-center gap-1 px-3 text-xs text-muted hover:text-brand-600">
             <LogOut size={14} /> {t('logout')}
           </button>
         </form>

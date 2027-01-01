@@ -94,6 +94,29 @@ export const LANG_LABEL_ZH: Record<Locale, string> = {
   nl: '荷兰语',
 }
 
+// 语言切换器展示用的母语名称（面向全球用户，绝不能显示中文名）
+export const LANG_LABEL_NATIVE: Record<Locale, string> = {
+  en: 'English', zh: '中文', id: 'Bahasa Indonesia', ms: 'Bahasa Melayu',
+  ar: 'العربية', sw: 'Kiswahili', th: 'ไทย', vi: 'Tiếng Việt',
+  fil: 'Filipino', km: 'ខ្មែរ', my: 'မြန်မာ', fa: 'فارسی',
+  he: 'עברית', ur: 'اردو', am: 'አማርኛ', ha: 'Hausa',
+  yo: 'Yorùbá', zu: 'isiZulu', af: 'Afrikaans', fr: 'Français',
+  es: 'Español', pt: 'Português', hi: 'हिन्दी', bn: 'বাংলা',
+  ta: 'தமிழ்', ja: '日本語', ko: '한국어', de: 'Deutsch',
+  ru: 'Русский', tr: 'Türkçe', it: 'Italiano', nl: 'Nederlands',
+}
+
+// 优先展示的语言：按新兴市场 + 主力市场分组，移动端不至于在 32 项里翻找
+export const PRIORITY_LOCALES: Locale[] = [
+  'en', 'id', 'hi', 'es', 'pt', 'fr', 'ms', 'vi', 'th', 'fil',
+  'ar', 'sw', 'bn', 'ur', 'zh', 'de', 'tr', 'ja',
+]
+
+export const LOCALE_REGIONS: Array<{ label: string; locales: Locale[] }> = [
+  { label: 'Popular', locales: PRIORITY_LOCALES },
+  { label: 'More languages', locales: SUPPORTED_LOCALES.filter((l) => !PRIORITY_LOCALES.includes(l)) },
+]
+
 function fromBrowserLang(lang: string): Locale | null {
   const base = lang.toLowerCase().split('-')[0]
   return SUPPORTED_LOCALES.includes(base as Locale) ? (base as Locale) : null
@@ -145,7 +168,12 @@ const COUNTRY_TO_LOCALE: Record<string, Locale> = {
   MM: 'my',
   MX: 'es',
   MY: 'ms',
-  NG: 'ha',
+  NG: 'en', // 尼日利亚通用英语；豪萨语仍可在语言切换器手动选择
+  GH: 'en',
+  ZA: 'en', // 南非默认英语，祖鲁语/南非荷兰语可手动切换
+  ZW: 'en',
+  ZM: 'en',
+  MW: 'en',
   NL: 'nl',
   NZ: 'en',
   OM: 'ar',
@@ -168,7 +196,22 @@ const COUNTRY_TO_LOCALE: Record<string, Locale> = {
   US: 'en',
   VN: 'vi',
   YE: 'ar',
-  ZA: 'zu',
+  NP: 'hi',
+  MV: 'en',
+  LA: 'km',
+  BO: 'es',
+  EC: 'es',
+  UY: 'es',
+  PY: 'es',
+  CR: 'es',
+  PA: 'es',
+  DO: 'es',
+  GT: 'es',
+  VE: 'es',
+  MZ: 'pt',
+  AO: 'pt',
+  LY: 'ar',
+  SD: 'ar',
 }
 
 export function detectLocale(opts: {
@@ -250,6 +293,26 @@ const COUNTRY_TO_CURRENCY: Record<string, string> = {
   UG: 'UGX',
   VN: 'VND',
   ZA: 'ZAR',
+  GH: 'GHS',
+  ZM: 'ZMW',
+  MW: 'MWK',
+  ZW: 'USD',
+  NP: 'NPR',
+  MV: 'MVR',
+  LA: 'LAK',
+  BO: 'BOB',
+  EC: 'USD',
+  UY: 'UYU',
+  PY: 'PYG',
+  CR: 'CRC',
+  PA: 'PAB',
+  DO: 'DOP',
+  GT: 'GTQ',
+  VE: 'VES',
+  MZ: 'MZN',
+  AO: 'AOA',
+  LY: 'LYD',
+  SD: 'SDG',
 }
 
 export function detectCurrency(countryCode?: string | null): string {

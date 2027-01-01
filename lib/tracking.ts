@@ -11,6 +11,8 @@ export interface Attribution {
   campaign: string
   landingPath: string
   firstSeen: string
+  /** 广告平台点击 ID（gclid / fbclid / ttclid / msclkid），用于把订单回传给广告平台做优化 */
+  clickId?: string
 }
 
 /** 从当前 URL + referrer 解析来源。UTM 优先，其次 referrer，最后 direct。 */
@@ -19,12 +21,16 @@ export function parseAttribution(href: string, referrer: string): Attribution {
   const source = url.searchParams.get('utm_source') || referrerDomain(referrer) || 'direct'
   const medium = url.searchParams.get('utm_medium') || (referrer ? 'referral' : 'none')
   const campaign = url.searchParams.get('utm_campaign') || ''
+  const clickId = ['gclid', 'fbclid', 'ttclid', 'msclkid']
+    .map((k) => url.searchParams.get(k))
+    .find(Boolean) || ''
   return {
     source: safe(source),
     medium: safe(medium),
     campaign: safe(campaign),
     landingPath: url.pathname.slice(0, 200),
     firstSeen: new Date().toISOString(),
+    ...(clickId ? { clickId: safe(clickId) } : {}),
   }
 }
 

@@ -10,6 +10,13 @@ export const dynamic = 'force-dynamic'
 
 const BOT_RE = /bot|crawler|spider|slurp|curl|wget|headless|playwright|puppeteer|lighthouse|uptime|monitor|preview|facebookexternalhit|whatsapp|telegrambot|discordbot|python-requests|go-http-client|okhttp/i
 
+// 漏斗事件白名单：防止任意字符串写入统计表
+const ALLOWED_EVENTS = new Set([
+  'landing_view', 'birth_date_entered', 'sign_result_shown', 'profile_saved',
+  'auth_start', 'paywall_view', 'pricing_view', 'checkout_start',
+  'checkout_success', 'report_generate', 'report_unlock', 'subscription_cancel',
+])
+
 // 本站合法路由白名单（见 app/(app)、app/(auth)、app/(legal)、app/checkout）。
 // 用白名单而非黑名单：已出现过其他站点的 Shopify 路径（/products/*、/blogs/news、
 // /collections/frontpage、/web-pixels@*、/customer_authentication/redirect 等）污染统计，
@@ -20,7 +27,7 @@ const SUPPORTED_LOCALES = new Set([
   'ru', 'tr', 'it', 'nl',
 ])
 const ALLOWED_SEGMENTS = new Set([
-  '', 'about', 'account', 'astrology', 'compatibility', 'faq', 'horoscope', 'month',
+  '', 'about', 'account', 'astrology', 'compatibility', 'faq', 'guide', 'horoscope', 'month',
   'onboarding', 'pricing', 'reports', 'sign', 'year', 'login', 'signup', 'privacy',
   'refund', 'terms', 'checkout', 'auth',
 ])
@@ -76,6 +83,9 @@ export async function POST(req: NextRequest) {
 
     let path = '/'
     let locale: string | null = null
+    let event: string | null = null
+    let sessionId: string | null = null
+    let props: Record<string, unknown> = {}
     try {
       const body = await req.json()
       if (typeof body.path === 'string' && body.path.startsWith('/') && body.path.length <= 200) {
@@ -84,12 +94,46 @@ export async function POST(req: NextRequest) {
       if (typeof body.locale === 'string' && body.locale.length <= 12) {
         locale = body.locale
       }
+      if (typeof body.event === 'string' && ALLOWED_EVENTS.has(body.event)) {
+        event = body.event
+      }
+      if (typeof body.sessionId === 'string' && /^[a-zA-Z0-9._-]{16,80}$/.test(body.sessionId)) {
+        sessionId = body.sessionId
+      }
+      if (body.props && typeof body.props === 'object' && !Array.isArray(body.props)) {
+        const clean: Record<string, unknown> = {}
+        for (const [k, v] of Object.entries(body.props).slice(0, 10)) {
+          if (!/^[a-zA-Z0-9_]{1,32}$/.test(k)) continue
+          if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || v === null) {
+            clean[k] = typeof v === 'string' ? v.slice(0, 80) : v
+          }
+        }
+        props = clean
+      }
     } catch {
       // 空 body 也允许，按首页计
     }
 
     // 非本站路径不落库（静默 200，避免前端重试）
     if (!isSitePath(path)) return NextResponse.json({ ok: true, skipped: 'invalid_path' }, { status: 200 })
+
+    const supabase = createClient(url, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    })
+
+    // 漏斗事件：机器人不统计；表尚未创建或写入失败时，不提前返回，
+    // 继续走下面的 visits 兜底，避免漏斗表未就绪期间访问统计一起漏记。
+    if (event && !isBot && sessionId) {
+      const { error: eventError } = await supabase.from('funnel_events').insert({
+        session_id: sessionId,
+        event_name: event,
+        locale,
+        country_code: (h.get('x-vercel-ip-country') || '').toUpperCase() || null,
+        path,
+        props,
+      })
+      if (!eventError) return NextResponse.json({ ok: true }, { status: 200 })
+    }
 
     const ip = (h.get('x-forwarded-for') || '').split(',')[0].trim() || h.get('x-real-ip') || ''
     const today = new Date().toISOString().slice(0, 10)
@@ -98,10 +142,6 @@ export async function POST(req: NextRequest) {
       .update(`${ip}|${ua}|${today}|${salt}`)
       .digest('hex')
       .slice(0, 32)
-
-    const supabase = createClient(url, serviceKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    })
 
     const { error } = await supabase.from('visits').insert({
       visit_date: today,

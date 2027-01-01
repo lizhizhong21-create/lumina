@@ -5,10 +5,12 @@
 // - 同一标签页内按「当天 + 路径」去重，刷新/SPA 切回不重复计数
 // - 不采集 IP、指纹或任何个人身份信息
 import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 
 export default function TrackingPing() {
+  const pathname = usePathname()
   useEffect(() => {
-    const path = window.location.pathname || '/'
+    const path = pathname || '/'
     const locale = document.documentElement.lang || 'en'
     const today = new Date().toISOString().slice(0, 10)
     const key = `lumina_ping:${today}:${path}`
@@ -30,7 +32,7 @@ export default function TrackingPing() {
     } catch {
       // 网络异常静默忽略
     }
-  }, [])
+  }, [pathname])
 
   return null
 }

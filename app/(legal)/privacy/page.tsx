@@ -1,5 +1,11 @@
+import type { Metadata } from 'next'
 import { LegalPage, Section } from '@/components/legal/LegalPage'
 import { LEGAL_ENTITY_NAME, SERVICE_NAME, SUPPORT_EMAIL } from '@/lib/content/legal'
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'How Hong Kong Outsmart Technology Company Limited collects, uses and protects your account, birth-chart and payment data on Gelstrix.',
+}
 
 export default function PrivacyPage() {
   return (
@@ -70,7 +76,7 @@ export default function PrivacyPage() {
       <Section title="Your rights">
         <p>
           You may request access to, correction of, or deletion of your personal data at any time by
-          {SUPPORT_EMAIL ? `contacting us at ${SUPPORT_EMAIL}` : 'contacting us through our in-app support channel'}. You can also delete your account from your account
+          {SUPPORT_EMAIL ? `contacting us at ${SUPPORT_EMAIL}` : 'contacting us through our support form'}. You can also delete your account from your account
           settings. Depending on where you live, you may have additional rights under applicable data
           protection law, including the right to object to processing or to request a portable copy of
           your data.
@@ -96,7 +102,7 @@ export default function PrivacyPage() {
         <p>
           {SUPPORT_EMAIL
             ? `For privacy questions or requests, email ${SUPPORT_EMAIL}.`
-            : 'For privacy questions or requests, reach out through our in-app support channel.'}
+            : 'For privacy questions or requests, use our support form — we reply by email within one business day.'}
         </p>
       </Section>
     </LegalPage>

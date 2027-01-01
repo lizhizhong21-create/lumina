@@ -9,7 +9,17 @@ import { getReport } from '@/lib/reports/catalog'
 import { computeDeliverAt } from '@/lib/reports/delivery'
 import { generateReport, REPORT_PROMPT_VERSION } from '@/lib/ai/generate-report'
 import { reportMock } from '@/lib/ai/report-mock'
+import { signName, sunSignFromBirth } from '@/lib/astrology/signs'
 import type { ReportGenerationInput } from '@/lib/ai/types'
+
+/** 单次查询对象：可以是本人，也可以是朋友或任意出生日期；不写入 profiles 档案。 */
+export interface ReportSubject {
+  birthDate: string
+  birthTime?: string | null
+  birthPlace?: string | null
+  timezone?: string | null
+  label?: string | null
+}
 
 export interface StartReportResult {
   ok: boolean
@@ -17,7 +27,7 @@ export interface StartReportResult {
   deliverAt?: string
   reportId?: string
   error?: string
-  errorCode?: 'need_login' | 'need_profile'
+  errorCode?: 'need_login' | 'need_profile' | 'rate_limit'
 }
 
 function supabaseConfigured(): boolean {
@@ -29,7 +39,8 @@ function supabaseConfigured(): boolean {
 export async function startReportGeneration(
   slug: string,
   question: string,
-  locale: string = 'en'
+  locale: string = 'en',
+  subject?: ReportSubject
 ): Promise<StartReportResult> {
   const def = getReport(slug)
   if (!def) return { ok: false, demo: false, error: 'Unknown report' }
@@ -51,40 +62,61 @@ export async function startReportGeneration(
       return { ok: false, demo: false, error: 'Please log in first', errorCode: 'need_login' }
     }
 
-    // 需要出生数据的报告，先检查档案是否填好
-    if (def.needsBirthData) {
-      const { data: profile } = await userClient
+    // 防滥用：同一账号 24 小时最多 30 份（Pro 也受限，避免免费模型额度被刷爆）
+    const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+    const { count } = await userClient
+      .from('reports')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', user.id)
+      .gte('created_at', dayAgo)
+    if ((count || 0) >= 30) {
+      return { ok: false, demo: false, error: 'Daily report limit reached. Please try again tomorrow.', errorCode: 'rate_limit' }
+    }
+
+    // 优先使用本次输入的查询对象（可为本人或任意日期/他人），否则回退到已保存的出生档案
+    const hasSubject = Boolean(subject?.birthDate && /^\d{4}-\d{2}-\d{2}$/.test(subject.birthDate))
+    let profile: {
+      birth_date: string | null
+      birth_time: string | null
+      birth_place: string | null
+      birth_tz: string | null
+    } | null = null
+    if (!hasSubject) {
+      const { data } = await userClient
         .from('profiles')
-        .select('birth_date, birth_time, birth_place')
+        .select('birth_date, birth_time, birth_place, birth_tz')
         .eq('id', user.id)
         .maybeSingle()
-      if (!profile?.birth_date) {
+      profile = data
+      if (def.needsBirthData && !profile?.birth_date) {
         return {
           ok: false, demo: false,
-          error: 'Please complete your birth profile first',
+          error: 'Please enter a birth date or complete your birth profile first',
           errorCode: 'need_profile',
         }
       }
     }
 
-    // 读取出生档案，组装完整生成输入（喂给大模型）
-    const { data: profile } = await userClient
-      .from('profiles')
-      .select('birth_date, birth_time, birth_place, birth_tz, locale')
-      .eq('id', user.id)
-      .maybeSingle()
+    const birthDate = (hasSubject ? subject!.birthDate : profile?.birth_date) || ''
+    const [, mm, dd] = birthDate.split('-').map(Number)
+    const sunSign = Number.isFinite(mm) && Number.isFinite(dd)
+      ? signName(sunSignFromBirth(mm, dd), 'en')
+      : undefined
 
     const generationInput: ReportGenerationInput = {
       reportSlug: slug,
       locale,
       profile: {
-        birthDate: profile?.birth_date || '',
-        birthTime: profile?.birth_time || null,
-        birthPlace: profile?.birth_place || '',
-        timezone: profile?.birth_tz || '',
-        sunSign: undefined,
+        birthDate,
+        birthTime: (hasSubject ? subject!.birthTime : profile?.birth_time) || null,
+        birthPlace: (hasSubject ? subject!.birthPlace : profile?.birth_place) || '',
+        timezone: (hasSubject ? subject!.timezone : profile?.birth_tz) || '',
+        sunSign,
       },
-      extra: question ? { question } : undefined,
+      extra: {
+        ...(question ? { question } : {}),
+        ...(hasSubject && subject?.label ? { subjectLabel: subject.label } : {}),
+      },
     }
 
     // 用 service_role 写实例（普通用户无写权限，防篡改）

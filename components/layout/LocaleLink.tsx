@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { SUPPORTED_LOCALES, type Locale } from '@/lib/i18n'
 
@@ -16,14 +17,15 @@ export function LocaleLink({
   children,
   className,
   ...rest
-}: {
+}: Omit<React.ComponentProps<typeof Link>, 'href'> & {
   href: string
-  children: React.ReactNode
-  className?: string
-  [key: string]: unknown
 }) {
   const pathname = usePathname()
-  const prefix = localePrefix(pathname)
+  // middleware 内部 rewrite 会去掉语言前缀，挂载后同步浏览器真实地址以保留 /{locale} 前缀
+  const [browserPath, setBrowserPath] = useState<string | null>(null)
+  useEffect(() => { setBrowserPath(window.location.pathname) }, [pathname])
+  const rawPath = browserPath || pathname
+  const prefix = localePrefix(rawPath)
   const target = href.startsWith('/') ? `${prefix}${href}` : href
   return (
     <Link href={target} className={className} {...rest}>

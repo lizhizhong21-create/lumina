@@ -1,0 +1,23 @@
+name: Quality Gate
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 2 * * *'   # 每天 10:30（北京时间）自动巡检线上站点
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Run quality gate
+        run: npm run audit
+        env:
+          AUDIT_SITE_URL: ${{ vars.AUDIT_SITE_URL || 'https://gelstrix.com' }}

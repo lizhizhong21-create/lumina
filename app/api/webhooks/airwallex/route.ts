@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
       // metadata 仅用于定位是哪一会话；用户、商品、金额都以库内真相为准，
       // 防止有人在 Airwallex 后台构造事件给任意用户开通任意套餐。
       const { data: session } = await admin.from('checkout_sessions')
-        .select('user_id, purpose, product_code, amount_cents, currency, status')
+        .select('user_id, purpose, product_code, amount_cents, currency, status, metadata')
         .eq('id', checkoutSessionId)
         .maybeSingle()
 
@@ -158,11 +158,27 @@ export async function POST(req: NextRequest) {
         providerPaymentId: paymentId,
         providerSubscriptionId: subscriptionId,
         eventId: event.id,
+        reportId: typeof session.metadata?.report_id === 'string'
+          ? session.metadata.report_id
+          : undefined,
       })
-      if (!result.ok) console.error('[Webhook] grant failed:', result.error)
+      if (!result.ok) {
+        console.error('[Webhook] grant failed:', result.error)
+        // 把授权限失败原因落库，线上无需翻日志即可定位（如外键/枚举/网络问题）
+        await admin.from('webhook_events').update({
+          last_error: `grant_failed: ${result.error}`.slice(0, 500),
+        }).eq('id', inserted.id)
+      }
     } else {
       console.warn('[Webhook] success event missing metadata, manual reconciliation needed:', event.id)
+      await admin.from('webhook_events').update({
+        last_error: 'missing_metadata',
+      }).eq('id', inserted.id)
     }
+  } else {
+    await admin.from('webhook_events').update({
+      last_error: `non_fulfilment_event:${name}`,
+    }).eq('id', inserted.id)
   }
 
   // 6. 订阅状态事件：记录到 webhook_events 的 last_error 字段便于排查（不直接改权益，

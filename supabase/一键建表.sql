@@ -490,7 +490,42 @@ create table if not exists public.personal_horoscopes (
 );
 alter table public.personal_horoscopes enable row level security;
 
--- ========== 验证：应返回 18 行，即建表成功 ==========
+-- ========== 转化漏斗事件表（0012）==========
+create table if not exists public.funnel_events (
+  id bigserial primary key,
+  session_id text not null,
+  event_name text not null,
+  locale text,
+  country_code text,
+  path text,
+  props jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists funnel_events_created_idx on public.funnel_events (created_at desc);
+create index if not exists funnel_events_name_created_idx on public.funnel_events (event_name, created_at desc);
+create index if not exists funnel_events_session_idx on public.funnel_events (session_id);
+alter table public.funnel_events enable row level security;
+-- 无 policy：仅 service_role 可读写，保证统计不可被前端伪造。
+
+-- 站内客服工单：退款/账单/账号/报告问题的真实联系渠道。
+-- 仅 service_role 写入（无 anon/authenticated 策略），避免被滥用或读取他人工单。
+create table if not exists public.support_tickets (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  topic text not null default 'general',
+  message text not null,
+  locale text,
+  user_id uuid,
+  status text not null default 'open',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists support_tickets_created_idx on public.support_tickets (created_at desc);
+create index if not exists support_tickets_email_idx on public.support_tickets (email);
+
+alter table public.support_tickets enable row level security;
+
+-- ========== 验证：应返回 20 行，即建表成功 ==========
 select table_name as "已建好的表"
 from information_schema.tables
 where table_schema = 'public' and table_type = 'BASE TABLE'

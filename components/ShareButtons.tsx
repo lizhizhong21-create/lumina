@@ -24,7 +24,7 @@ function buildUrl(platform: string): string {
 export default function ShareButtons({ locale, title }: { locale: Locale; title?: string }) {
   const [copied, setCopied] = useState(false)
   const l = locale === 'zh' ? LABELS.zh : LABELS.en
-  const shareTitle = title || 'Gelstrix — Your stars, gently explained'
+  const shareTitle = title || 'Gelstrix — Your stars, read by AI astrologer Astra'
 
   const open = (network: 'x' | 'facebook' | 'whatsapp') => {
     const url = buildUrl(network)
@@ -55,7 +55,7 @@ export default function ShareButtons({ locale, title }: { locale: Locale; title?
         type="button"
         onClick={() => open('x')}
         aria-label="Share on X"
-        className="rounded-full border border-brand-200 bg-white px-4 py-2 text-xs font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-brand-200 bg-white px-4 py-2 text-xs font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft"
       >
         𝕏 {l.x}
       </button>
@@ -63,7 +63,7 @@ export default function ShareButtons({ locale, title }: { locale: Locale; title?
         type="button"
         onClick={() => open('facebook')}
         aria-label="Share on Facebook"
-        className="rounded-full border border-brand-200 bg-white px-4 py-2 text-xs font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-brand-200 bg-white px-4 py-2 text-xs font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft"
       >
         {l.fb}
       </button>
@@ -71,7 +71,7 @@ export default function ShareButtons({ locale, title }: { locale: Locale; title?
         type="button"
         onClick={() => open('whatsapp')}
         aria-label="Share on WhatsApp"
-        className="rounded-full border border-brand-200 bg-white px-4 py-2 text-xs font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-brand-200 bg-white px-4 py-2 text-xs font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft"
       >
         {l.wa}
       </button>
@@ -79,7 +79,7 @@ export default function ShareButtons({ locale, title }: { locale: Locale; title?
         type="button"
         onClick={copy}
         aria-label="Copy link"
-        className="rounded-full bg-gradient-to-r from-brand-500 to-accent-500 px-4 py-2 text-xs font-medium text-white transition-all hover:-translate-y-0.5 hover:shadow-glow"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-gradient-to-r from-brand-500 to-accent-500 px-4 py-2 text-xs font-medium text-white transition-all hover:-translate-y-0.5 hover:shadow-glow"
       >
         {copied ? l.copied : l.copy}
       </button>

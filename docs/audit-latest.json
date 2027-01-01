@@ -1,0 +1,86 @@
+{
+  "site": "https://gelstrix.com",
+  "at": "2027-01-01T03:35:38.279Z",
+  "results": [
+    {
+      "name": "TypeScript 类型检查",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "ESLint 静态检查",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "依赖安全审计",
+      "status": "WARN",
+      "detail": "13 条（critical 1, high 9）需规划大版本迁移"
+    },
+    {
+      "name": "安全响应头",
+      "status": "PASS",
+      "detail": "CSP + 5 项基线头齐全"
+    },
+    {
+      "name": "核心路由 200",
+      "status": "PASS",
+      "detail": "18 个路由全部 200"
+    },
+    {
+      "name": "品牌化 404",
+      "status": "PASS",
+      "detail": "status=404"
+    },
+    {
+      "name": "站点图标与 OG 图",
+      "status": "PASS",
+      "detail": "全部 200"
+    },
+    {
+      "name": "首页 canonical / hreflang / JSON-LD",
+      "status": "PASS",
+      "detail": "canonical=true, hreflang=33, jsonld=true"
+    },
+    {
+      "name": "定价页 Product/Offer 结构化数据",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Sitemap 规模",
+      "status": "PASS",
+      "detail": "1620 URLs"
+    },
+    {
+      "name": "站内死链检查",
+      "status": "PASS",
+      "detail": "29 条链接 0 死链"
+    },
+    {
+      "name": "匿名运势付费墙不泄露付费内容",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "中文报告页 SEO 内容折叠",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "站内客服渠道可用",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "法律页无空邮箱链接",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "漏斗埋点报表",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

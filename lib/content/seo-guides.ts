@@ -1031,3 +1031,16 @@ export const STATIC_GUIDES: StaticGuide[] =
 ]
 
 export const STATIC_GUIDE_MAP = new Map(STATIC_GUIDES.map(g => [`${g.locale}/${g.slug}`, g]))
+
+// 合并新兴市场精选指南页：静态内置，随代码上线，不依赖 AI 网关。
+// 同一 (locale, slug) 以 STATIC_GUIDES 为先，避免覆盖已上线内容。
+import { EMERGING_GUIDES } from './emerging-guides'
+
+export const ALL_STATIC_GUIDES: StaticGuide[] = [
+  ...STATIC_GUIDES,
+  ...EMERGING_GUIDES.filter((g) => !STATIC_GUIDE_MAP.has(`${g.locale}/${g.slug}`)),
+]
+
+export const ALL_STATIC_GUIDE_MAP = new Map(
+  ALL_STATIC_GUIDES.map((g) => [`${g.locale}/${g.slug}`, g])
+)

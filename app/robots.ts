@@ -34,19 +34,14 @@ const AI_CRAWLERS = [
 ]
 
 export default function robots(): MetadataRoute.Robots {
-  const crawlAllow = {
-    userAgent: '*',
-    allow: '/',
-    disallow: PRIVATE,
-  }
-  const aiRules = AI_CRAWLERS.map((ua) => ({
-    userAgent: ua,
-    allow: '/',
-    disallow: PRIVATE,
-  }))
-
+  // robots.txt 规范：UA 更具体的规则覆盖 "*"。
+  // 通用爬虫与 AI 爬虫都需要相同的私有路径屏蔽，因此给 AI 爬虫一条共享的 Allow 规则即可，
+  // 避免过去 14 × 165 行重复 Disallow 把文件膨胀到 2300+ 行。
   return {
-    rules: [crawlAllow, ...aiRules],
+    rules: [
+      { userAgent: '*', allow: '/', disallow: PRIVATE },
+      { userAgent: AI_CRAWLERS, allow: '/', disallow: PRIVATE },
+    ],
     sitemap: `${BASE}/sitemap.xml`,
     host: BASE,
   }

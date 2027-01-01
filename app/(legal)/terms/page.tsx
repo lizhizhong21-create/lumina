@@ -1,11 +1,17 @@
+import type { Metadata } from 'next'
 import { LegalPage, Section } from '@/components/legal/LegalPage'
 import { LEGAL_ENTITY_NAME, SERVICE_NAME, SUPPORT_EMAIL } from '@/lib/content/legal'
+
+export const metadata: Metadata = {
+  title: 'Terms of Service',
+  description: 'Terms governing your use of Gelstrix, operated by Hong Kong Outsmart Technology Company Limited, including the self-reflection-only boundary for AI astrology content.',
+}
 
 export default function TermsPage() {
   return (
     <LegalPage title="Terms of Service">
       <p>
-        These Terms of Service (&ldquo;Terms&rdquo;) are a agreement between you and{' '}
+        These Terms of Service (&ldquo;Terms&rdquo;) are an agreement between you and{' '}
         {LEGAL_ENTITY_NAME} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) governing your use of {SERVICE_NAME}.
         By accessing or using the service you agree to these Terms. Please read them carefully.
       </p>
@@ -78,13 +84,20 @@ export default function TermsPage() {
         </p>
       </Section>
 
+      <Section title="Governing law and jurisdiction">
+        <p>
+          These Terms are governed by the laws of Hong Kong, and the courts of Hong Kong have
+          exclusive jurisdiction over any dispute arising out of or in connection with them.
+        </p>
+      </Section>
+
       <Section title="Changes and contact">
         <p>
           We may update these Terms from time to time. Continued use after changes constitutes
           acceptance. The effective date at the top reflects the latest version.{' '}
           {SUPPORT_EMAIL
             ? `Contact us at ${SUPPORT_EMAIL} with any questions.`
-            : 'Reach out through our in-app support channel with any questions.'}
+            : 'Use our support form for any questions — we reply by email within one business day.'}
         </p>
       </Section>
     </LegalPage>

@@ -25,11 +25,20 @@ export function LegalPage({
         </p>
         <div className="mt-8 space-y-6 text-sm leading-7 text-ink/85">{children}</div>
         <div className="mt-8 rounded-2xl bg-brand-50 p-5 text-sm leading-7 text-ink/80">
-          Questions about this policy? Contact us at{' '}
-          <a href={`mailto:${SUPPORT_EMAIL}`} className="text-brand-600 underline">
-            {SUPPORT_EMAIL}
-          </a>
-          .
+          Questions about this policy?{' '}
+          {SUPPORT_EMAIL ? (
+            <>
+              Contact us at{' '}
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-brand-600 underline">{SUPPORT_EMAIL}</a>.
+            </>
+          ) : (
+            <>
+              <LocaleLink href="/support" className="font-medium text-brand-600 underline">
+                Contact our support team
+              </LocaleLink>{' '}
+              and we will reply by email within one business day.
+            </>
+          )}
         </div>
         <div className="mt-10 flex flex-wrap gap-4 border-t border-brand-100 pt-6 text-xs text-brand-600">
           <LocaleLink href="/privacy">Privacy</LocaleLink>
@@ -37,6 +46,7 @@ export function LegalPage({
           <LocaleLink href="/refund">Refund</LocaleLink>
           <LocaleLink href="/faq">FAQ</LocaleLink>
           <LocaleLink href="/about">About</LocaleLink>
+          <LocaleLink href="/support">Support</LocaleLink>
         </div>
       </div>
     </main>

@@ -24,15 +24,15 @@
 - 页脚新增 FAQ / About 链接，并全部改为带语言前缀的链接，切换语言后不会跳回英文。
 - 合规页底部互链也支持语言前缀。
 
-## 二、上线前你需要做的（只改一个文件）
+## 二、合规主体配置（已完成）
 
-打开 **`lib/content/legal.ts`**，把带【请替换】的地方改成真实信息：
+`lib/content/legal.ts` 已填入真实主体：
 
-| 占位项 | 填什么 |
+| 配置项 | 当前值 |
 |---|---|
-| `LEGAL_ENTITY_NAME` | 你的公司法定名称（中国香港公司营业执照上的名字） |
-| `SUPPORT_EMAIL` | 客服邮箱，如 `support@gelstrix.com`（用户退款、隐私请求都发这里） |
-| `COMPANY_ADDRESS` | 公司联系地址（可留空） |
+| `LEGAL_ENTITY_NAME` | `Hong Kong Outsmart Technology Company Limited` |
+| `SUPPORT_EMAIL` | 留空，法律页引导至站内支持渠道 |
+| `COMPANY_ADDRESS` | 按用户要求不展示 |
 | `EFFECTIVE_DATE` | 条款生效日期（已填 2026-12-19，可按需改） |
 
 改完这一个文件，三个合规页自动同步更新。**不需要改页面代码。**

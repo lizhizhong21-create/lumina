@@ -1,5 +1,11 @@
+import type { Metadata } from 'next'
 import { LegalPage, Section } from '@/components/legal/LegalPage'
 import { SUPPORT_EMAIL } from '@/lib/content/legal'
+
+export const metadata: Metadata = {
+  title: 'Refund & Cancellation Policy',
+  description: 'Gelstrix offers a 7-day money-back guarantee, one-tap subscription cancellation and clear rules for single AI report purchases.',
+}
 
 export default function RefundPage() {
   return (
@@ -19,7 +25,7 @@ export default function RefundPage() {
 
       <Section title="How to request a refund">
         <p>
-          {SUPPORT_EMAIL ? `Email ${SUPPORT_EMAIL}` : 'Contact us through our in-app support channel'} with your account email address and the transaction date. Our support
+          {SUPPORT_EMAIL ? `Email ${SUPPORT_EMAIL}` : 'Submit a request through our support form'} with your account email address and the transaction date. Our support
           team will review your request and process approved refunds back to your original payment
           method. Refunds are handled manually by our team, so please allow a little time for payment
           providers to reflect the credit on your statement.
@@ -53,7 +59,7 @@ export default function RefundPage() {
       <Section title="Contact">
         <p>{SUPPORT_EMAIL
           ? `For refund or cancellation questions, email ${SUPPORT_EMAIL}.`
-          : 'For refund or cancellation questions, reach out through our in-app support channel.'}</p>
+          : 'For refund or cancellation questions, use our support form — we reply by email within one business day.'}</p>
       </Section>
     </LegalPage>
   )

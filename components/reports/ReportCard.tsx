@@ -31,7 +31,10 @@ export function ReportCard({
       <div className="mt-4 flex items-center justify-between border-t border-brand-100 pt-3">
         <span className="font-mono text-sm text-ink">{formatPrice(report.priceUsdCents)}</span>
         <span className="flex items-center gap-1 text-[11px] text-muted">
-          <Clock3 size={12} /> {report.delayHours}h
+          <Clock3 size={12} aria-hidden="true" />
+          {report.delayHours === 0
+            ? (locale === 'zh' ? '即时生成' : 'Instant')
+            : `${report.delayHours}h`}
         </span>
       </div>
     </Link>

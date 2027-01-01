@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { saveProfile } from '@/app/actions/profile'
+import { sunSignFromBirth } from '@/lib/astrology/signs'
+import { FUNNEL_EVENTS, trackEvent } from '@/lib/funnel'
 
 type Place = {
   name: string
@@ -17,8 +19,12 @@ type Place = {
 export function BirthProfileForm({
   locale = 'en',
   initial,
+  isEdit = false,
+  next,
 }: {
   locale?: string
+  isEdit?: boolean
+  next?: string
   initial?: {
     birthDate?: string | null
     birthTime?: string | null
@@ -41,8 +47,10 @@ export function BirthProfileForm({
       : null
   )
   const [birthDate, setBirthDate] = useState(initial?.birthDate || '')
-  const [birthTime, setBirthTime] = useState(initial?.birthTime || '')
-  const [tzMode, setTzMode] = useState<'place' | 'manual'>(initial?.birthTz ? 'place' : 'place')
+  const [birthTime, setBirthTime] = useState(initial?.birthTime?.slice(0, 5) || '')
+  const [tzMode, setTzMode] = useState<'place' | 'manual'>(
+    initial?.lat && initial?.lng ? 'place' : 'manual'
+  )
   const [manualTz, setManualTz] = useState(initial?.birthTz || '')
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
@@ -68,7 +76,7 @@ export function BirthProfileForm({
     }
     searchTimer.current = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/geo?q=${encodeURIComponent(value)}`)
+        const res = await fetch(`/api/geo?q=${encodeURIComponent(value)}&locale=${encodeURIComponent(locale)}`)
         const data = await res.json()
         setPlaces(data.results || [])
       } catch {
@@ -102,7 +110,11 @@ export function BirthProfileForm({
       if (result.error) setError(result.error)
       else {
         setSaved(true)
-        router.push('/horoscope')
+        const [, mm, dd] = birthDate.split('-').map(Number)
+        const mine = Number.isFinite(mm) && Number.isFinite(dd) ? sunSignFromBirth(mm, dd) : 'aries'
+        trackEvent(FUNNEL_EVENTS.PROFILE_SAVE, { sign: mine, with_place: Boolean(query), is_edit: isEdit })
+        // 有明确回跳目标（如从定价页来）则回跳，否则落到「我的星座」今日运势
+        router.push(next || `/horoscope?sign=${mine}`)
         router.refresh()
       }
     } catch {
@@ -117,40 +129,48 @@ export function BirthProfileForm({
   return (
     <form onSubmit={onSubmit} className="card-soft space-y-6 p-8">
       <div>
-        <label className="mb-1 block text-sm font-medium text-ink">Birth date <span className="text-accent">*</span></label>
+        <label htmlFor="birth-date" className="mb-1 block text-sm font-medium text-ink">Birth date <span className="text-accent">*</span></label>
         <input
-          type="date" required value={birthDate}
+          id="birth-date" name="birth_date" autoComplete="bday"
+          type="date" required value={birthDate} max={new Date().toISOString().slice(0, 10)}
           onChange={(e) => setBirthDate(e.target.value)}
-          className="w-full rounded-xl border border-brand-100 bg-canvas px-4 py-3 text-ink outline-none focus:border-brand-500"
+          className="w-full rounded-xl border border-brand-100 bg-canvas px-4 py-3 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
         />
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-ink">
+        <label htmlFor="birth-time" className="mb-1 block text-sm font-medium text-ink">
           Birth time <span className="font-normal text-muted">(optional — needed for rising sign)</span>
         </label>
         <input
+          id="birth-time" name="birth_time" autoComplete="off"
           type="time" value={birthTime}
           onChange={(e) => setBirthTime(e.target.value)}
-          className="w-full rounded-xl border border-brand-100 bg-canvas px-4 py-3 text-ink outline-none focus:border-brand-500"
+          className="w-full rounded-xl border border-brand-100 bg-canvas px-4 py-3 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
         />
       </div>
 
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-ink">Birth place <span className="text-accent">*</span></label>
+        <label htmlFor="birth-place" className="mb-1 block text-sm font-medium text-ink">
+          Birth place <span className="font-normal text-muted">(optional — for a more precise Moon & rising sign)</span>
+        </label>
         <input
-          type="text" required value={query}
+          id="birth-place" name="birth_place" autoComplete="off"
+          type="text" value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder="Start typing a city…"
-          className="w-full rounded-xl border border-brand-100 bg-canvas px-4 py-3 text-ink outline-none focus:border-brand-500"
+          className="w-full rounded-xl border border-brand-100 bg-canvas px-4 py-3 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
         />
+        <p className="mt-1 text-[11px] text-muted">
+          Type the city name in English if your language does not appear in the results.
+        </p>
         {places.length > 0 && (
           <ul className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-xl border border-brand-100 bg-white shadow-lift">
             {places.map((p, i) => (
               <li key={i}>
                 <button
                   type="button" onClick={() => pickPlace(p)}
-                  className="block w-full px-4 py-3 text-left text-sm hover:bg-brand-50"
+                  className="block w-full px-4 py-3 text-left text-sm hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
                 >
                   <span className="font-medium text-ink">{p.name}</span>
                   <span className="ml-2 text-muted">{[p.admin1, p.country].filter(Boolean).join(', ')}</span>
@@ -163,21 +183,22 @@ export function BirthProfileForm({
 
       <div>
         <div className="mb-2 flex items-center gap-4 text-sm">
-          <label className="flex items-center gap-2 text-ink">
-            <input type="radio" checked={tzMode === 'place'} onChange={() => setTzMode('place')} disabled={!selected} />
+          <label className="flex min-h-11 items-center gap-2 text-ink">
+            <input type="radio" name="tz_mode" className="h-4 w-4 accent-brand-600" checked={tzMode === 'place'} onChange={() => setTzMode('place')} disabled={!selected} />
             Use place time zone
           </label>
-          <label className="flex items-center gap-2 text-ink">
-            <input type="radio" checked={tzMode === 'manual'} onChange={() => setTzMode('manual')} />
+          <label className="flex min-h-11 items-center gap-2 text-ink">
+            <input type="radio" name="tz_mode" className="h-4 w-4 accent-brand-600" checked={tzMode === 'manual'} onChange={() => setTzMode('manual')} />
             Enter manually
           </label>
         </div>
         {tzMode === 'manual' && (
           <input
-            type="text" value={manualTz}
+            id="birth-tz" name="birth_tz" autoComplete="off"
+            type="text" value={manualTz} aria-label="IANA time zone name"
             onChange={(e) => setManualTz(e.target.value)}
             placeholder="e.g. Asia/Jakarta, Africa/Nairobi"
-            className="w-full rounded-xl border border-brand-100 bg-canvas px-4 py-3 font-mono text-sm text-ink outline-none focus:border-brand-500"
+            className="w-full rounded-xl border border-brand-100 bg-canvas px-4 py-3 font-mono text-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           />
         )}
         <p className="mt-2 font-mono text-xs text-muted">
@@ -185,11 +206,13 @@ export function BirthProfileForm({
         </p>
       </div>
 
-      {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
-      {saved && <p className="rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">Saved. Taking you to your daily guide…</p>}
+      <div aria-live="polite">
+        {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
+        {saved && <p className="rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">Saved. Taking you to your daily guide…</p>}
+      </div>
 
       <button type="submit" disabled={pending} className="btn-gradient w-full disabled:opacity-60">
-        {pending ? 'Saving…' : 'Save & continue'}
+        {pending ? 'Saving…' : isEdit ? 'Save changes' : 'Save & continue'}
       </button>
     </form>
   )

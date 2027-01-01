@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LocaleLink } from '@/components/layout/LocaleLink'
 import { getLocale } from '@/lib/locale-server'
 import { aboutCopy } from '@/lib/content/about'
 import { SITE_URL } from '@/lib/seo-locale'
@@ -6,10 +7,10 @@ import MasterGuide from '@/components/brand/MasterGuide'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  title: 'About — Eastern wisdom meets AI',
-  description:
-    'Gelstrix is built by an AI services company in China, blending Eastern mystic traditions with modern AI models for gentle self-reflection.',
+import { pageMetadata } from '@/lib/content/seo-meta'
+
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('about')
 }
 
 export default async function AboutPage() {
@@ -70,6 +71,9 @@ export default async function AboutPage() {
         <section className="mt-10 border-t border-brand-100 pt-6">
           <h2 className="font-display text-xl text-ink">{copy.contactTitle}</h2>
           <p className="mt-2 text-sm leading-7 text-muted">{copy.contact}</p>
+          <LocaleLink href="/support" className="btn-ghost mt-4">
+            {locale === 'zh' ? '联系客服 →' : 'Contact support →'}
+          </LocaleLink>
         </section>
       </div>
 

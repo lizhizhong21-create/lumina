@@ -15,6 +15,7 @@ export interface CheckoutRequest {
   successUrl: string
   cancelUrl: string
   checkoutSessionId: string  // 我们自己的会话 ID，写进 metadata 便于 webhook 对账
+  reportId?: string          // 单买报告时对应的 reports.id，严格按「每份查询」授权
 }
 
 export interface CheckoutResult {

@@ -6,7 +6,7 @@ import { horoscopeObjectSchema, type HoroscopeObject } from './schema'
 import { dailyHoroscopePrompt, type LangCode } from './prompts'
 import { mockHoroscope } from './mock'
 import { getSign, SIGN_TRAITS, type SignKey } from '../astrology/signs'
-import { aiConfigured, getModel } from './model'
+import { aiConfigured, getModel, isQuotaError, modelPool } from './model'
 
 export const PROMPT_VERSION = 'daily-v1'
 
@@ -36,32 +36,37 @@ export async function generateDailyHoroscope(opts: {
 
   if (!aiConfigured()) return fallback()
 
-  try {
-    const { model, modelName } = await getModel()
+  const sign = getSign(opts.sign)
+  const prompt = dailyHoroscopePrompt({
+    signName: sign.names.en,
+    trait: SIGN_TRAITS[opts.sign].en,
+    date: opts.date,
+    locale: (opts.locale as LangCode) || 'en',
+  })
 
-    const sign = getSign(opts.sign)
-    const prompt = dailyHoroscopePrompt({
-      signName: sign.names.en,
-      trait: SIGN_TRAITS[opts.sign].en,
-      date: opts.date,
-      locale: (opts.locale as LangCode) || 'en',
-    })
-
-    const { object } = await generateObject({
-      model,
-      system: prompt.system,
-      prompt: prompt.user,
-      schema: horoscopeObjectSchema,
-      // 不重试：模型慢时重试会把耗时翻倍，直接拖垮 Vercel Hobby 的 10s 函数上限。
-      // 失败由调用方降级到 mock，下次后台任务再补生成。
-      maxRetries: 0,
-      abortSignal: AbortSignal.timeout(12000),
-    })
-
-    return { object, model: modelName, isMock: false }
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err)
-    console.error('[AI] daily horoscope generation failed, falling back to mock:', message)
-    return fallback(message)
+  const errors: string[] = []
+  // 免费额度耗尽（402）时自动切到池中下一个免费模型；全部失败再降级 mock。
+  // DeepSeek flash 系列会先消耗数千 reasoning tokens，正文 JSON 需要足够 maxTokens
+  // 与超时窗口，否则小语种（sw/ar/vi/th）会被截断导致 schema 校验失败而降级 mock。
+  for (const candidate of modelPool().slice(0, 6)) {
+    try {
+      const { model, modelName } = await getModel(candidate)
+      const { object } = await generateObject({
+        model,
+        system: prompt.system,
+        prompt: prompt.user,
+        schema: horoscopeObjectSchema,
+        maxTokens: 6000,
+        maxRetries: 0,
+        abortSignal: AbortSignal.timeout(35000),
+      })
+      return { object, model: modelName, isMock: false }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      errors.push(`${candidate}: ${msg}`)
+      if (isQuotaError(err)) console.warn(`[AI] ${candidate} 免费额度耗尽，自动切换下一个模型`)
+    }
   }
+  console.error('[AI] daily horoscope generation failed, falling back to mock:', errors.join(' | '))
+  return fallback(errors.join(' | '))
 }

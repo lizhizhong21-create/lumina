@@ -1,5 +1,6 @@
 // 关于我们内容唯一真相：中英双语，其余语言回退英文。
-// 品牌故事主线：来自中国香港的 AI 服务公司 + 东方神秘智慧 + AI 模型。
+// 品牌主线：中国香港主体 Hong Kong Outsmart Technology Company Limited ——
+// 连接中国与美国领先 AI 大模型技术，为全球用户提供最新 AI 服务。
 
 export type AboutValue = { title: string; body: string }
 
@@ -20,12 +21,12 @@ export type AboutCopy = {
 const EN: AboutCopy = {
   eyebrow: 'Our story',
   title: 'About Gelstrix',
-  lead: 'Eastern mystic wisdom, gently reinterpreted through artificial intelligence.',
+  lead: 'A new AI services company connecting leading AI models in China and the United States for users around the world.',
   storyTitle: 'Who we are',
   story: [
-    'We are an AI services company based in Hong Kong, China. Gelstrix began with a simple question: what if the ancient symbolic traditions of the East could meet modern AI—not to predict the future, but to help people understand themselves a little better?',
-    'So we built a companion that draws inspiration from Eastern mysticism and reads it through AI models. Signs, tarot, and birth charts become a language for reflection—woven into readings that feel personal, considered, and quietly encouraging.',
-    'Every reading is generated for you in the moment. No two are quite the same, because neither are you. The result is a space to pause, to wonder, and to see your-day from a softer angle.',
+    'Gelstrix is operated by Hong Kong Outsmart Technology Company Limited, a new AI services company based in Hong Kong, China. We connect the most advanced AI model technologies from China and the United States to bring the latest AI services to people everywhere — in their own language, on the devices they already use.',
+    'Gelstrix is our first product: an AI astrology companion powered by Astra, our AI astrologer. It brings together the latest AI models and real astronomical calculations to turn zodiac signs, tarot spreads and birth charts into personal, gentle readings for self-reflection — never a prediction of specific events.',
+    'Every reading is generated for you in the moment. No two are quite the same, because neither are you. Our goal is to make modern AI useful, approachable and quietly encouraging for a global audience, whatever their background or mother tongue.',
   ],
   beliefTitle: 'What we believe',
   values: [
@@ -53,12 +54,12 @@ const EN: AboutCopy = {
 const ZH: AboutCopy = {
   eyebrow: '我们的故事',
   title: '关于 Gelstrix',
-  lead: '把东方的神秘智慧，用人工智能重新温柔地讲述。',
+  lead: '一家全新的 AI 服务商，链接中国与美国领先的 AI 大模型技术，为全球用户提供最新的 AI 服务。',
   storyTitle: '我们是谁',
   story: [
-    '我们是一家来自中国香港的 AI 服务公司。Gelstrix 的起点，是一个很简单的念头：如果东方的古老象征传统能与现代 AI 相遇——不是为了预测未来，而是帮人们更好地读懂自己，会怎样？',
-    '于是我们做了一个伙伴：它从东方神秘学中汲取灵感，再借由 AI 模型重新解读。星座、塔罗、星盘，都成了一种自我反思的语言，被编织成贴近你、经过斟酌、又带着温柔鼓励的解读。',
-    '每一篇内容都在你提问的当下为你生成。没有两篇完全相同，因为也没有两个人完全相同。它是一个让你停下来、想一想、用更柔和的角度看待自己生活的地方。',
+    'Gelstrix 由 Hong Kong Outsmart Technology Company Limited 运营，这是一家注册于中国香港的全新 AI 服务商。我们链接中国与美国最先进的 AI 大模型技术，把最新的 AI 服务带给全球用户——用他们熟悉的语言，在他们手边的设备上。',
+    'Gelstrix 是我们的第一款产品：由 AI 占星师Astra驱动的 AI 星座与塔罗陪伴服务。我们把前沿 AI 大模型与真实天文星盘计算结合起来，将星座、塔罗与出生星盘转化为贴近你、温和的自我反思内容，而不是对具体事件的预测。',
+    '每一篇解读都在你提问的当下为你生成。没有两篇完全相同，因为也没有两个人完全相同。我们希望让现代 AI 对世界各地的每个人都好用、易亲近，无论来自哪种文化、使用哪种母语。',
   ],
   beliefTitle: '我们相信',
   values: [

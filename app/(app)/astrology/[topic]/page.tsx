@@ -5,6 +5,7 @@ import ShareButtons from '@/components/ShareButtons'
 import { getLocale } from '@/lib/locale-server'
 import { CORE_TOPICS, getCoreTopic } from '@/lib/content/astrology-core'
 import { hreflangAlternates, currentLocale, SITE_URL } from '@/lib/seo-locale'
+import { articleSchema, safeJsonLd } from '@/lib/seo/jsonld'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,16 +22,6 @@ export async function generateMetadata({ params }: { params: { topic: string } }
   const description = zh ? topic.intro : topic.introEn
   const alt = await hreflangAlternates()
   const url = `${SITE_URL}/${locale}/astrology/${topic.slug}`
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    description,
-    url,
-    inLanguage: locale,
-    about: { '@type': 'Thing', name: zh ? topic.title : topic.titleEn },
-    publisher: { '@id': `${SITE_URL}/#organization` },
-  }
   return {
     title,
     description,
@@ -39,7 +30,22 @@ export async function generateMetadata({ params }: { params: { topic: string } }
       : ['astrology', topic.titleEn, 'astrology basics', 'birth chart', 'zodiac', 'self-reflection'],
     alternates: { canonical: url, languages: alt.languages },
     openGraph: { title, description, url, type: 'article', locale },
-    other: { 'application/ld+json': JSON.stringify(jsonLd) },
+  }
+}
+
+function topicJsonLd(slug: string, locale: string) {
+  const topic = getCoreTopic(slug)
+  if (!topic) return null
+  const zh = locale === 'zh'
+  return {
+    '@context': 'https://schema.org',
+    ...articleSchema({
+      headline: zh ? topic.title : topic.titleEn,
+      description: zh ? topic.intro : topic.introEn,
+      url: `${SITE_URL}/${locale}/astrology/${topic.slug}`,
+      locale,
+      about: { '@type': 'Thing', name: zh ? topic.title : topic.titleEn },
+    }),
   }
 }
 
@@ -51,6 +57,10 @@ export default async function AstrologyTopicPage({ params }: { params: { topic: 
 
   return (
     <main className="min-h-screen bg-canvas pb-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(topicJsonLd(params.topic, locale)) }}
+      />
       <article className="mx-auto max-w-3xl px-5 pt-12">
         <LocaleLink href="/astrology" className="text-sm text-brand-600 hover:underline">
           ← {zh ? '占星入门' : 'Astrology basics'}

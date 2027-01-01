@@ -2,9 +2,11 @@
 
 // 支付相关 Server Actions：发起结账、取消订阅、退款申请。
 import { createClient } from '@supabase/supabase-js'
+import { headers, cookies } from 'next/headers'
 import { createClient as createServerSupabase } from '@/lib/supabase/server'
 import { getProvider } from '@/lib/payments'
 import { getReport } from '@/lib/reports/catalog'
+import { isRestrictedCountry } from '@/lib/compliance/restricted'
 import type { CheckoutPurpose } from '@/lib/payments'
 
 export interface CheckoutActionResult {
@@ -33,10 +35,22 @@ export async function startCheckout(input: {
   productCode: string
   currency?: string
   locale?: string
+  reportId?: string
 }): Promise<CheckoutActionResult> {
   const serverClient = await createServerSupabase()
   const { data: { user } } = await serverClient.auth.getUser()
   if (!user) return { ok: false, error: 'Please log in first', errorCode: 'need_login' }
+
+  // 支付合规二次校验：即使通过代理绕过边缘国家判断，也不向 Airwallex 发起受限地区结账
+  const h = await headers()
+  const countryFromIp = h.get('x-vercel-ip-country') || h.get('cf-ipcountry')
+  const checkAdmin = adminClient()
+  const { data: profile } = checkAdmin
+    ? await checkAdmin.from('profiles').select('country_code').eq('id', user.id).maybeSingle()
+    : { data: null }
+  if (isRestrictedCountry(countryFromIp) || isRestrictedCountry(profile?.country_code)) {
+    return { ok: false, error: 'Service is not available in your country or region.' }
+  }
 
   // 算金额
   let amountCents = 0
@@ -52,6 +66,20 @@ export async function startCheckout(input: {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
   const sessionId = crypto.randomUUID()
 
+  // 首次来源归因（含广告点击 ID）写入结账会话，便于把订单与渠道/广告平台对上
+  let attribution: Record<string, string> | null = null
+  try {
+    const raw = (await cookies()).get('lumina_attribution')?.value
+    if (raw) {
+      const parsed = JSON.parse(decodeURIComponent(raw)) as Record<string, unknown>
+      attribution = Object.fromEntries(
+        Object.entries(parsed)
+          .filter(([, v]) => typeof v === 'string')
+          .map(([k, v]) => [k, String(v).slice(0, 120)]),
+      )
+    }
+  } catch { /* 归因缺失不影响支付 */ }
+
   // 未配置 Supabase：直接跳演示收银台（占位流程，不建库记录）
   if (!admin) {
     const provider = getProvider()
@@ -66,6 +94,7 @@ export async function startCheckout(input: {
       successUrl: `${siteUrl}/account?checkout=success`,
       cancelUrl: `${siteUrl}/account?checkout=cancelled`,
       checkoutSessionId: sessionId,
+      reportId: input.reportId,
     })
     return { ok: true, redirectUrl: result.redirectUrl }
   }
@@ -80,7 +109,11 @@ export async function startCheckout(input: {
     currency: input.currency || 'USD',
     amount_cents: amountCents,
     status: 'open',
-    metadata: { locale: input.locale || 'en' },
+    metadata: {
+      locale: input.locale || 'en',
+      ...(input.reportId ? { report_id: input.reportId } : {}),
+      ...(attribution ? { attribution } : {}),
+    },
   })
   if (sessionErr) return { ok: false, error: sessionErr.message }
 
@@ -97,6 +130,7 @@ export async function startCheckout(input: {
       successUrl: `${siteUrl}/account?checkout=success`,
       cancelUrl: `${siteUrl}/account?checkout=cancelled`,
       checkoutSessionId: sessionId,
+      reportId: input.reportId,
     })
 
     await admin.from('checkout_sessions').update({

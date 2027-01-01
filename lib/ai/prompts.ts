@@ -52,7 +52,9 @@ Produce a JSON object with exactly these fields:
 - "ritualCard": an object with "name" (a major arcana tarot card name in ${lang}) and "meaning" (1-2 gentle sentences about what it invites today).
 - "luckySign": one short line of guidance (a "lucky sign" for the day) in ${lang}.
 
-Make the six dimensions feel distinct from each other. Avoid generic filler.
+Make the six dimensions feel like six distinct moments of the same day, not six rewrites of one idea.
+Each body must offer one small, concrete, doable action rather than vague encouragement.
+Never start a body with "<sign> energy" or "<sign> vibes"; vary sentence openings and avoid repeating the same astrology phrase across dimensions.
 For health, speak only about energy, rest and wellbeing — never medical claims.`
 
   return { system: SYSTEM, user }
