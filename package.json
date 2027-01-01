@@ -11,7 +11,8 @@
     "audit": "node scripts/audit.mjs",
     "audit:browser": "node scripts/audit.mjs --browser",
     "funnel": "node scripts/funnel-report.mjs",
-    "db:types": "supabase gen types typescript --project-id $SUPABASE_PROJECT_ID > types/database.types.ts"
+    "db:types": "supabase gen types typescript --project-id $SUPABASE_PROJECT_ID > types/database.types.ts",
+    "indexnow": "node scripts/indexnow-submit.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^0.0.56",
