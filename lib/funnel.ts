@@ -1,8 +1,9 @@
 // 转化漏斗事件埋点（第一方、隐私友好，不收集姓名/邮箱/IP 原文）。
-// 每次浏览器会话生成一个随机 session_id，写入 cookie；服务端用 service_role 落库到 funnel_events。
+// 会话 id 由 lib/session.ts 统一管理（30 分钟无操作开新会话），与访问统计共用，
+// 这样「看了几个页面」和「做了哪些转化动作」能对上同一个会话。
 // 任何网络/数据库异常都静默吞掉，绝不影响页面体验。
 
-export const FUNNEL_SESSION_COOKIE = 'gelstrix_sid'
+import { getSessionId } from './session'
 
 export const FUNNEL_EVENTS = {
   LANDING: 'landing_view',
@@ -21,21 +22,12 @@ export const FUNNEL_EVENTS = {
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[keyof typeof FUNNEL_EVENTS]
 
-function getOrCreateSessionId(): string {
-  const match = document.cookie.match(new RegExp(`(?:^|; )${FUNNEL_SESSION_COOKIE}=([^;]*)`))
-  if (match && match[1].length >= 16) return match[1]
-  const sid = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`
-  const secure = window.location.protocol === 'https:' ? '; Secure' : ''
-  document.cookie = `${FUNNEL_SESSION_COOKIE}=${sid}; path=/; max-age=${60 * 60 * 24 * 90}; SameSite=Lax${secure}`
-  return sid
-}
-
 export function trackEvent(event: FunnelEvent, props?: Record<string, string | number | boolean | null>): void {
   if (typeof window === 'undefined') return
   try {
     const payload = {
       event,
-      sessionId: getOrCreateSessionId(),
+      sessionId: getSessionId(),
       path: window.location.pathname,
       locale: document.documentElement.lang || 'en',
       props: props || {},

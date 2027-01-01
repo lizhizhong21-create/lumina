@@ -58,15 +58,25 @@ function deviceOf(ua: string): string {
   return 'desktop'
 }
 
-function referrerHost(ref: string | null, host: string | null): string | null {
-  if (!ref) return 'direct'
+/**
+ * 解析外部来源域名。
+ *
+ * 关键点：不能用服务端请求头里的 `referer`。前端 fetch('/api/track') 是同源请求，
+ * 浏览器带上的 Referer 永远是「发起请求的那个页面」（也就是本站自己），
+ * 因此服务端看到的永远是站内地址 → 全部被记成 direct，外部来源彻底丢失。
+ * 正确做法是由前端在进站那一刻把 document.referrer 传过来（见 components/TrackingPing.tsx）。
+ */
+function externalHost(raw: string | null | undefined, selfHost: string | null): string {
+  if (!raw) return 'direct'
   try {
-    const h = new URL(ref).hostname.toLowerCase()
-    if (host && (h === host.toLowerCase() || h.endsWith('.' + host.toLowerCase()))) return 'direct'
+    const h = new URL(raw).hostname.toLowerCase()
+    if (!h) return 'direct'
+    const self = (selfHost || '').toLowerCase()
+    if (self && (h === self || h.endsWith('.' + self))) return 'direct'
     if (h.includes('gelstrix.com') || h.includes('vercel.app')) return 'direct'
     return h.slice(0, 120)
   } catch {
-    return null
+    return 'direct'
   }
 }
 
@@ -85,6 +95,7 @@ export async function POST(req: NextRequest) {
     let locale: string | null = null
     let event: string | null = null
     let sessionId: string | null = null
+    let externalReferrer: string | null = null
     let props: Record<string, unknown> = {}
     try {
       const body = await req.json()
@@ -99,6 +110,9 @@ export async function POST(req: NextRequest) {
       }
       if (typeof body.sessionId === 'string' && /^[a-zA-Z0-9._-]{16,80}$/.test(body.sessionId)) {
         sessionId = body.sessionId
+      }
+      if (typeof body.externalReferrer === 'string' && body.externalReferrer.length <= 500) {
+        externalReferrer = body.externalReferrer
       }
       if (body.props && typeof body.props === 'object' && !Array.isArray(body.props)) {
         const clean: Record<string, unknown> = {}
@@ -143,18 +157,30 @@ export async function POST(req: NextRequest) {
       .digest('hex')
       .slice(0, 32)
 
-    const { error } = await supabase.from('visits').insert({
+    // 声明为宽类型：session_id 是 0014 才加的列，未执行迁移时线上表里没有这一列，
+    // 用宽类型避免 TS 按当前字面量推断出「多余属性」而报错。
+    const row: Record<string, unknown> = {
       visit_date: today,
       country_code: (h.get('x-vercel-ip-country') || '').toUpperCase() || null,
       country_region: safeDecode(h.get('x-vercel-ip-country-region')),
       city: safeDecode(h.get('x-vercel-ip-city')),
       path,
       locale,
-      referrer_host: referrerHost(h.get('referer'), host),
+      referrer_host: externalHost(externalReferrer, host),
       device: deviceOf(ua),
       is_bot: isBot,
       visitor_hash: visitorHash,
-    })
+    }
+
+    // session_id 来自 0014 迁移。若线上还没执行该迁移，带 session_id 的写入会报错，
+    // 这里自动退回不带 session_id 的写入，保证统计不会因为漏跑迁移而整体断掉。
+    let { error } = await supabase
+      .from('visits')
+      .insert(sessionId ? { ...row, session_id: sessionId } : row)
+    if (error && sessionId) {
+      const retry = await supabase.from('visits').insert(row)
+      error = retry.error
+    }
 
     if (error) return NextResponse.json({ ok: false }, { status: 200 })
     return NextResponse.json({ ok: true }, { status: 200 })

@@ -417,7 +417,7 @@ create policy "compatibility_select_own" on public.compatibility_reads
 
 -- webhook_events / jobs / visits 无 policy：仅 service_role 可访问，前端无权访问
 
--- ========== 访问统计表（0009）==========
+-- ========== 访问统计表（0009 + 0014）==========
 create table if not exists public.visits (
   id bigserial primary key,
   created_at timestamptz not null default now(),
@@ -430,11 +430,13 @@ create table if not exists public.visits (
   referrer_host text,
   device text,
   is_bot boolean not null default false,
-  visitor_hash text
+  visitor_hash text,
+  session_id text                   -- 0014：会话标识，用于算真实跳出率与落地页
 );
 create index if not exists visits_created_at_idx on public.visits (created_at desc);
 create index if not exists visits_date_country_idx on public.visits (visit_date, country_code);
 create index if not exists visits_visitor_hash_idx on public.visits (visitor_hash);
+create index if not exists visits_session_idx on public.visits (session_id);
 alter table public.visits enable row level security;
 
 -- ========== 动态 SEO 内容页表（0010）==========
